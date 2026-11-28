@@ -5625,7 +5625,12 @@
           "carbG": 11.6,
           "fatG": 4.2
         }
-      ]
+      ],
+      "kcal": 1485,
+      "proteinG": 150.2,
+      "carbG": 97.9,
+      "fatG": 54.8,
+      "steps": 10648
     }
   ],
   "summary": {
