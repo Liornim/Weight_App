@@ -5635,7 +5635,30 @@
     {
       "date": "2026-11-29",
       "weightKg": 87.7,
-      "meals": [],
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "PRO יוגורט 1.5%, גביע",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "PRO יוגורט 1.5%, גביע 200 גרם",
+              "kcal": 140,
+              "proteinG": 20,
+              "carbG": 6.8,
+              "fatG": 3.0
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "מהתווית: גביע 200 גרם = 140 קק״ל, 20 חלבון, 6.8 פחמ׳, 3 שומן.",
+          "kcalLow": 140,
+          "kcalHigh": 140,
+          "kcal": 140,
+          "proteinG": 20,
+          "carbG": 6.8,
+          "fatG": 3.0
+        }
+      ],
       "measurements": {
         "waistNavelCm": 99,
         "thighCm": 56,
