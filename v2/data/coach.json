@@ -5835,8 +5835,8 @@
       "name": "ארה״ב (סן פרנסיסקו)",
       "from": "2026-12-01",
       "to": "2026-12-09",
-      "budgetKcal": 2700,
-      "stepsAssumed": 10000
+      "budgetKcal": 3200,
+      "stepsAssumed": 6000
     }
   ],
   "catchup": {
