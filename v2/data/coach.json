@@ -5747,6 +5747,28 @@
           "proteinG": 2.8,
           "carbG": 9.8,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "שייק חלבון עוגיות, 50 גרם אבקה במים",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון עוגיות, 50 גרם, עם מים",
+              "kcal": 192,
+              "proteinG": 38.5,
+              "carbG": 5.4,
+              "fatG": 1.8
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "מהתווית: 383 קק״ל, 77 חלבון, 10.7 פחמ׳, 3.6 שומן ל-100 גרם. נשקל 50 גרם.",
+          "kcalLow": 192,
+          "kcalHigh": 192,
+          "kcal": 192,
+          "proteinG": 38.5,
+          "carbG": 5.4,
+          "fatG": 1.8
         }
       ],
       "measurements": {
