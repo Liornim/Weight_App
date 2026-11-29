@@ -5725,6 +5725,28 @@
           "proteinG": 32.1,
           "carbG": 35.1,
           "fatG": 13.8
+        },
+        {
+          "time": "ערב",
+          "name": "7 מלפפונים חמוצים",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "7 מלפפונים חמוצים בית השיטה (~280 גרם מסונן)",
+              "kcal": 50,
+              "proteinG": 2.8,
+              "carbG": 9.8,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "מהתווית: 18 קק״ל, 1 חלבון, 3.5 פחמ׳ ל-100 גרם מסונן. המשקל הוערך: ~40 גרם למלפפון.",
+          "kcalLow": 35,
+          "kcalHigh": 70,
+          "kcal": 50,
+          "proteinG": 2.8,
+          "carbG": 9.8,
+          "fatG": 0
         }
       ],
       "measurements": {
