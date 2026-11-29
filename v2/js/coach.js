@@ -1052,7 +1052,7 @@
     var G = [];
     var bin = function (ok) { return ok ? 1 : 0; };
     G.push({ key: 'deficit', label: 'גירעון ממוצע ' + cfg.plannedDeficit + ' לפחות', credit: function (b) { return Math.max(0, Math.min(1, b.def / cfg.plannedDeficit)); } });
-    if (typeof t.proteinG === 'number') G.push({ key: 'protein', label: 'חלבון ממוצע ' + t.proteinG + ' לפחות', credit: function (b) { return bin(Math.round(b.protein) >= t.proteinG); } });
+    if (typeof t.proteinG === 'number') G.push({ key: 'protein', label: 'חלבון ' + t.proteinG + ' לפחות בכל יום (חלקי לפי ימים)', credit: function (b) { return typeof b.protDays === 'number' ? b.protDays : bin(Math.round(b.protein) >= t.proteinG); } });
     if (typeof t.kcal === 'number') G.push({ key: 'kcal', label: 'קלוריות ממוצע עד ' + root.Fmt.n(t.kcal, 0), credit: function (b) { return bin(Math.round(b.kcal) <= t.kcal); } });
     if (typeof t.stepsGoal === 'number') G.push({ key: 'steps10', label: 'צעדים ממוצע ' + root.Fmt.n(t.stepsGoal, 0) + ' לפחות', credit: function (b) { return bin(Math.round(b.steps) >= t.stepsGoal); } });
     if (typeof t.steps === 'number') G.push({ key: 'steps', label: 'צעדים ממוצע ' + root.Fmt.n(t.steps, 0) + ' לפחות', credit: function (b) { return bin(Math.round(b.steps) >= t.steps); } });
@@ -1086,7 +1086,9 @@
           def: m(function (r) { return cfg.baseBurn + r.steps * cfg.kcalPerStep - r.kcal; }),
           kcal: m(function (r) { return r.kcal; }), protein: m(function (r) { return r.proteinG || 0; }),
           fat: m(function (r) { return r.fatG || 0; }), steps: m(function (r) { return r.steps; }),
-          dry: m(function (r) { return isDry(r) ? 1 : 0; })
+          dry: m(function (r) { return isDry(r) ? 1 : 0; }),
+          // חלבון נבדק לכל יום בנפרד: 2 מתוך 3 ימים = 2/3 מהנקודות
+          protDays: typeof (state.targets || {}).proteinG === 'number' ? m(function (r) { return Math.round(r.proteinG || 0) >= state.targets.proteinG ? 1 : 0; }) : undefined
         };
         var res = {}, cr = {}, pts = 0, max = 0;
         goals.forEach(function (g) { cr[g.key] = g.credit(agg); res[g.key] = cr[g.key] >= 1; pts += g.weight * cr[g.key]; max += g.weight; });
