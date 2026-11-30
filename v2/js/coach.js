@@ -1702,6 +1702,10 @@
    */
   var SYNC_LENS = [3, 5, 7, 9, 10, 11, 12, 13, 14, 18, 21, 28];
 
+  // ק״ג משקל לכל גרם פחמימה ביום (ממוצע היומיים שלפני השקילה) — נמצא בהתאמה לנתונים 9–30.11:
+  // ~0.54 ק״ג לכל 100 גרם מעל הרגיל, בערך מה שגליקוגן ומים צפויים לתת (1 + 3–4 גרם לגרם).
+  var SYNC_WATER = 0.0054;
+
   function syncOf(state, todayIso) {
     var cfg = cfg0(state);
     var rows = (state.rows || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -1714,32 +1718,38 @@
     var lastDn = dayNum(todayIso || weighed[weighed.length - 1].date);
     var wMap = {};
     weighed.forEach(function (r) { wMap[r.date] = r.weightKg; });
-    // מצטבר עד (לא כולל) כל יום
+    // לכל יום: מצטבר של הימים הסגורים שלפניו, וממוצע הפחמימות של שני הימים הסגורים האחרונים לפניו
     var cum = {};
-    var acc = { n: 0, kcal: 0, steps: 0 }, ci = 0;
+    var acc = { n: 0, kcal: 0, steps: 0 }, ci = 0, lastCarbs = [];
     for (var dn = dayNum(first); dn <= lastDn; dn++) {
       var d = iso(dn);
-      cum[d] = { n: acc.n, kcal: acc.kcal, steps: acc.steps };
-      while (ci < closed.length && closed[ci].date === d) {
-        acc = { n: acc.n + 1, kcal: acc.kcal + closed[ci].kcal, steps: acc.steps + closed[ci].steps }; ci++;
+      while (ci < closed.length && closed[ci].date < d) {
+        acc = { n: acc.n + 1, kcal: acc.kcal + closed[ci].kcal, steps: acc.steps + closed[ci].steps };
+        lastCarbs.push(typeof closed[ci].carbG === 'number' ? closed[ci].carbG : null);
+        ci++;
       }
-      while (ci < closed.length && closed[ci].date < d) ci++;
+      var c2 = lastCarbs.slice(-2).filter(function (v) { return v !== null; });
+      cum[d] = { n: acc.n, kcal: acc.kcal, steps: acc.steps, carb: c2.length ? c2.reduce(function (a, b) { return a + b; }, 0) / c2.length : null };
     }
     var wavg = function (a, b) {
-      var o = { w: 0, n: 0, kcal: 0, steps: 0, c: 0 };
+      var o = { w: 0, n: 0, kcal: 0, steps: 0, carb: 0, c: 0, cc: 0 };
       for (var x = a; x <= b; x++) {
         var k = iso(x);
         if (wMap[k] === undefined || !cum[k]) continue;
         o.w += wMap[k]; o.n += cum[k].n; o.kcal += cum[k].kcal; o.steps += cum[k].steps; o.c++;
+        if (cum[k].carb !== null) { o.carb += cum[k].carb; o.cc++; }
       }
       if (!o.c) return null;
-      return { w: o.w / o.c, n: o.n / o.c, kcal: o.kcal / o.c, steps: o.steps / o.c };
+      return { w: o.w / o.c, n: o.n / o.c, kcal: o.kcal / o.c, steps: o.steps / o.c, carb: o.cc ? o.carb / o.cc : null };
     };
     var step = function (A, B, from, to) {
       var dW = B.w - A.w, dn = B.n - A.n, dk = B.kcal - A.kcal, ds = B.steps - A.steps;
-      var diet = cfg.baseBurn * dn - dk, steps = cfg.kcalPerStep * ds;
-      return { from: from, to: to, days: dn, dW: dW, diet: diet, steps: steps, total: diet + steps,
-        modelKg: -(diet + steps) / 7700, base: dn > 0 ? (-dW * 7700 - cfg.kcalPerStep * ds + dk) / dn : null };
+      var diet = cfg.baseBurn * dn - dk, steps = cfg.kcalPerStep * ds, model = diet + steps;
+      var waterKg = (A.carb !== null && B.carb !== null) ? SYNC_WATER * (B.carb - A.carb) : 0;
+      var water = -waterKg * 7700, expected = model + water, actual = -dW * 7700, diff = actual - expected;
+      return { from: from, to: to, days: dn, dW: dW, diet: diet, steps: steps, model: model, waterKg: waterKg, water: water,
+        expected: expected, actual: actual, diff: diff, perDay: dn > 0 ? diff / dn : null,
+        base: dn > 0 ? cfg.baseBurn + diff / dn : null };
     };
     var lens = SYNC_LENS.map(function (n) {
       var wins = [];
@@ -1750,7 +1760,7 @@
       var steps = [];
       for (var i = 0; i + 1 < wins.length; i++)
         steps.push(step(wins[i].v, wins[i + 1].v, iso(wins[i].a) + '|' + iso(wins[i].b), iso(wins[i + 1].a) + '|' + iso(wins[i + 1].b)));
-      var all = wins.length > 2 ? step(wins[0].v, wins[wins.length - 1].v, null, null) : null;
+      var all = wins.length > 2 ? step(wins[0].v, wins[wins.length - 1].v, iso(wins[0].a) + '|' + iso(wins[0].b), iso(wins[wins.length - 1].a) + '|' + iso(wins[wins.length - 1].b)) : (steps[0] || null);
       return { n: n, windows: wins.length, steps: steps, all: all, readyBy: iso(startDn + 2 * n - 1) };
     });
     return { start: iso(startDn), today: iso(lastDn), cfg: cfg, lens: lens };
@@ -1760,35 +1770,57 @@
     var state = read();
     var S = syncOf(state);
     if (!S) return P.section('סנכרון', P.card(null, null, P.empty('עוד אין מספיק נתונים.')));
-    var n0 = function (v) { return v === null ? '—' : root.Fmt.n(v, 0); };
-    var sg0 = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + root.Fmt.n(Math.abs(v), 0); };
-    var sg2 = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + root.Fmt.n(Math.abs(v), 2); };
+    var Fmt = root.Fmt;
+    var sg = function (v) { return (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '') + Fmt.n(Math.abs(v), 0); };
+    var kg = function (v) { return '<span class="ltrn">' + (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Fmt.n(Math.abs(v), 2) + '</span> ק״ג'; };
     var sd = function (pair) { var b = pair.split('|'); return b[0].slice(5, 7) === b[1].slice(5, 7) ? (+b[0].slice(8)) + '–' + (+b[1].slice(8)) + '.' + (+b[1].slice(5, 7)) : root.Dates.short(b[0]) + '–' + root.Dates.short(b[1]); };
-    var row = function (st, label) {
-      return '<tr' + (label ? ' class="total"' : '') + '><td>' + (label ? P.esc(label) : '<span dir="ltr">' + P.esc(sd(st.from)) + '</span><br><span class="muted">→ <span dir="ltr">' + P.esc(sd(st.to)) + '</span></span>') + '</td>' +
-        '<td class="n num">' + P.delta(st.dW, 2, 'down') + '</td>' +
-        '<td class="n num">' + sg2(st.modelKg) + '</td>' +
-        '<td class="n num"><b>' + n0(st.base) + '</b></td>' +
-        '<td class="n num">' + sg0(st.diet) + '</td>' +
-        '<td class="n num">' + sg0(st.steps) + '</td>' +
-        '<td class="n num"><b>' + sg0(st.total) + '</b></td></tr>';
+    var ok = function (st) { return Math.abs(st.perDay) < 150; };
+    var line = function (cls, label, val, note) {
+      return '<div class="rc__l' + (cls ? ' rc__' + cls : '') + '"><span class="rc__k">' + P.esc(label) + '</span>' +
+        '<span class="rc__v num">' + val + '</span><span class="rc__n num">' + (note || '') + '</span></div>';
     };
-    var heads = [{ label: 'מעבר', n: false }, 'בפועל', 'מודל', 'בסיס בול', 'מתזונה', 'מצעדים', 'סה״כ'];
-    var cards = S.lens.filter(function (L) { return L.steps.length; }).map(function (L) {
-      var body = L.steps.map(function (st) { return row(st); }).join('') + (L.all ? row(L.all, 'כל התקופה') : '');
-      return P.card(L.n + ' ימים', L.windows + ' חלונות סגורים · כל מעבר = ' + L.n + ' ימים' + (L.all ? ', כל התקופה = ' + root.Fmt.n(L.all.days, 0) : ''), '<div class="sync-t">' + P.table(heads, [body]) + '</div>');
+    var receipt = function (st, title, strong) {
+      return '<div class="rc' + (strong ? ' rc--all' : '') + '">' +
+        '<div class="rc__h">' + title + ' <span class="muted">(' + Fmt.n(st.days, 0) + ' ימים)</span></div>' +
+        line('', 'מתזונה', sg(st.diet)) +
+        line('', 'מצעדים', sg(st.steps)) +
+        line('sum', '= גירעון לפי המודל', sg(st.model), kg(-st.model / 7700)) +
+        line('', 'מים (פחמימות)', sg(st.water), kg(st.waterKg)) +
+        line('sum', '= צפוי', sg(st.expected), kg(-st.expected / 7700)) +
+        line('', 'בפועל', sg(st.actual), kg(st.dW)) +
+        '<div class="rc__d rc__d--' + (ok(st) ? 'ok' : 'warn') + '"><span>הפרש <b class="ltrn">' + sg(st.diff) + '</b></span>' +
+        '<span><span class="ltrn">' + sg(st.perDay) + '</span> ליום · בסיס <b class="ltrn">' + Fmt.n(st.base, 0) + '</b></span></div>' +
+      '</div>';
+    };
+    var ready = S.lens.filter(function (L) { return L.all; });
+    var sumRows = ready.map(function (L) {
+      return '<tr><td>' + L.n + ' ימים</td><td class="n num">' + L.steps.length + '</td>' +
+        '<td class="n num"><span class="' + (ok(L.all) ? 'down' : 'up') + '">' + sg(L.all.perDay) + '</span></td>' +
+        '<td class="n num"><b>' + Fmt.n(L.all.base, 0) + '</b></td></tr>';
+    });
+    var bases = ready.map(function (L) { return L.all.base; });
+    var lo = Math.min.apply(null, bases), hi = Math.max.apply(null, bases);
+    var summary = P.card('האם המודל מסביר את המשקל', 'חלונות קבועים קדימה מ-' + root.Dates.short(S.start) + ', לכל אורך חלון — כל התקופה',
+      P.table([{ label: 'חלון', n: false }, 'מעברים', 'הפרש ליום', 'בסיס בול'], sumRows) +
+      '<p class="lead" style="margin-top:12px">המודל מניח ' + Fmt.n(S.cfg.baseBurn, 0) + '. לפי הנתונים: ' +
+        Fmt.n(lo, 0) + '–' + Fmt.n(hi, 0) + '.</p>' +
+      P.hint('"הפרש ליום" — כמה שורף בפועל יותר (+) או פחות (−) ממה שהמודל מניח, אחרי ניטרול מים לפי פחמימות. ' +
+        'ירוק = פחות מ-150 ליום. השבוע הראשון של המעקב לא נכלל (רובו מים). לפירוט — לחצו על חלון למטה.'));
+    var folds = ready.map(function (L) {
+      var body = L.steps.map(function (st) { return receipt(st, '<bdi>' + P.esc(sd(st.from)) + '</bdi> ← <bdi>' + P.esc(sd(st.to)) + '</bdi>', false); }).join('') +
+        (L.steps.length > 1 ? receipt(L.all, 'כל התקופה', true) : '');
+      return P.fold(L.n + ' ימים · בסיס ' + Fmt.n(L.all.base, 0), body);
     }).join('');
-    var waiting = S.lens.filter(function (L) { return !L.steps.length; }).map(function (L) {
+    var waiting = S.lens.filter(function (L) { return !L.all; }).map(function (L) {
       return { k: L.n + ' ימים', v: 'מ-' + root.Dates.short(L.readyBy) };
     });
-    var head = P.card('איך לקרוא', null,
-      P.hint('חלונות קבועים קדימה מ-' + root.Dates.short(S.start) + ' (השבוע הראשון של המעקב לא נכלל — רובו מים). ' +
-        'בכל שורה: המעבר מחלון לחלון שאחריו. "בפועל" — השינוי בממוצע המשקל; "מודל" — מה שהמודל צופה (סה״כ ÷ 7,700). ' +
-        '"בסיס בול" — בסיס השריפה שהיה נותן בדיוק את השינוי בפועל (המודל מניח ' + n0(S.cfg.baseBurn) + '). ' +
-        '"מתזונה" = בסיס × ימים פחות מה שנאכל (שלילי = אכלת מעל הבסיס); "מצעדים" = ' + S.cfg.kcalPerStep + ' × צעדים; "סה״כ" חיובי = גירעון. ' +
-        'מעבר בודד רועש מאוד (תנודת משקל של ±0.5 ק״ג ≈ ±3,850 קק״ל); "כל התקופה" אמינה יותר.'));
     var wait = waiting.length ? P.card('חלונות שעוד מחכים', 'צריך לפחות שני חלונות שלמים', P.rows(waiting)) : '';
-    return P.section('סנכרון', head + cards + wait);
+    var how = P.card('איך מחושב', null, P.hint(
+      'מתזונה = ' + Fmt.n(S.cfg.baseBurn, 0) + ' × ימים פחות מה שנאכל (שלילי = אכלת מעל הבסיס). מצעדים = ' + S.cfg.kcalPerStep + ' × צעדים. ' +
+      'מים = 0.54 ק״ג לכל 100 גרם פחמימה מעל הרגיל (ממוצע היומיים שלפני השקילה), נמצא מהנתונים שלך. ' +
+      'בפועל = השינוי בממוצע המשקל בין החלונות × 7,700. כל שקילת בוקר נמדדת מול הימים שעד אתמול. ' +
+      'הפרש ÷ ימים + ' + Fmt.n(S.cfg.baseBurn, 0) + ' = הבסיס שהיה מסביר את המשקל בדיוק. מעבר בודד רועש (±0.5 ק״ג ≈ ±3,850 קק״ל); "כל התקופה" אמינה יותר.'));
+    return P.section('סנכרון', summary + folds + wait + how);
   }
 
   function compTab() {
