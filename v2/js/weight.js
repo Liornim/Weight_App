@@ -326,10 +326,11 @@
       var lastClosed = fc.filter(function (x) { return !x.partial && x.change !== null; })[0] || null;
       var left = open ? Dates.diffDays ? Dates.diffDays(date, open.planEnd) : Math.round((Date.parse(open.planEnd) - Date.parse(date)) / 864e5) : 0;
       var sgn = function (v) { return v === null || v === undefined ? '—' : (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Fmt.n(Math.abs(v), 2); };
-      var stats = (open ? (left === 1 ? 'נשאר יום אחד' : 'נשארו ' + left + ' ימים') + ' לסגירה · שינוי נוכחי <span class="ltrn">' + sgn(open.change) + '</span>' : 'החלון סגור')
-        + ' · שינוי אחרון <span class="ltrn">' + sgn(lastClosed ? lastClosed.change : null) + '</span>';
+      var leftTxt = open ? (left === 1 ? 'נשאר יום אחד' : 'נשארו ' + left + ' ימים') + ' לסגירה' : 'החלון סגור';
+      var stats = (open ? 'שינוי נוכחי <span class="ltrn">' + sgn(open.change) + '</span> · ' : '') +
+        'שינוי אחרון <span class="ltrn">' + sgn(lastClosed ? lastClosed.change : null) + '</span>';
       folds.push('<details class="fold avg-fold ' + (open ? 'avg-fold--open' : 'avg-fold--closed') + '"><summary><span class="avg-fold__t">' +
-        '<b>' + n + ' ימים</b><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
+        '<span class="avg-fold__h"><b>' + n + ' ימים</b> <span class="avg-fold__left">· ' + leftTxt + '</span></span><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
         '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgChart(fwd) + avgTable(fwd, n, 'פתוח') +
         '<h4 class="avg-h">מהיום אחורה</h4>' + avgChart(back) + avgTable(back, n, 'חלקי') +
         '</div></details>');
