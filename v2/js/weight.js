@@ -327,10 +327,13 @@
       var left = open ? Dates.diffDays ? Dates.diffDays(date, open.planEnd) : Math.round((Date.parse(open.planEnd) - Date.parse(date)) / 864e5) : 0;
       var sgn = function (v) { return v === null || v === undefined ? '—' : (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Fmt.n(Math.abs(v), 2); };
       var leftTxt = open ? (left === 1 ? 'נשאר יום אחד' : 'נשארו ' + left + ' ימים') + ' לסגירה' : 'החלון סגור';
+      var pct = open ? Math.round((n - left) / n * 100) : 100;
+      var pctCls = pct >= 90 ? 'hi' : pct >= 50 ? 'mid' : 'lo';
       var stats = (open ? 'שינוי נוכחי <span class="ltrn">' + sgn(open.change) + '</span> · ' : '') +
         'שינוי אחרון <span class="ltrn">' + sgn(lastClosed ? lastClosed.change : null) + '</span>';
       folds.push('<details class="fold avg-fold ' + (open ? 'avg-fold--open' : 'avg-fold--closed') + '"><summary><span class="avg-fold__t">' +
-        '<span class="avg-fold__h"><b>' + n + ' ימים</b> <span class="avg-fold__left">· ' + leftTxt + '</span></span><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
+        '<span class="avg-fold__h"><b>' + n + ' ימים</b> <span class="avg-fold__left">· ' + leftTxt + '</span> <span class="avg-pct avg-pct--' + pctCls + '">' + pct + '%</span></span>' +
+        '<span class="avg-bar"><span class="avg-bar__f avg-pct--' + pctCls + '" style="width:' + pct + '%"></span></span><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
         '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgChart(fwd) + avgTable(fwd, n, 'פתוח') +
         '<h4 class="avg-h">מהיום אחורה</h4>' + avgChart(back) + avgTable(back, n, 'חלקי') +
         '</div></details>');

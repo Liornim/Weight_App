@@ -1600,3 +1600,12 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .avg-prov { opacity: .6; font-style: italic; }
 .avg-fold--open .avg-fold__left { color: var(--bad); font-weight: 600; }
 .avg-fold--closed .avg-fold__left { color: var(--good); font-weight: 600; }
+.avg-pct { font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 0 6px; border-radius: 6px; }
+.avg-pct.avg-pct--lo { color: var(--bad); background: var(--bad-bg); }
+.avg-pct.avg-pct--mid { color: var(--warn); background: var(--warn-bg); }
+.avg-pct.avg-pct--hi { color: var(--good); background: var(--good-bg); }
+.avg-bar { display: block; height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; margin: 4px 0 2px; }
+.avg-bar__f { display: block; height: 100%; float: right; }
+.avg-bar__f.avg-pct--lo { background: var(--bad); }
+.avg-bar__f.avg-pct--mid { background: var(--warn); }
+.avg-bar__f.avg-pct--hi { background: var(--good); }
