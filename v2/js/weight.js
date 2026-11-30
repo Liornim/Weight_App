@@ -250,7 +250,7 @@
     for (var start = pts.first; start <= date; start = Dates.addDays(start, n)) {
       var end = Dates.addDays(start, n - 1);
       var w = avgWindow(pts, start, end > date ? date : end, end > date);
-      if (w) out.push(w);
+      if (w) { w.planEnd = end; out.push(w); }
     }
     return out.reverse();
   }
@@ -258,8 +258,8 @@
   function withChange(list) {
     return list.map(function (w, i) {
       var prev = list[i + 1];
-      var ok = prev && !w.partial && !prev.partial;
-      return Object.assign({}, w, { change: ok ? w.mean - prev.mean : null });
+      var ok = prev && !prev.partial;
+      return Object.assign({}, w, { change: ok ? w.mean - prev.mean : null, provisional: ok && w.partial });
     });
   }
 
@@ -268,7 +268,7 @@
       var tag = w.partial ? ' <span class="muted">(' + openLabel + ', ' + w.n + ')</span>' : '';
       return '<tr><td><span dir="ltr">' + P.esc(Dates.short(w.from) + '–' + Dates.short(w.to)) + '</span>' + tag + '</td>' +
         '<td class="n num">' + Fmt.n(w.mean, 2) + '</td>' +
-        '<td class="n num">' + P.delta(w.change, 2, 'down') + '</td>' +
+        '<td class="n num' + (w.provisional ? ' avg-prov' : '') + '">' + P.delta(w.change, 2, 'down') + '</td>' +
         '<td class="n num">' + Fmt.n(w.median, 1) + '</td></tr>';
     });
     return P.table([{ label: 'תקופה', n: false }, 'ממוצע', 'שינוי', 'חציון'], rows);
@@ -321,9 +321,18 @@
         '<td class="n num">' + (prev ? Fmt.n(prev.mean, 2) + (prev.partial ? '*' : '') : '—') + '</td>' +
         '<td class="n num">' + P.delta(ch, 2, 'down') + '</td>' +
         '<td class="n num">' + P.delta(ch === null ? null : ch / n * 7, 2, 'down') + '</td></tr>');
-      folds.push(P.fold(n + ' ימים',
+      var fc = withChange(fwd);
+      var open = fc.length && fc[0].partial ? fc[0] : null;
+      var lastClosed = fc.filter(function (x) { return !x.partial && x.change !== null; })[0] || null;
+      var left = open ? Dates.diffDays ? Dates.diffDays(date, open.planEnd) : Math.round((Date.parse(open.planEnd) - Date.parse(date)) / 864e5) : 0;
+      var sgn = function (v) { return v === null || v === undefined ? '—' : (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Fmt.n(Math.abs(v), 2); };
+      var stats = (open ? (left === 1 ? 'נשאר יום אחד' : 'נשארו ' + left + ' ימים') + ' לסגירה · שינוי נוכחי <span class="ltrn">' + sgn(open.change) + '</span>' : 'החלון סגור')
+        + ' · שינוי אחרון <span class="ltrn">' + sgn(lastClosed ? lastClosed.change : null) + '</span>';
+      folds.push('<details class="fold avg-fold ' + (open ? 'avg-fold--open' : 'avg-fold--closed') + '"><summary><span class="avg-fold__t">' +
+        '<b>' + n + ' ימים</b><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
+        '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgChart(fwd) + avgTable(fwd, n, 'פתוח') +
         '<h4 class="avg-h">מהיום אחורה</h4>' + avgChart(back) + avgTable(back, n, 'חלקי') +
-        '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgChart(fwd) + avgTable(fwd, n, 'פתוח')));
+        '</div></details>');
     });
     var summary = P.card('ממוצעים: אחרונים מול קודמים', 'מהיום אחורה. כל שורה: ממוצע N הימים האחרונים מול N הימים שלפניהם',
       P.table([{ label: 'חלון', n: false }, 'אחרונים', 'קודמים', 'שינוי', 'לשבוע'], lines) +

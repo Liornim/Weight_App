@@ -711,10 +711,11 @@ test('גיליון ממוצעים: שורה לכל אורך חלון, אחרונ
 test('גיליון ממוצעים: לכל חלון פירוט אחורה וקדימה', () => {
   App.setState({ date: Dates.today(), tab: 'weight' });
   const folds = [...doc.querySelectorAll('#view details.fold')];
-  const f7 = folds.find((f) => f.querySelector('summary').textContent === '7 ימים');
+  const f7 = folds.find((f) => (f.querySelector('summary b') || {}).textContent === '7 ימים');
   assert(f7, 'אין פירוט ל-7 ימים');
   const hs = [...f7.querySelectorAll('h4')].map((h) => h.textContent);
-  assert(hs.join('|') === 'מהיום אחורה|מתחילת המעקב קדימה', 'כותרות: ' + hs.join('|'));
+  assert(hs.join('|') === 'מתחילת המעקב קדימה|מהיום אחורה', 'כותרות: ' + hs.join('|'));
+  assert(f7.classList.contains('avg-fold--open') || f7.classList.contains('avg-fold--closed'), 'אין סימון פתוח/סגור');
   assert(f7.querySelectorAll('table').length === 2, 'צריכות להיות שתי טבלאות');
   assert(!doc.querySelector('[data-metric]'), 'בורר המדד חזר');
 });

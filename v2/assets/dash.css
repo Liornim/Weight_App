@@ -1591,3 +1591,10 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .rc__d--ok { background: var(--good-bg); color: var(--good); }
 .rc__d--warn { background: var(--warn-bg); color: var(--warn); }
 .ltrn { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: var(--mono); }
+.avg-fold__t { display: flex; flex-direction: column; gap: 2px; }
+.avg-fold__s { font-size: 11.5px; font-weight: 400; color: var(--ink-soft); }
+.avg-fold--open > summary b { color: var(--bad); }
+.avg-fold--closed > summary b { color: var(--good); }
+.avg-fold--open { box-shadow: inset -3px 0 0 var(--bad), var(--shadow); }
+.avg-fold--closed { box-shadow: inset -3px 0 0 var(--good), var(--shadow); }
+.avg-prov { opacity: .6; font-style: italic; }
