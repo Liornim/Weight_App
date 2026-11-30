@@ -5824,6 +5824,28 @@
           "proteinG": 63.4,
           "carbG": 33.7,
           "fatG": 14.8
+        },
+        {
+          "time": "צהריים",
+          "name": "בננה",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "בננה בינונית (~120 גרם בלי קליפה)",
+              "kcal": 107,
+              "proteinG": 1.3,
+              "carbG": 27,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לא נשקל: בננה בינונית ~120 גרם בלי קליפה, ~89 קק״ל ל-100.",
+          "kcalLow": 90,
+          "kcalHigh": 135,
+          "kcal": 107,
+          "proteinG": 1.3,
+          "carbG": 27,
+          "fatG": 0.4
         }
       ]
     }
