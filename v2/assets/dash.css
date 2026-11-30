@@ -1568,3 +1568,10 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .avg-h { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 14px 0 6px; }
 .avg-h:first-child { margin-top: 4px; }
 .muted { color: var(--ink-faint); font-size: 11px; }
+.avg-chart { width: 100%; height: auto; display: block; margin: 2px 0 8px; direction: ltr; }
+.avg-chart .ac-grid { stroke: var(--rule); stroke-width: 1; }
+.avg-chart .ac-ax { fill: var(--ink-faint); font-size: 9px; font-family: var(--mono); }
+.avg-chart .ac-line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.avg-chart .ac-dot { fill: var(--brand); }
+.avg-chart .ac-open { fill: var(--card); stroke: var(--brand); stroke-width: 1.5; }
+.avg-chart .ac-v { fill: var(--ink-soft); font-size: 9px; font-family: var(--mono); }

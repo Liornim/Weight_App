@@ -274,6 +274,37 @@
     return P.table([{ label: 'תקופה', n: false }, 'ממוצע', 'שינוי', 'חציון'], rows);
   }
 
+
+  // גרף קו של ממוצעי החלונות, מהישן לחדש. חלון חלקי/פתוח — נקודה חלולה.
+  function avgChart(list) {
+    var pts = list.slice().reverse();
+    if (pts.length < 2) return '';
+    var W = 340, H = 150, L = 40, R = 12, T = 20, B = 24;
+    var vals = pts.map(function (w) { return w.mean; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var pad = Math.max(0.2, (hi - lo) * 0.15); lo -= pad; hi += pad;
+    var x = function (i) { return L + (pts.length === 1 ? 0 : i * (W - L - R) / (pts.length - 1)); };
+    var y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo); };
+    var grid = [lo + pad, (lo + hi) / 2, hi - pad].map(function (v) {
+      return '<line class="ac-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/>' +
+        '<text class="ac-ax" x="' + (L - 4) + '" y="' + (y(v) + 3).toFixed(1) + '" text-anchor="end">' + v.toFixed(1) + '</text>';
+    }).join('');
+    var line = pts.filter(function (w) { return !w.partial; });
+    var path = line.length > 1 ? '<polyline class="ac-line" points="' + pts.map(function (w, i) {
+      return w.partial ? null : x(i).toFixed(1) + ',' + y(w.mean).toFixed(1);
+    }).filter(Boolean).join(' ') + '"/>' : '';
+    var showAll = pts.length <= 8;
+    var dots = pts.map(function (w, i) {
+      var lbl = (showAll || i === 0 || i === pts.length - 1)
+        ? '<text class="ac-v" x="' + (x(i) + (i === 0 ? 3 : i === pts.length - 1 ? -3 : 0)).toFixed(1) + '" y="' + (y(w.mean) - 7).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '">' + w.mean.toFixed(1) + '</text>' : '';
+      return '<circle class="' + (w.partial ? 'ac-dot ac-open' : 'ac-dot') + '" cx="' + x(i).toFixed(1) + '" cy="' + y(w.mean).toFixed(1) + '" r="3.5"/>' + lbl;
+    }).join('');
+    var xl = '<text class="ac-ax" x="' + L + '" y="' + (H - 6) + '" text-anchor="start">' + Dates.short(pts[0].to) + '</text>' +
+      '<text class="ac-ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + Dates.short(pts[pts.length - 1].to) + '</text>';
+    return '<svg class="avg-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="ממוצע המשקל בכל חלון">' +
+      grid + path + dots + xl + '</svg>';
+  }
+
   function avgSheet(entries, date) {
     var pts = avgPoints(entries, date);
     if (!pts) return '';
@@ -291,8 +322,8 @@
         '<td class="n num">' + P.delta(ch, 2, 'down') + '</td>' +
         '<td class="n num">' + P.delta(ch === null ? null : ch / n * 7, 2, 'down') + '</td></tr>');
       folds.push(P.fold(n + ' ימים',
-        '<h4 class="avg-h">מהיום אחורה</h4>' + avgTable(back, n, 'חלקי') +
-        '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgTable(fwd, n, 'פתוח')));
+        '<h4 class="avg-h">מהיום אחורה</h4>' + avgChart(back) + avgTable(back, n, 'חלקי') +
+        '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgChart(fwd) + avgTable(fwd, n, 'פתוח')));
     });
     var summary = P.card('ממוצעים: אחרונים מול קודמים', 'מהיום אחורה. כל שורה: ממוצע N הימים האחרונים מול N הימים שלפניהם',
       P.table([{ label: 'חלון', n: false }, 'אחרונים', 'קודמים', 'שינוי', 'לשבוע'], lines) +
