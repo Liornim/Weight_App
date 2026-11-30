@@ -697,36 +697,26 @@ test('כלל ה-CSS להקפאה קיים בפועל', () => {
   assert(rules.indexOf('z-index') !== -1, 'חסר z-index');
 });
 
-test('שלושת המדדים באותה שורה בטבלה', () => {
+test('גיליון ממוצעים: שורה לכל אורך חלון, אחרונים מול קודמים', () => {
   App.setState({ date: Dates.today(), tab: 'weight' });
-
   const card = [...doc.querySelectorAll('#view .card')]
-    .find((c) => (c.querySelector('h3') || {}).textContent === 'כל 7 ימים');
-  assert(card, 'כרטיס השבוע חסר');
-
+    .find((c) => (c.querySelector('h3') || {}).textContent === 'ממוצעים: אחרונים מול קודמים');
+  assert(card, 'הכרטיס חסר');
   const heads = [...card.querySelectorAll('th')].map((h) => h.textContent);
-  assert(heads.join() === 'תקופה,משקל,שינוי,שומן,שינוי,שריר,שינוי',
-    'הכותרות: ' + heads.join());
-
-  // כל שורה מכסה את אותה תקופה בשלושת המדדים
-  const row = card.querySelector('tbody tr');
-  assert(row.children.length === 7, 'תאים: ' + row.children.length);
-
-  const weight = Number(row.children[1].textContent.replace(/[^0-9.]/g, ''));
-  const fat = Number(row.children[3].textContent.replace(/[^0-9.]/g, ''));
-  const muscle = Number(row.children[5].textContent.replace(/[^0-9.]/g, ''));
-
-  assert(fat < weight && muscle < weight, 'הערכים לא הגיוניים');
-  assert(fat !== muscle, 'שומן ושריר זהים');
+  assert(heads.join() === 'חלון,אחרונים,קודמים,שינוי,לשבוע', 'הכותרות: ' + heads.join());
+  const first = card.querySelector('tbody tr');
+  assert(first && first.children[0].textContent.trim() === '3 מול 3', 'השורה הראשונה: ' + (first && first.textContent));
 });
 
-test('אין יותר בורר מדד — הכל ביחד', () => {
+test('גיליון ממוצעים: לכל חלון פירוט אחורה וקדימה', () => {
   App.setState({ date: Dates.today(), tab: 'weight' });
-  assert(!doc.querySelector('[data-metric]'), 'הבורר עדיין שם');
-
-  const title = doc.querySelector('#view h2').textContent;
-  assert(title.indexOf('שומן') !== -1 && title.indexOf('שריר') !== -1,
-    'הכותרת: ' + title);
+  const folds = [...doc.querySelectorAll('#view details.fold')];
+  const f7 = folds.find((f) => f.querySelector('summary').textContent === '7 ימים');
+  assert(f7, 'אין פירוט ל-7 ימים');
+  const hs = [...f7.querySelectorAll('h4')].map((h) => h.textContent);
+  assert(hs.join('|') === 'מהיום אחורה|מתחילת המעקב קדימה', 'כותרות: ' + hs.join('|'));
+  assert(f7.querySelectorAll('table').length === 2, 'צריכות להיות שתי טבלאות');
+  assert(!doc.querySelector('[data-metric]'), 'בורר המדד חזר');
 });
 
 test('פס הבחירה יושב מחוץ לכרטיסים', () => {
@@ -904,52 +894,16 @@ test('שמירה בלי שינוי אינה יוצרת רשומה ריקה', () 
   App.setState({ entryDay: null });
 });
 
-test('טבלת השורה האחרונה: שורה לכל חלון, זהה לשורה העליונה בכרטיס שלו', () => {
-  App.setState({ date: Dates.today(), tab: 'weight' });
-
-  const cards = [...doc.querySelectorAll('#view .card')];
-  const summary = cards.find((c) =>
-    (c.querySelector('h3') || {}).textContent === 'השורה האחרונה בכל חלון');
-  assert(summary, 'הטבלה חסרה');
-
-  // היא לפני כרטיסי החלונות
-  const first = cards.findIndex((c) => (c.querySelector('h3') || {}).textContent === 'כל 3 ימים');
-  assert(cards.indexOf(summary) < first, 'הטבלה אינה לפני הכרטיסים');
-
-  const rows = [...summary.querySelectorAll('tbody tr:not(.total)')];
-  rows.forEach((tr) => {
-    const days = tr.children[0].textContent.trim();
-    const card = cards.find((c) =>
-      (c.querySelector('h3') || {}).textContent === 'כל ' + days + ' ימים');
-    assert(card, 'אין כרטיס ל-' + days);
-
-    const top = [...card.querySelector('tbody tr').children]
-      .map((td) => td.textContent.trim());
-    const mine = [...tr.children].slice(1).map((td) => td.textContent.trim());
-    assert(top.join('|') === mine.join('|'), days + ' ימים: השורה שונה מהכרטיס');
-  });
-});
-
-test('שורת ממוצע בתחתית: ממוצע כל עמודה', () => {
-  App.setState({ date: Dates.today(), tab: 'weight' });
-
-  const summary = [...doc.querySelectorAll('#view .card')].find((c) =>
-    (c.querySelector('h3') || {}).textContent === 'השורה האחרונה בכל חלון');
-  const total = summary.querySelector('tbody tr.total');
-  assert(total, 'שורת הממוצע חסרה');
-  assert(total === summary.querySelector('tbody tr:last-child'), 'אינה בתחתית');
-
-  const rows = [...summary.querySelectorAll('tbody tr:not(.total)')];
-  const num = (td) => Number(td.textContent.replace(/[^0-9.\-−]/g, '').replace('−', '-'));
-
-  // עמודות 2 עד 7: משקל, שינוי, שומן, שינוי, שריר, שינוי
-  [2, 3, 4, 5, 6, 7].forEach((col) => {
-    const values = rows.map((tr) => num(tr.children[col])).filter((v) => isFinite(v));
-    const mean = values.reduce((a, b) => a + b, 0) / values.length;
-    const shown = num(total.children[col]);
-    assert(Math.abs(shown - mean) < 0.011,
-      'עמודה ' + col + ': מוצג ' + shown + ' מול ' + mean.toFixed(3));
-  });
+test('גיליון ממוצעים: החלון האחרון אחורה מסתיים בתאריך הנבחר', () => {
+  const W = globalThis.WeightTab || window.WeightTab;
+  const entries = Store.getEntries();
+  const date = Dates.today();
+  const pts = W.avgPoints(entries, date);
+  if (!pts) return;
+  const back = W.avgBackward(pts, date, 5);
+  assert(back[0].to === date, 'החלון הראשון לא מסתיים היום: ' + back[0].to);
+  const fwd = W.avgForward(pts, date, 5);
+  assert(fwd[fwd.length - 1].from === pts.first, 'הקדימה לא מתחיל בתחילת המעקב');
 });
 
 test('טאב התקציב מציג את שלושת החלקים', () => {

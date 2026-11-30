@@ -198,6 +198,110 @@
         [rows]) + foot);
   }
 
+
+  /**
+   * גיליון ממוצעים: חלונות של N ימים בשני כיוונים.
+   *
+   * אחורה — החלון הראשון מסתיים היום, וכל חלון הוא N הימים שלפני הקודם.
+   * כך "אחרונים מול קודמים" תמיד מתעדכן ואין חלון פתוח בהווה.
+   * קדימה — החלון הראשון מתחיל ביום השקילה הראשון; החלונות קבועים ולא
+   * זזים, והאחרון פתוח עד שיתמלא.
+   * חלון שחורג מתחילת המעקב או מהיום מסומן כחלקי, ושינוי לא מחושב מולו.
+   */
+  var AVG_LENGTHS = [3, 5, 7, 9, 10, 11, 12, 13, 14, 18, 21, 28];
+
+  function avgPoints(entries, date) {
+    var map = {};
+    entries.forEach(function (e) {
+      if (e.date <= date && Fmt.isNum(e.weightKg)) map[e.date] = e.weightKg;
+    });
+    var days = Object.keys(map).sort();
+    return days.length ? { map: map, first: days[0] } : null;
+  }
+
+  function avgWindow(pts, from, to, partial) {
+    var vals = [];
+    for (var d = from; d <= to; d = Dates.addDays(d, 1)) if (pts.map[d] !== undefined) vals.push(pts.map[d]);
+    if (!vals.length) return null;
+    var sorted = vals.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(sorted.length / 2);
+    return {
+      from: from, to: to, partial: partial, n: vals.length,
+      mean: vals.reduce(function (a, b) { return a + b; }, 0) / vals.length,
+      median: sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2,
+      min: sorted[0], max: sorted[sorted.length - 1]
+    };
+  }
+
+  // מהחדש לישן
+  function avgBackward(pts, date, n) {
+    var out = [];
+    for (var end = date; end >= pts.first; end = Dates.addDays(end, -n)) {
+      var start = Dates.addDays(end, -(n - 1));
+      var w = avgWindow(pts, start < pts.first ? pts.first : start, end, start < pts.first);
+      if (w) out.push(w);
+    }
+    return out;
+  }
+
+  // מהחדש לישן, עם עוגן בתחילת המעקב
+  function avgForward(pts, date, n) {
+    var out = [];
+    for (var start = pts.first; start <= date; start = Dates.addDays(start, n)) {
+      var end = Dates.addDays(start, n - 1);
+      var w = avgWindow(pts, start, end > date ? date : end, end > date);
+      if (w) out.push(w);
+    }
+    return out.reverse();
+  }
+
+  function withChange(list) {
+    return list.map(function (w, i) {
+      var prev = list[i + 1];
+      var ok = prev && !w.partial && !prev.partial;
+      return Object.assign({}, w, { change: ok ? w.mean - prev.mean : null });
+    });
+  }
+
+  function avgTable(list, n, openLabel) {
+    var rows = withChange(list).map(function (w) {
+      var tag = w.partial ? ' <span class="muted">(' + openLabel + ', ' + w.n + ')</span>' : '';
+      return '<tr><td><span dir="ltr">' + P.esc(Dates.short(w.from) + '–' + Dates.short(w.to)) + '</span>' + tag + '</td>' +
+        '<td class="n num">' + Fmt.n(w.mean, 2) + '</td>' +
+        '<td class="n num">' + P.delta(w.change, 2, 'down') + '</td>' +
+        '<td class="n num">' + Fmt.n(w.median, 1) + '</td></tr>';
+    });
+    return P.table([{ label: 'תקופה', n: false }, 'ממוצע', 'שינוי', 'חציון'], rows);
+  }
+
+  function avgSheet(entries, date) {
+    var pts = avgPoints(entries, date);
+    if (!pts) return '';
+    var lines = [];
+    var folds = [];
+    AVG_LENGTHS.forEach(function (n) {
+      var back = avgBackward(pts, date, n);
+      var fwd = avgForward(pts, date, n);
+      if (back.length < 1) return;
+      var cur = back[0], prev = back[1];
+      var ch = prev && !prev.partial ? cur.mean - prev.mean : null;
+      lines.push('<tr><td>' + n + ' מול ' + n + '</td>' +
+        '<td class="n num">' + Fmt.n(cur.mean, 2) + '</td>' +
+        '<td class="n num">' + (prev ? Fmt.n(prev.mean, 2) + (prev.partial ? '*' : '') : '—') + '</td>' +
+        '<td class="n num">' + P.delta(ch, 2, 'down') + '</td>' +
+        '<td class="n num">' + P.delta(ch === null ? null : ch / n * 7, 2, 'down') + '</td></tr>');
+      folds.push(P.fold(n + ' ימים',
+        '<h4 class="avg-h">מהיום אחורה</h4>' + avgTable(back, n, 'חלקי') +
+        '<h4 class="avg-h">מתחילת המעקב קדימה</h4>' + avgTable(fwd, n, 'פתוח')));
+    });
+    var summary = P.card('ממוצעים: אחרונים מול קודמים', 'מהיום אחורה. כל שורה: ממוצע N הימים האחרונים מול N הימים שלפניהם',
+      P.table([{ label: 'חלון', n: false }, 'אחרונים', 'קודמים', 'שינוי', 'לשבוע'], lines) +
+      P.hint('* החלון הקודם חורג מתחילת המעקב, ולכן לא מחושב מולו שינוי. ' +
+        'ימים בלי שקילה פשוט לא נספרים בממוצע. לפירוט מלא בכל אורך — לחצו על החלון למטה: ' +
+        'גם מהיום אחורה וגם מתחילת המעקב קדימה (חלונות קבועים, האחרון פתוח).'));
+    return summary + folds.join('');
+  }
+
   /**
    * איזה אורך חלון לסמוך עליו.
    *
@@ -230,10 +334,14 @@
       return P.section('משקל', P.card(null, null, P.empty('עוד אין מספיק שקילות.')));
     }
 
-    var pick = recommend(entries, date);
 
     // הערך הנוכחי של כל מדד, כממוצע שבוע ולא כמדידה בודדת
     var current = function (field) {
+      if (field === 'weightKg') {
+        var pts = avgPoints(entries, date);
+        var b = pts ? avgBackward(pts, date, 7) : [];
+        return b.length ? b[0].mean : null;
+      }
       var r = Metrics.weightBlocks(entries,
         { days: 7, endDate: date, field: field });
       var complete = r.rows.filter(function (row) { return !row.partial; });
@@ -243,37 +351,21 @@
     var tile = function (m) {
       var value = current(m.value);
       return P.tile('', m.label, value === null ? '—' : Fmt.n(value, 1),
-        'ממוצע שבוע');
+        'ממוצע 7 ימים אחרונים');
     };
 
     var head = P.card(null, null,
-      P.tiles(METRICS.map(tile)) +
+      P.tiles(METRICS.filter(function (m) { return current(m.value) !== null; }).map(tile)) +
       P.hint('ימים במעקב: ' + d.spanDays + ', מ-' + Dates.short(d.firstDate) +
-        '. הערכים הם ממוצע שבוע ולא מדידה בודדת.') +
-      (pick
-        ? '<p class="lead" style="margin-top:14px">לפי חלונות של ' + pick.days +
-          ' ימים — הארוך ביותר שיש לו מספיק נתונים — המשקל ' +
-          (pick.summary.perDay < -0.005 ? 'יורד ' : pick.summary.perDay > 0.005 ? 'עולה ' : 'יציב, ') +
-          (Math.abs(pick.summary.perDay) > 0.005
-            ? Fmt.numHtml(Math.abs(pick.summary.perDay * 7), 2) + ' ק״ג בשבוע.'
-            : 'בלי שינוי משמעותי.') + '</p>'
-        : '') +
-      P.hint('כל חלון מסכם את הממוצע בתקופה שלו ומשווה לתקופה שלפניה. ' +
-        'חלון קצר מגיב מהר אבל רועש; ארוך יציב אבל איטי. ' +
-        'כשכולם מצביעים לאותו כיוון — זה אמיתי. ' +
-        'השומן והשריר מוסקים ממדידת התנגדות אחת ולכן רועשים מהמשקל ' +
-        'ותלויים זה בזה; שינוי קטן בהם אינו אומר הרבה.'));
+        '. הערך הוא ממוצע 7 הימים האחרונים, לא שקילה בודדת.'));
 
-    var cards = LENGTHS.map(function (days) {
-      return windowCard(entries, date, days);
-    }).filter(Boolean).join('');
-
-    return P.section('משקל, שומן ושריר לפי חלונות',
-      head + latestCard(entries, date) + cards);
+    return P.section('משקל — ממוצעים לפי חלונות',
+      head + avgSheet(entries, date));
   }
 
   root.WeightTab = {
     render: render, summarise: summarise, recommend: recommend,
+    avgBackward: avgBackward, avgForward: avgForward, avgPoints: avgPoints,
     LENGTHS: LENGTHS, METRICS: METRICS, metricOf: metricOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);

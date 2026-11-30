@@ -1563,3 +1563,8 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .trip__track { display: flex; direction: rtl; }
 .comp__ln { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 14px; border-bottom: 1px dashed var(--rule); }
 .comp__ln > span:first-child { color: var(--ink-soft); }
+
+/* גיליון ממוצעים במשקל */
+.avg-h { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 14px 0 6px; }
+.avg-h:first-child { margin-top: 4px; }
+.muted { color: var(--ink-faint); font-size: 11px; }
