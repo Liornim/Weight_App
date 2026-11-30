@@ -1690,6 +1690,107 @@
     return { today: today, logged: logged, days: [r0].concat(r1 ? [r1] : []) };
   }
 
+
+  /**
+   * סנכרון: האם המודל מסביר את המשקל.
+   *
+   * חלונות קבועים קדימה, מהיום השמיני של המעקב (השבוע הראשון הוא בעיקר מים).
+   * לכל מעבר בין שני חלונות עוקבים: השינוי בממוצע המשקל, והגירעון שהמודל מייחס
+   * לאותם ימים — מתזונה (בסיס × ימים פחות מה שנאכל) ומצעדים — ובסיס השריפה
+   * שהיה גורם למודל לצפות את השינוי בדיוק. השקילה של בוקר משקפת את הימים
+   * שלפניו, לכן כל שקילה נמדדת מול הימים הסגורים שעד אתמול.
+   */
+  var SYNC_LENS = [3, 5, 7, 9, 10, 11, 12, 13, 14, 18, 21, 28];
+
+  function syncOf(state, todayIso) {
+    var cfg = cfg0(state);
+    var rows = (state.rows || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var closed = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; });
+    var weighed = rows.filter(function (r) { return typeof r.weightKg === 'number'; });
+    if (!closed.length || weighed.length < 4) return null;
+    var first = state.startDate || rows[0].date;
+    var iso = function (dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); };
+    var startDn = dayNum(first) + 7;
+    var lastDn = dayNum(todayIso || weighed[weighed.length - 1].date);
+    var wMap = {};
+    weighed.forEach(function (r) { wMap[r.date] = r.weightKg; });
+    // מצטבר עד (לא כולל) כל יום
+    var cum = {};
+    var acc = { n: 0, kcal: 0, steps: 0 }, ci = 0;
+    for (var dn = dayNum(first); dn <= lastDn; dn++) {
+      var d = iso(dn);
+      cum[d] = { n: acc.n, kcal: acc.kcal, steps: acc.steps };
+      while (ci < closed.length && closed[ci].date === d) {
+        acc = { n: acc.n + 1, kcal: acc.kcal + closed[ci].kcal, steps: acc.steps + closed[ci].steps }; ci++;
+      }
+      while (ci < closed.length && closed[ci].date < d) ci++;
+    }
+    var wavg = function (a, b) {
+      var o = { w: 0, n: 0, kcal: 0, steps: 0, c: 0 };
+      for (var x = a; x <= b; x++) {
+        var k = iso(x);
+        if (wMap[k] === undefined || !cum[k]) continue;
+        o.w += wMap[k]; o.n += cum[k].n; o.kcal += cum[k].kcal; o.steps += cum[k].steps; o.c++;
+      }
+      if (!o.c) return null;
+      return { w: o.w / o.c, n: o.n / o.c, kcal: o.kcal / o.c, steps: o.steps / o.c };
+    };
+    var step = function (A, B, from, to) {
+      var dW = B.w - A.w, dn = B.n - A.n, dk = B.kcal - A.kcal, ds = B.steps - A.steps;
+      var diet = cfg.baseBurn * dn - dk, steps = cfg.kcalPerStep * ds;
+      return { from: from, to: to, days: dn, dW: dW, diet: diet, steps: steps, total: diet + steps,
+        modelKg: -(diet + steps) / 7700, base: dn > 0 ? (-dW * 7700 - cfg.kcalPerStep * ds + dk) / dn : null };
+    };
+    var lens = SYNC_LENS.map(function (n) {
+      var wins = [];
+      for (var a = startDn; a + n - 1 <= lastDn; a += n) {
+        var v = wavg(a, a + n - 1);
+        if (v) wins.push({ a: a, b: a + n - 1, v: v });
+      }
+      var steps = [];
+      for (var i = 0; i + 1 < wins.length; i++)
+        steps.push(step(wins[i].v, wins[i + 1].v, iso(wins[i].a) + '|' + iso(wins[i].b), iso(wins[i + 1].a) + '|' + iso(wins[i + 1].b)));
+      var all = wins.length > 2 ? step(wins[0].v, wins[wins.length - 1].v, null, null) : null;
+      return { n: n, windows: wins.length, steps: steps, all: all, readyBy: iso(startDn + 2 * n - 1) };
+    });
+    return { start: iso(startDn), today: iso(lastDn), cfg: cfg, lens: lens };
+  }
+
+  function syncTab() {
+    var state = read();
+    var S = syncOf(state);
+    if (!S) return P.section('סנכרון', P.card(null, null, P.empty('עוד אין מספיק נתונים.')));
+    var n0 = function (v) { return v === null ? '—' : root.Fmt.n(v, 0); };
+    var sg0 = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + root.Fmt.n(Math.abs(v), 0); };
+    var sg2 = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + root.Fmt.n(Math.abs(v), 2); };
+    var sd = function (pair) { var b = pair.split('|'); return b[0].slice(5, 7) === b[1].slice(5, 7) ? (+b[0].slice(8)) + '–' + (+b[1].slice(8)) + '.' + (+b[1].slice(5, 7)) : root.Dates.short(b[0]) + '–' + root.Dates.short(b[1]); };
+    var row = function (st, label) {
+      return '<tr' + (label ? ' class="total"' : '') + '><td>' + (label ? P.esc(label) : '<span dir="ltr">' + P.esc(sd(st.from)) + '</span><br><span class="muted">→ <span dir="ltr">' + P.esc(sd(st.to)) + '</span></span>') + '</td>' +
+        '<td class="n num">' + P.delta(st.dW, 2, 'down') + '</td>' +
+        '<td class="n num">' + sg2(st.modelKg) + '</td>' +
+        '<td class="n num"><b>' + n0(st.base) + '</b></td>' +
+        '<td class="n num">' + sg0(st.diet) + '</td>' +
+        '<td class="n num">' + sg0(st.steps) + '</td>' +
+        '<td class="n num"><b>' + sg0(st.total) + '</b></td></tr>';
+    };
+    var heads = [{ label: 'מעבר', n: false }, 'בפועל', 'מודל', 'בסיס בול', 'מתזונה', 'מצעדים', 'סה״כ'];
+    var cards = S.lens.filter(function (L) { return L.steps.length; }).map(function (L) {
+      var body = L.steps.map(function (st) { return row(st); }).join('') + (L.all ? row(L.all, 'כל התקופה') : '');
+      return P.card(L.n + ' ימים', L.windows + ' חלונות סגורים · כל מעבר = ' + L.n + ' ימים' + (L.all ? ', כל התקופה = ' + root.Fmt.n(L.all.days, 0) : ''), '<div class="sync-t">' + P.table(heads, [body]) + '</div>');
+    }).join('');
+    var waiting = S.lens.filter(function (L) { return !L.steps.length; }).map(function (L) {
+      return { k: L.n + ' ימים', v: 'מ-' + root.Dates.short(L.readyBy) };
+    });
+    var head = P.card('איך לקרוא', null,
+      P.hint('חלונות קבועים קדימה מ-' + root.Dates.short(S.start) + ' (השבוע הראשון של המעקב לא נכלל — רובו מים). ' +
+        'בכל שורה: המעבר מחלון לחלון שאחריו. "בפועל" — השינוי בממוצע המשקל; "מודל" — מה שהמודל צופה (סה״כ ÷ 7,700). ' +
+        '"בסיס בול" — בסיס השריפה שהיה נותן בדיוק את השינוי בפועל (המודל מניח ' + n0(S.cfg.baseBurn) + '). ' +
+        '"מתזונה" = בסיס × ימים פחות מה שנאכל (שלילי = אכלת מעל הבסיס); "מצעדים" = ' + S.cfg.kcalPerStep + ' × צעדים; "סה״כ" חיובי = גירעון. ' +
+        'מעבר בודד רועש מאוד (תנודת משקל של ±0.5 ק״ג ≈ ±3,850 קק״ל); "כל התקופה" אמינה יותר.'));
+    var wait = waiting.length ? P.card('חלונות שעוד מחכים', 'צריך לפחות שני חלונות שלמים', P.rows(waiting)) : '';
+    return P.section('סנכרון', head + cards + wait);
+  }
+
   function compTab() {
     var state = read();
     var sheet = compSheet(state);
@@ -2769,5 +2870,5 @@
       problems(state).map(function (line) { return P.hint('⚠ ' + line); }).join('')));
   }
 
-  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
+  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
 })(typeof window !== 'undefined' ? window : globalThis);

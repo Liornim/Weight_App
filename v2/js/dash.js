@@ -609,6 +609,7 @@
     { value: 'steps', label: 'שעות צעדים' },
     { value: 'budget', label: 'תקציב' },
     { value: 'weight', label: 'משקל' },
+    { value: 'sync', label: 'סנכרון' },
     { value: 'data', label: 'נתונים' },
     { value: 'recipes', label: 'מתכונים' }
   ];
@@ -650,6 +651,7 @@
       : state.tab === 'comp' ? root.Coach.compTab()
       : state.tab === 'catchup' ? root.Coach.catchupTab()
       : state.tab === 'trip' ? root.Coach.tripTab()
+      : state.tab === 'sync' ? root.Coach.syncTab()
       : state.tab === 'sim' ? root.Coach.simTab()
       : state.tab === 'steps' ? root.Coach.stepsTab()
       : state.tab === 'recipes' ? root.RecipesTab.render()

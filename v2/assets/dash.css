@@ -1575,3 +1575,8 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .avg-chart .ac-dot { fill: var(--brand); }
 .avg-chart .ac-open { fill: var(--card); stroke: var(--brand); stroke-width: 1.5; }
 .avg-chart .ac-v { fill: var(--ink-soft); font-size: 9px; font-family: var(--mono); }
+
+/* סנכרון */
+.sync-t .t { font-size: 10.5px; }
+.sync-t .t td, .sync-t .t th { padding-left: 3px; padding-right: 3px; }
+.sync-t tr.total td { font-weight: 600; border-top: 1px solid var(--rule); }
