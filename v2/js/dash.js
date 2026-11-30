@@ -598,6 +598,7 @@
     { value: 'home', label: 'ראשי' },
     { value: 'kpi', label: 'מדדים' },
     { value: 'comp', label: 'פיצויים' },
+    { value: 'weight', label: 'משקל' },
     { value: 'trip', label: 'נסיעה' },
     { value: 'meals', label: 'ארוחות' },
     { value: 'groups', label: 'קבוצות' },
@@ -608,7 +609,6 @@
     { value: 'sim', label: 'סימולציה' },
     { value: 'steps', label: 'שעות צעדים' },
     { value: 'budget', label: 'תקציב' },
-    { value: 'weight', label: 'משקל' },
     { value: 'sync', label: 'סנכרון' },
     { value: 'data', label: 'נתונים' },
     { value: 'recipes', label: 'מתכונים' }
