@@ -5986,6 +5986,28 @@
           "proteinG": 18.3,
           "carbG": 3,
           "fatG": 21.0
+        },
+        {
+          "time": "לילה",
+          "name": "טיסה: וויסקי",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "וויסקי (גלנליווט 12?), ~50 מ״ל",
+              "kcal": 115,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: כוס פלסטיק, ~50 מ״ל (40% אלכוהול ≈ 2.3 קק״ל למ״ל).",
+          "kcalLow": 90,
+          "kcalHigh": 160,
+          "kcal": 115,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ]
     }
