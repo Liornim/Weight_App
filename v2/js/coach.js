@@ -1594,10 +1594,26 @@
       return '<div class="trip__row"><span class="trip__lbl">' + label + '</span>' +
         '<div class="trip__track"><i class="' + cls + '" style="width:' + Math.max(0, Math.min(100, w)).toFixed(1) + '%"></i></div></div>';
     };
+    // יום פתוח בתוך נסיעה: מה נאכל עד עכשיו מול שריפה משוערת (לפי צעדים משוערים לנסיעה)
+    var openLine = function (trip) {
+      var r = (state.rows || []).filter(function (x) { return x.date >= trip.from && x.date <= trip.to && typeof x.kcal !== 'number' && Array.isArray(x.meals) && x.meals.length; })
+        .sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+      if (!r) return '';
+      var eaten = r.meals.reduce(function (a, m) { return a + (typeof m.kcal === 'number' ? m.kcal : 0); }, 0);
+      var st = typeof r.steps === 'number' ? r.steps : (trip.stepsAssumed || cfg.stepsRef || 6700);
+      var burn = cfg.baseBurn + st * cfg.kcalPerStep, v = eaten - burn;
+      return '<div class="trip__open"><b>' + sd(r.date) + ' (פתוח)</b> — אכלת עד עכשיו <b>' + n0(eaten) + '</b> מול שריפה משוערת ' + n0(burn) +
+        ' (לפי ' + root.Fmt.n(st, 0) + ' צעדים): <b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b>' +
+        (trip.budgetKcal ? ' · תקציב ' + n0(trip.budgetKcal) + ', נשאר <b>' + n0(Math.max(0, trip.budgetKcal - eaten)) + '</b>' : '') + '</div>';
+    };
     var html = trips.map(function (trip, i) {
       var tripDays = rows.filter(function (r) { return r.date >= trip.from && r.date <= trip.to; });
-      if (trip.from > today || !tripDays.length) {
+      if (trip.from > today) {
         return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to), '<div class="trip__sum">עוד לא התחילה.</div>');
+      }
+      if (!tripDays.length) {
+        return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to),
+          '<div class="trip__sum">התחילה — עוד אין יום סגור.</div>' + openLine(trip));
       }
       var excess = tripDays.reduce(function (a, r) { return a + r.kcal - burnOf(r); }, 0);
       var next = trips[i + 1];
@@ -1609,7 +1625,7 @@
         var perDef = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
         return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550.',
           '<div class="trip__sum"><div>גירעון בנסיעה: <b class="score__mark--ok">' + n0(-excess) + '</b> קק״ל (~' + (-excess / 7700).toFixed(2) + ' ק״ג) — אין מה לסגור.</div></div>' +
-          '<div class="trip__days"><div><h4>לפי ימים (+ עודף / − גירעון)</h4>' + perDef + '</div></div>');
+          openLine(trip) + '<div class="trip__days"><div><h4>לפי ימים (+ עודף / − גירעון)</h4>' + perDef + '</div></div>');
       }
       var big = '<div class="trip__sum">' +
         '<div>עודף בנסיעה: <b class="score__mark--no">' + n0(excess) + '</b> קק״ל (~' + (excess / 7700).toFixed(2) + ' ק״ג)</div>' +
@@ -1622,9 +1638,9 @@
       var perAfter = after.map(function (r) { var v = burnOf(r) - r.kcal; return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v >= 0 ? 'ok' : 'no') + '">' + (v >= 0 ? '−' : '+') + n0(v) + '</b></div>'; }).join('');
       var days = '<div class="trip__days"><div><h4>בנסיעה (+ עודף / − גירעון)</h4>' + perTrip + '</div>' +
         (perAfter ? '<div><h4>אחרי (סגרת)</h4>' + perAfter + '</div>' : '') + '</div>';
-      return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי.', big + chart + days);
+      return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי.', big + openLine(trip) + chart + days);
     }).join('');
-    return P.section('נסיעה', html + P.hint('יום פתוח (היום) נספר רק אחרי שהוא נסגר.'));
+    return P.section('נסיעה', html + P.hint('יום פתוח נספר בסה״כ רק אחרי שהוא נסגר; עד אז מוצגת שורה משוערת לפי הצעדים המשוערים לנסיעה.'));
   }
 
   function tripTabOld() {
