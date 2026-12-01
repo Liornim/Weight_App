@@ -6129,20 +6129,20 @@
             },
             {
               "cat": "veg",
-              "name": "גזר בייבי (~100 גרם)",
-              "kcal": 35,
-              "proteinG": 0.6,
-              "carbG": 8,
+              "name": "גזר בייבי, ~חצי מהצלחת (~50 גרם)",
+              "kcal": 18,
+              "proteinG": 0.3,
+              "carbG": 4,
               "fatG": 0.1
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונה: ביצה גדולה אחת, ~17 גזרי בייבי (~100 גרם).",
-          "kcalLow": 90,
-          "kcalHigh": 125,
-          "kcal": 107,
-          "proteinG": 6.9,
-          "carbG": 8.4,
+          "basisNote": "לפי תמונה: ביצה גדולה אחת; אכל בערך חצי מ-~17 גזרי בייבי (~50 גרם).",
+          "kcalLow": 80,
+          "kcalHigh": 105,
+          "kcal": 90,
+          "proteinG": 6.6,
+          "carbG": 4.4,
           "fatG": 5.1
         }
       ]
