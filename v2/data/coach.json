@@ -6114,6 +6114,36 @@
           "proteinG": 5.2,
           "carbG": 22.4,
           "fatG": 7.8
+        },
+        {
+          "time": "צהריים",
+          "name": "משרד: ביצה קשה וגזר בייבי",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "ביצה קשה",
+              "kcal": 72,
+              "proteinG": 6.3,
+              "carbG": 0.4,
+              "fatG": 5
+            },
+            {
+              "cat": "veg",
+              "name": "גזר בייבי (~100 גרם)",
+              "kcal": 35,
+              "proteinG": 0.6,
+              "carbG": 8,
+              "fatG": 0.1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: ביצה גדולה אחת, ~17 גזרי בייבי (~100 גרם).",
+          "kcalLow": 90,
+          "kcalHigh": 125,
+          "kcal": 107,
+          "proteinG": 6.9,
+          "carbG": 8.4,
+          "fatG": 5.1
         }
       ]
     }
