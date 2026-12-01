@@ -6030,6 +6030,68 @@
           "proteinG": 4.9,
           "carbG": 21.4,
           "fatG": 6
+        },
+        {
+          "time": "בוקר",
+          "name": "טיסה — ארוחת בוקר: חביתה, לביבה, סלט, פטה פסטו, כפית שמנת, פירות",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "חביתה (2–3 ביצים)",
+              "kcal": 230,
+              "proteinG": 15,
+              "carbG": 2,
+              "fatG": 18
+            },
+            {
+              "cat": "fried",
+              "name": "לביבת תפוח אדמה",
+              "kcal": 150,
+              "proteinG": 2,
+              "carbG": 17,
+              "fatG": 8
+            },
+            {
+              "cat": "veg",
+              "name": "סלט מלפפונים, שרי ועלים (בלי שמן)",
+              "kcal": 30,
+              "proteinG": 1,
+              "carbG": 6,
+              "fatG": 0.2
+            },
+            {
+              "cat": "dairy",
+              "name": "פטה פסטו (~60 גרם)",
+              "kcal": 180,
+              "proteinG": 8,
+              "carbG": 2,
+              "fatG": 15.5
+            },
+            {
+              "cat": "dairy",
+              "name": "כפית גבינת שמנת",
+              "kcal": 15,
+              "proteinG": 0.3,
+              "carbG": 0.3,
+              "fatG": 1.5
+            },
+            {
+              "cat": "veg",
+              "name": "סלט פירות",
+              "kcal": 80,
+              "proteinG": 1,
+              "carbG": 19,
+              "fatG": 0.3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונות ותפריט אל על. לא נגע בשמן, בחמאה ובגרעינים. חביתה ~2–3 ביצים, פטה פסטו ~60 גרם, סלט פירות קטן.",
+          "kcalLow": 560,
+          "kcalHigh": 800,
+          "kcal": 685,
+          "proteinG": 27.3,
+          "carbG": 46.3,
+          "fatG": 43.5
         }
       ]
     }
