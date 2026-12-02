@@ -1606,14 +1606,24 @@
         ' (לפי ' + root.Fmt.n(st, 0) + ' צעדים): <b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b>' +
         (trip.budgetKcal ? ' · תקציב ' + n0(trip.budgetKcal) + ', נשאר <b>' + n0(Math.max(0, trip.budgetKcal - eaten)) + '</b>' : '') + '</div>';
     };
+    // יום פתוח בנסיעה נכנס לגרף כיום זמני: מה שנאכל עד עכשיו, וצעדים עד עכשיו (או הצעדים המשוערים לנסיעה)
+    var openRow = function (trip) {
+      var r = (state.rows || []).filter(function (x) { return x.date >= trip.from && x.date <= trip.to && typeof x.kcal !== 'number' && Array.isArray(x.meals) && x.meals.length; })
+        .sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+      if (!r) return null;
+      return { date: r.date, open: true,
+        kcal: r.meals.reduce(function (a, m) { return a + (typeof m.kcal === 'number' ? m.kcal : 0); }, 0),
+        steps: typeof r.steps === 'number' ? r.steps : (trip.stepsAssumed || 6700) };
+    };
     var html = trips.map(function (trip, i) {
       var tripDays = rows.filter(function (r) { return r.date >= trip.from && r.date <= trip.to; });
       if (trip.from > today) {
         return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to), '<div class="trip__sum">עוד לא התחילה.</div>');
       }
+      var op = openRow(trip);
+      if (op && !tripDays.some(function (r) { return r.date === op.date; })) tripDays = tripDays.concat([op]);
       if (!tripDays.length) {
-        return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to),
-          '<div class="trip__sum">התחילה — עוד אין יום סגור.</div>' + openLine(trip));
+        return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to), '<div class="trip__sum">התחילה — עוד אין ימים.</div>');
       }
       var excess = tripDays.reduce(function (a, r) { return a + r.kcal - burnOf(r); }, 0);
       var next = trips[i + 1];
@@ -1622,10 +1632,10 @@
       var left = excess - closed;
       var pct = excess > 0 ? closed / excess * 100 : 100;
       if (excess <= 0) {
-        var perDef = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
+        var perDef = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + (r.open ? ' <small class="muted">(פתוח)</small>' : '') + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
         return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550.',
           '<div class="trip__sum"><div>גירעון בנסיעה: <b class="score__mark--ok">' + n0(-excess) + '</b> קק״ל (~' + (-excess / 7700).toFixed(2) + ' ק״ג) — אין מה לסגור.</div></div>' +
-          openLine(trip) + '<div class="trip__days"><div><h4>לפי ימים (+ עודף / − גירעון)</h4>' + perDef + '</div></div>');
+          '<div class="trip__days"><div><h4>לפי ימים (+ עודף / − גירעון)</h4>' + perDef + '</div></div>');
       }
       var big = '<div class="trip__sum">' +
         '<div>עודף בנסיעה: <b class="score__mark--no">' + n0(excess) + '</b> קק״ל (~' + (excess / 7700).toFixed(2) + ' ק״ג)</div>' +
@@ -1634,13 +1644,13 @@
       var chart = '<div class="trip__bars">' +
         bar(100, 'trip__b-used', 'עודף ' + n0(excess)) +
         bar(pct, 'trip__b-ok', 'סגרת ' + n0(Math.max(0, closed))) + '</div>';
-      var perTrip = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
+      var perTrip = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + (r.open ? ' <small class="muted">(פתוח)</small>' : '') + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
       var perAfter = after.map(function (r) { var v = burnOf(r) - r.kcal; return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v >= 0 ? 'ok' : 'no') + '">' + (v >= 0 ? '−' : '+') + n0(v) + '</b></div>'; }).join('');
       var days = '<div class="trip__days"><div><h4>בנסיעה (+ עודף / − גירעון)</h4>' + perTrip + '</div>' +
         (perAfter ? '<div><h4>אחרי (סגרת)</h4>' + perAfter + '</div>' : '') + '</div>';
-      return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי.', big + openLine(trip) + chart + days);
+      return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי.', big + chart + days + (op ? '<p class="hint" style="margin-top:8px">היום הפתוח נכלל זמנית: מה שנאכל עד עכשיו מול ' + root.Fmt.n(op.steps, 0) + ' צעדים. מתעדכן עם כל רישום.</p>' : ''));
     }).join('');
-    return P.section('נסיעה', html + P.hint('יום פתוח נספר בסה״כ רק אחרי שהוא נסגר; עד אז מוצגת שורה משוערת לפי הצעדים המשוערים לנסיעה.'));
+    return P.section('נסיעה', html + P.hint('יום פתוח בנסיעה נכלל זמנית לפי מה שנרשם עד עכשיו, ומתעדכן עד שהוא נסגר.'));
   }
 
   function tripTabOld() {
