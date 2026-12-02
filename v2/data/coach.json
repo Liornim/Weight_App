@@ -6169,7 +6169,7 @@
         },
         {
           "time": "ערב",
-          "name": "GameDay: בירה כהה, פיינט",
+          "name": "GameDay: בירה כהה פיינט + חצי פיינט",
           "items": [
             {
               "cat": "alcohol",
@@ -6178,15 +6178,23 @@
               "proteinG": 2.5,
               "carbG": 25,
               "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "עוד בירה כהה, חצי כמות (~240 מ״ל)",
+              "kcal": 140,
+              "proteinG": 1.2,
+              "carbG": 12.5,
+              "fatG": 0
             }
           ],
           "basis": "estimate",
           "basisNote": "לפי תמונה: כוס פיינט אמריקאית 16oz, בירה כהה ~5.5–6.5% ≈ 55–65 קק״ל ל-100 מ״ל. הערכה גבוהה.",
-          "kcalLow": 220,
-          "kcalHigh": 320,
-          "kcal": 280,
-          "proteinG": 2.5,
-          "carbG": 25,
+          "kcalLow": 330,
+          "kcalHigh": 480,
+          "kcal": 420,
+          "proteinG": 3.7,
+          "carbG": 37.5,
           "fatG": 0
         }
       ],
