@@ -6196,6 +6196,60 @@
           "proteinG": 3.7,
           "carbG": 37.5,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "GameDay: Bacon Philly (סטייק), מנה שלמה, בלי צ׳יפס",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "לחמניית הוגי (~25–30 ס״מ)",
+              "kcal": 400,
+              "proteinG": 13,
+              "carbG": 72,
+              "fatG": 5
+            },
+            {
+              "cat": "meat",
+              "name": "סטייק פרוס (~150 גרם)",
+              "kcal": 330,
+              "proteinG": 36,
+              "carbG": 0,
+              "fatG": 20
+            },
+            {
+              "cat": "dairy",
+              "name": "רוטב גבינה של הבית (כמות נדיבה)",
+              "kcal": 250,
+              "proteinG": 7,
+              "carbG": 8,
+              "fatG": 20
+            },
+            {
+              "cat": "meat",
+              "name": "בייקון פירורים (כמות נדיבה)",
+              "kcal": 175,
+              "proteinG": 11,
+              "carbG": 0,
+              "fatG": 14
+            },
+            {
+              "cat": "veg",
+              "name": "פלפלים, פטריות ובצל מקורמל (עם שמן)",
+              "kcal": 80,
+              "proteinG": 2,
+              "carbG": 8,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה ותיאור התפריט: לחמנייה ~25–30 ס״מ, ~150 גרם סטייק, רוטב גבינה ובייקון בכמות נדיבה, ירקות מוקפצים. נאכל הכל, בלי צ׳יפס.",
+          "kcalLow": 1100,
+          "kcalHigh": 1400,
+          "kcal": 1235,
+          "proteinG": 69,
+          "carbG": 88,
+          "fatG": 64
         }
       ],
       "steps": 9783
