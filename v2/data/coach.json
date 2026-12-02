@@ -6385,6 +6385,28 @@
           "proteinG": 6,
           "carbG": 1,
           "fatG": 6
+        },
+        {
+          "time": "צהריים",
+          "name": "גזר בייבי",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "גזר בייבי, 8 יח׳ (~50 גרם)",
+              "kcal": 18,
+              "proteinG": 0.3,
+              "carbG": 4,
+              "fatG": 0.1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "8 גזרי בייבי קטנים, כמו אתמול (~50 גרם).",
+          "kcalLow": 15,
+          "kcalHigh": 25,
+          "kcal": 18,
+          "proteinG": 0.3,
+          "carbG": 4,
+          "fatG": 0.1
         }
       ]
     }
