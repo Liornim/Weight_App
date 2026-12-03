@@ -6622,6 +6622,66 @@
           "proteinG": 1.3,
           "carbG": 27,
           "fatG": 0.4
+        },
+        {
+          "time": "בוקר",
+          "name": "בננה",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "בננה בינונית",
+              "kcal": 105,
+              "proteinG": 1.3,
+              "carbG": 27,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "בננה בינונית (~118 גרם נטו), ערכים סטנדרטיים.",
+          "kcalLow": 90,
+          "kcalHigh": 125,
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbG": 27,
+          "fatG": 0.4
+        },
+        {
+          "time": "בוקר",
+          "name": "בופה מלון: יוגורט יווני עם תותים ואננס",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט יווני צ׳ובאני מחלב מלא, טבעי (~120 גרם)",
+              "kcal": 115,
+              "proteinG": 11,
+              "carbG": 4.5,
+              "fatG": 5.5
+            },
+            {
+              "cat": "veg",
+              "name": "תותים (~60 גרם)",
+              "kcal": 20,
+              "proteinG": 0.4,
+              "carbG": 4.6,
+              "fatG": 0.2
+            },
+            {
+              "cat": "veg",
+              "name": "אננס (~35 גרם)",
+              "kcal": 18,
+              "proteinG": 0.2,
+              "carbG": 4.5,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: קערית קטנה; ערכי היוגורט לפי ~100 קק״ל/9.5 ח׳ ל-100 גרם (מזיכרון, לא תווית).",
+          "kcalLow": 120,
+          "kcalHigh": 210,
+          "kcal": 153,
+          "proteinG": 11.6,
+          "carbG": 13.6,
+          "fatG": 5.7
         }
       ]
     }
