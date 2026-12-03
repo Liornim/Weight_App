@@ -6473,6 +6473,74 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "55 South: כריך + מק אנד צ׳יז + צ׳יפס",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "כריך צ׳בטה עם בשר ופלפלים (~70% מהמנה)",
+              "kcal": 700,
+              "proteinG": 28,
+              "carbG": 60,
+              "fatG": 32
+            },
+            {
+              "cat": "dairy",
+              "name": "מק אנד צ׳יז אפוי עם פירורים (~70% מהקערה)",
+              "kcal": 770,
+              "proteinG": 23,
+              "carbG": 65,
+              "fatG": 45
+            },
+            {
+              "cat": "snacks",
+              "name": "צ׳יפס Lay's שקית קטנה (~70%)",
+              "kcal": 110,
+              "proteinG": 1.5,
+              "carbG": 11,
+              "fatG": 7
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונות ו'70% מאלו' לפי נועם. סוג הבשר בכריך לא ידוע — הערכה גנרית בצד הגבוה. מנה מלאה: כריך ~1,000, מק ~1,100, צ׳יפס 160.",
+          "kcalLow": 1250,
+          "kcalHigh": 1900,
+          "kcal": 1580,
+          "proteinG": 52.5,
+          "carbG": 136,
+          "fatG": 84
+        },
+        {
+          "time": "ערב",
+          "name": "55 South: אולד פאשנד + נגרוני",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "אולד פאשנד",
+              "kcal": 190,
+              "proteinG": 0,
+              "carbG": 5,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "נגרוני",
+              "kcal": 210,
+              "proteinG": 0,
+              "carbG": 9,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "אולד פאשנד ~60 מ״ל בורבון + סוכר; נגרוני ~90 מ״ל (ג׳ין/קמפרי/ורמוט).",
+          "kcalLow": 330,
+          "kcalHigh": 480,
+          "kcal": 400,
+          "proteinG": 0,
+          "carbG": 14,
+          "fatG": 0
         }
       ]
     }
