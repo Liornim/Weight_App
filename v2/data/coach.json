@@ -6578,6 +6578,50 @@
           "proteinG": 1.7,
           "carbG": 26,
           "fatG": 0.5
+        },
+        {
+          "time": "בוקר",
+          "name": "מיץ תפוזים",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "מיץ תפוזים, כוס (~240 מ״ל)",
+              "kcal": 110,
+              "proteinG": 1.7,
+              "carbG": 26,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "כוס בופה מלון, הנחה ~240 מ״ל (הוערך גבוה; כוס מיץ קטנה ~180 מ״ל ≈ 85).",
+          "kcalLow": 80,
+          "kcalHigh": 120,
+          "kcal": 110,
+          "proteinG": 1.7,
+          "carbG": 26,
+          "fatG": 0.5
+        },
+        {
+          "time": "בוקר",
+          "name": "בננה",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "בננה בינונית",
+              "kcal": 105,
+              "proteinG": 1.3,
+              "carbG": 27,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "בננה בינונית (~118 גרם נטו), ערכים סטנדרטיים.",
+          "kcalLow": 90,
+          "kcalHigh": 125,
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbG": 27,
+          "fatG": 0.4
         }
       ]
     }
