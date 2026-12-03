@@ -6451,6 +6451,28 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "קאוולן סוליסט — מזיגה",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "Kavalan Solist Vinho Barrique 55.6%, מזיגה אחת (~50 מ״ל)",
+              "kcal": 155,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "מזיגה נוספת על ה-4 בכוס גלנקרן; הנחה ~50 מ״ל כמו הקודמות (הוערך גבוה). 55.6% ≈ 3.1 קק״ל למ״ל.",
+          "kcalLow": 90,
+          "kcalHigh": 190,
+          "kcal": 155,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ]
     }
