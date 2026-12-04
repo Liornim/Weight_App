@@ -6748,6 +6748,28 @@
           "proteinG": 6,
           "carbG": 1,
           "fatG": 6
+        },
+        {
+          "time": "ערב",
+          "name": "וויסקי — 2 כוסות",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "וויסקי, 2 מזיגות בכוס גלנקרן ~50 מ״ל כל אחת (~100 מ״ל)",
+              "kcal": 250,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "כמו אתמול: ~50 מ״ל למזיגה, ~45% ≈ 2.5 קק״ל למ״ל (הוערך גבוה).",
+          "kcalLow": 175,
+          "kcalHigh": 310,
+          "kcal": 250,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ]
     }
