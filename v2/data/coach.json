@@ -6770,6 +6770,104 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "Seorai: בשרים (שליש מהשולחן)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "מגש חזיר — בטן מגולגלת, לחי/צוואר (~1 ק״ג נא לשולחן, שליש)",
+              "kcal": 1070,
+              "proteinG": 47,
+              "carbG": 0,
+              "fatG": 97
+            },
+            {
+              "cat": "meat",
+              "name": "צלעות/צוואר חזיר מושרה (~600 גרם נא לשולחן, שליש)",
+              "kcal": 550,
+              "proteinG": 33,
+              "carbG": 12,
+              "fatG": 40
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונות; נועם אכל שליש. בטן חזיר ~500 קק״ל/100 ג׳ נא, חלק מהשומן נמס בצלייה. הוערך גבוה.",
+          "kcalLow": 1200,
+          "kcalHigh": 2000,
+          "kcal": 1620,
+          "proteinG": 80,
+          "carbG": 12,
+          "fatG": 137
+        },
+        {
+          "time": "ערב",
+          "name": "Seorai: תוספות (שליש)",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "גפצ׳ה, דפי אורז, דגי־קציצה מוקפצים (שליש)",
+              "kcal": 330,
+              "proteinG": 6,
+              "carbG": 55,
+              "fatG": 9
+            },
+            {
+              "cat": "veg",
+              "name": "קימצ׳י, נבטים, צנון, חמוצים, סלט בצל, קלמארי חריף (שליש)",
+              "kcal": 100,
+              "proteinG": 4,
+              "carbG": 14,
+              "fatG": 3
+            },
+            {
+              "cat": "fat",
+              "name": "רטבים — סמג׳אנג, שמן שומשום ומלח (שליש)",
+              "kcal": 70,
+              "proteinG": 1,
+              "carbG": 4,
+              "fatG": 6
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: ~10 קעריות תוספת לשולחן, נועם אכל שליש.",
+          "kcalLow": 350,
+          "kcalHigh": 700,
+          "kcal": 500,
+          "proteinG": 11,
+          "carbG": 73,
+          "fatG": 18
+        },
+        {
+          "time": "ערב",
+          "name": "Seorai: בירה + סוג׳ו (שליש)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "בירה — שליש משני קנקנים (~1.2 ליטר)",
+              "kcal": 520,
+              "proteinG": 4,
+              "carbG": 40,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "סוג׳ו טבעי (בקבוק 360 מ״ל, שליש)",
+              "kcal": 170,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "קנקן ~1.8 ליטר (60oz) × 2 ÷ 3 ≈ 1.2 ליטר × ~43 קק״ל/100 מ״ל. סוג׳ו ~16.5%, בקבוק ~510 קק״ל.",
+          "kcalLow": 500,
+          "kcalHigh": 850,
+          "kcal": 690,
+          "proteinG": 4,
+          "carbG": 40,
+          "fatG": 0
         }
       ]
     },
