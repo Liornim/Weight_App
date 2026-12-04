@@ -6868,6 +6868,28 @@
           "proteinG": 4,
           "carbG": 40,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "Seorai: קערית אורז",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "קערית אורז לבן קוריאנית (~210 גרם מבושל)",
+              "kcal": 300,
+              "proteinG": 5.5,
+              "carbG": 66,
+              "fatG": 0.6
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "קערית נירוסטה סטנדרטית (gonggi-bap) ~210 גרם אורז מבושל.",
+          "kcalLow": 250,
+          "kcalHigh": 330,
+          "kcal": 300,
+          "proteinG": 5.5,
+          "carbG": 66,
+          "fatG": 0.6
         }
       ]
     },
