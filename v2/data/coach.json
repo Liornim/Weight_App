@@ -6908,7 +6908,53 @@
     },
     {
       "date": "2026-12-04",
-      "weightKg": 87.8
+      "weightKg": 87.8,
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "2 ביצים קשות",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "2 ביצים קשות גדולות",
+              "kcal": 155,
+              "proteinG": 12.6,
+              "carbG": 1.1,
+              "fatG": 10.6
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "ביצה גדולה ~50 גרם = ~78 קק״ל, 6.3 חלבון.",
+          "kcalLow": 140,
+          "kcalHigh": 170,
+          "kcal": 155,
+          "proteinG": 12.6,
+          "carbG": 1.1,
+          "fatG": 10.6
+        },
+        {
+          "time": "צהריים",
+          "name": "סטרינג צ׳יז",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "Frigo Cheese Heads סטרינג מוצרלה (28 גרם)",
+              "kcal": 80,
+              "proteinG": 6,
+              "carbG": 1,
+              "fatG": 6
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "מהתווית: יחידה 28 גרם = 80 קק״ל, 6 חלבון, 1 פחמ׳, 6 שומן.",
+          "kcalLow": 80,
+          "kcalHigh": 80,
+          "kcal": 80,
+          "proteinG": 6,
+          "carbG": 1,
+          "fatG": 6
+        }
+      ]
     }
   ],
   "summary": {
