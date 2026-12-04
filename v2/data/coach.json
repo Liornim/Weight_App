@@ -6975,6 +6975,28 @@
           "proteinG": 6,
           "carbG": 1,
           "fatG": 6
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "קוביית פרי מהקרואסון",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "קוביית אננס/מנגו אחת מהקרואסון (~15 גרם, עם מעט קרם)",
+              "kcal": 15,
+              "proteinG": 0.1,
+              "carbG": 3.5,
+              "fatG": 0.2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "קוביה אחת בלבד, את הקרואסון לא אכל.",
+          "kcalLow": 8,
+          "kcalHigh": 25,
+          "kcal": 15,
+          "proteinG": 0.1,
+          "carbG": 3.5,
+          "fatG": 0.2
         }
       ]
     }
