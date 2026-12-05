@@ -7105,6 +7105,28 @@
           "proteinG": 63,
           "carbG": 115.5,
           "fatG": 86
+        },
+        {
+          "time": "ערב",
+          "name": "Farmers Union: איולי",
+          "items": [
+            {
+              "cat": "fat",
+              "name": "איולי/מיונז מהקערית (~2/3, ~40 גרם)",
+              "kcal": 260,
+              "proteinG": 0.5,
+              "carbG": 1,
+              "fatG": 28
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "קערית ~60 גרם (~380 קק״ל מלאה); כמות לא נאמרה — הוערכו ~2/3 (גבוה).",
+          "kcalLow": 130,
+          "kcalHigh": 380,
+          "kcal": 260,
+          "proteinG": 0.5,
+          "carbG": 1,
+          "fatG": 28
         }
       ]
     }
