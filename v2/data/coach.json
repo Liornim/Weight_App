@@ -7051,6 +7051,60 @@
           "proteinG": 6.6,
           "carbG": 11,
           "fatG": 11.5
+        },
+        {
+          "time": "ערב",
+          "name": "Farmers Union: Grass Fed Burger + ביצה + צ׳יפס",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "קציצת בקר grass-fed (~170 גרם מבושל) + צ׳דר לבן",
+              "kcal": 550,
+              "proteinG": 42,
+              "carbG": 1,
+              "fatG": 42
+            },
+            {
+              "cat": "dairy",
+              "name": "ביצת עין",
+              "kcal": 90,
+              "proteinG": 6,
+              "carbG": 0.5,
+              "fatG": 7
+            },
+            {
+              "cat": "grains",
+              "name": "לחמניית בריוש שלמה",
+              "kcal": 300,
+              "proteinG": 8,
+              "carbG": 45,
+              "fatG": 9
+            },
+            {
+              "cat": "veg",
+              "name": "חסה, עגבנייה, חמוצים, בצל כבוש",
+              "kcal": 20,
+              "proteinG": 1,
+              "carbG": 4,
+              "fatG": 0
+            },
+            {
+              "cat": "fried",
+              "name": "צ׳יפס בשומן בקר — מנה מלאה",
+              "kcal": 550,
+              "proteinG": 6,
+              "carbG": 65,
+              "fatG": 28
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה; נועם אכל את כל ההמבורגר כולל הלחמנייה והצ׳יפס. איולי/קטשופ — לא ידוע, לא נכלל.",
+          "kcalLow": 1300,
+          "kcalHigh": 1750,
+          "kcal": 1510,
+          "proteinG": 63,
+          "carbG": 115.5,
+          "fatG": 86
         }
       ]
     }
