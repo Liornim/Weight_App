@@ -7127,11 +7127,33 @@
           "proteinG": 0.5,
           "carbG": 1,
           "fatG": 22
+        },
+        {
+          "time": "ערב",
+          "name": "Farmers Union: גינס ליטר",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "גינס דראפט — ליטר (~2 פיינטים)",
+              "kcal": 360,
+              "proteinG": 3,
+              "carbG": 30,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גינס דראפט ~125 קק״ל ל-12oz (≈35–36 קק״ל ל-100 מ״ל) × 1,000 מ״ל.",
+          "kcalLow": 340,
+          "kcalHigh": 420,
+          "kcal": 360,
+          "proteinG": 3,
+          "carbG": 30,
+          "fatG": 0
         }
       ],
-      "kcal": 2485,
-      "proteinG": 99.5,
-      "carbG": 172.6,
+      "kcal": 2845,
+      "proteinG": 102.5,
+      "carbG": 202.6,
       "fatG": 154.5,
       "steps": 9781
     }
