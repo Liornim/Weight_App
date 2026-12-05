@@ -7112,23 +7112,28 @@
           "items": [
             {
               "cat": "fat",
-              "name": "איולי/מיונז מהקערית (~2/3, ~40 גרם)",
-              "kcal": 260,
+              "name": "איולי/מיונז — קערית קטנה (~30 גרם)",
+              "kcal": 200,
               "proteinG": 0.5,
               "carbG": 1,
-              "fatG": 28
+              "fatG": 22
             }
           ],
           "basis": "estimate",
-          "basisNote": "קערית ~60 גרם (~380 קק״ל מלאה); כמות לא נאמרה — הוערכו ~2/3 (גבוה).",
+          "basisNote": "לפי נועם: קערית קטנה (~1oz ≈ 30 גרם, ~7 קק״ל/גרם).",
           "kcalLow": 130,
-          "kcalHigh": 380,
-          "kcal": 260,
+          "kcalHigh": 260,
+          "kcal": 200,
           "proteinG": 0.5,
           "carbG": 1,
-          "fatG": 28
+          "fatG": 22
         }
-      ]
+      ],
+      "kcal": 2485,
+      "proteinG": 99.5,
+      "carbG": 172.6,
+      "fatG": 154.5,
+      "steps": 9781
     }
   ],
   "summary": {
