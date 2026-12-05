@@ -7013,6 +7013,44 @@
           "proteinG": 4.8,
           "carbG": 42,
           "fatG": 12.4
+        },
+        {
+          "time": "ערב",
+          "name": "Farmers Union: Crab Cake ×1",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "כדור סרטן מטוגן אחד (~50 גרם)",
+              "kcal": 115,
+              "proteinG": 6,
+              "carbG": 7,
+              "fatG": 7
+            },
+            {
+              "cat": "fat",
+              "name": "רוטב שמנת-פלפל אדום (רבע מהמנה)",
+              "kcal": 40,
+              "proteinG": 0.3,
+              "carbG": 1,
+              "fatG": 4
+            },
+            {
+              "cat": "veg",
+              "name": "סלט שומר ותפוז (קצת)",
+              "kcal": 15,
+              "proteinG": 0.3,
+              "carbG": 3,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "1 מתוך 4 כדורי Dungeness crab cake, לפי תמונה.",
+          "kcalLow": 130,
+          "kcalHigh": 220,
+          "kcal": 170,
+          "proteinG": 6.6,
+          "carbG": 11,
+          "fatG": 11.5
         }
       ]
     }
