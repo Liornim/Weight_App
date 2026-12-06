@@ -7398,7 +7398,47 @@
     },
     {
       "date": "2026-12-06",
-      "weightKg": 89.2
+      "weightKg": 89.2,
+      "meals": [
+        {
+          "time": "בוקר",
+          "name": "בופה מלון: יוגורט עם פירות + בננה",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט יווני צ׳ובאני מחלב מלא (~120 גרם)",
+              "kcal": 115,
+              "proteinG": 11,
+              "carbG": 4.5,
+              "fatG": 5.5
+            },
+            {
+              "cat": "veg",
+              "name": "תותים ואננס (~130 גרם)",
+              "kcal": 50,
+              "proteinG": 0.7,
+              "carbG": 12,
+              "fatG": 0.3
+            },
+            {
+              "cat": "veg",
+              "name": "בננה בינונית",
+              "kcal": 105,
+              "proteinG": 1.3,
+              "carbG": 27,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "כמו אתמול, בלי הפריטטות.",
+          "kcalLow": 230,
+          "kcalHigh": 320,
+          "kcal": 270,
+          "proteinG": 13.0,
+          "carbG": 43.5,
+          "fatG": 6.2
+        }
+      ]
     }
   ],
   "summary": {
