@@ -7506,45 +7506,45 @@
             },
             {
               "cat": "dairy",
-              "name": "גבינות — צלחת קטנה (~80 גרם)",
-              "kcal": 320,
-              "proteinG": 19,
-              "carbG": 1,
-              "fatG": 26
+              "name": "גבינות — כ-3 צלחות קטנות (~240 גרם)",
+              "kcal": 960,
+              "proteinG": 57,
+              "carbG": 3,
+              "fatG": 78
             },
             {
               "cat": "meat",
-              "name": "סלמי ובשר מיובש (~50 גרם)",
-              "kcal": 190,
-              "proteinG": 13,
-              "carbG": 0.5,
-              "fatG": 15
+              "name": "סלמי ובשר מיובש — כ-3 צלחות (~150 גרם)",
+              "kcal": 570,
+              "proteinG": 39,
+              "carbG": 1.5,
+              "fatG": 45
             },
             {
               "cat": "fat",
-              "name": "זיתים + מעט אגוזים מסוכרים",
-              "kcal": 90,
-              "proteinG": 1,
-              "carbG": 5,
-              "fatG": 7
+              "name": "זיתים + מעט אגוזים מסוכרים — כ-3 צלחות",
+              "kcal": 270,
+              "proteinG": 3,
+              "carbG": 15,
+              "fatG": 21
             },
             {
               "cat": "grains",
-              "name": "קרקר ופרוסת לחם דגנים",
-              "kcal": 130,
-              "proteinG": 3.5,
-              "carbG": 21,
-              "fatG": 3
+              "name": "קרקרים ולחם דגנים — כ-3 צלחות",
+              "kcal": 390,
+              "proteinG": 10,
+              "carbG": 63,
+              "fatG": 9
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונות: צלחת גבינות ונקניקים קטנה אחת + 2 ביסים.",
-          "kcalLow": 800,
-          "kcalHigh": 1150,
-          "kcal": 965,
-          "proteinG": 45.5,
-          "carbG": 45.5,
-          "fatG": 65
+          "basisNote": "לפי נועם: ~3 צלחות כמו בתמונה (נשנוש), + 2 ביסים.",
+          "kcalLow": 1900,
+          "kcalHigh": 2800,
+          "kcal": 2425,
+          "proteinG": 118,
+          "carbG": 100.5,
+          "fatG": 167
         },
         {
           "time": "אחר הצהריים",
