@@ -7581,49 +7581,49 @@
       "meals": [
         {
           "time": "צהריים",
-          "name": "סושי בוריטו סלמון + קולה זירו",
+          "name": "חצי סושי בוריטו סלמון + קולה זירו",
           "items": [
             {
               "cat": "grains",
-              "name": "אורז סושי (~250 גרם)",
-              "kcal": 330,
-              "proteinG": 6,
-              "carbG": 72,
-              "fatG": 1
+              "name": "אורז סושי (~125 גרם)",
+              "kcal": 165.0,
+              "proteinG": 3.0,
+              "carbG": 36.0,
+              "fatG": 0.5
             },
             {
               "cat": "meat",
-              "name": "סלמון (~100 גרם)",
-              "kcal": 200,
-              "proteinG": 22,
-              "carbG": 0,
-              "fatG": 12
+              "name": "סלמון (~50 גרם)",
+              "kcal": 100.0,
+              "proteinG": 11.0,
+              "carbG": 0.0,
+              "fatG": 6.0
             },
             {
               "cat": "veg",
               "name": "מלפפון, כרוב סגול, גזר, חסה, אצה",
-              "kcal": 35,
-              "proteinG": 2,
-              "carbG": 7,
-              "fatG": 0
+              "kcal": 17.5,
+              "proteinG": 1.0,
+              "carbG": 3.5,
+              "fatG": 0.0
             },
             {
               "cat": "fat",
               "name": "רוטב (מיונז חריף / סויה) — הערכה",
-              "kcal": 100,
-              "proteinG": 0,
-              "carbG": 2,
-              "fatG": 10
+              "kcal": 50.0,
+              "proteinG": 0.0,
+              "carbG": 1.0,
+              "fatG": 5.0
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונה: בוריטו סושי שלם (שני חצאים), רוטב לא נראה — הוערך. קולה זירו 0.",
-          "kcalLow": 560,
-          "kcalHigh": 780,
-          "kcal": 665,
-          "proteinG": 30,
-          "carbG": 81,
-          "fatG": 23
+          "basisNote": "לפי נועם: חצי בוריטו סושי. רוטב הוערך.",
+          "kcalLow": 280,
+          "kcalHigh": 390,
+          "kcal": 332.5,
+          "proteinG": 15.0,
+          "carbG": 40.5,
+          "fatG": 11.5
         }
       ]
     }
