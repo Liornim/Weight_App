@@ -7632,6 +7632,28 @@
           "proteinG": 20.5,
           "carbG": 53,
           "fatG": 21.5
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "סטרינג צ׳יז",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "Frigo Cheese Heads סטרינג מוצרלה (28 גרם)",
+              "kcal": 80,
+              "proteinG": 6,
+              "carbG": 1,
+              "fatG": 6
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "מהתווית: יחידה 28 גרם = 80 קק״ל, 6 חלבון, 1 פחמ׳, 6 שומן.",
+          "kcalLow": 80,
+          "kcalHigh": 80,
+          "kcal": 80,
+          "proteinG": 6,
+          "carbG": 1,
+          "fatG": 6
         }
       ]
     }
