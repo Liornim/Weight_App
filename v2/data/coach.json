@@ -7437,6 +7437,136 @@
           "proteinG": 13.0,
           "carbG": 43.5,
           "fatG": 6.2
+        },
+        {
+          "time": "צהריים",
+          "name": "מסעדת המבורגרים: המבורגר + צ׳יפס וטבעות בצל",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "המבורגר עם ביצה, גבינה, בצל מקורמל, רוקט ורוטב — בריוש שומשום שלם",
+              "kcal": 1000,
+              "proteinG": 45,
+              "carbG": 55,
+              "fatG": 62
+            },
+            {
+              "cat": "fried",
+              "name": "צ׳יפס — כחצי מהמנה",
+              "kcal": 230,
+              "proteinG": 3,
+              "carbG": 30,
+              "fatG": 11
+            },
+            {
+              "cat": "fried",
+              "name": "טבעות בצל — כחצי (~3)",
+              "kcal": 260,
+              "proteinG": 3,
+              "carbG": 28,
+              "fatG": 15
+            },
+            {
+              "cat": "fat",
+              "name": "מיונז / קטשופ / חרדל",
+              "kcal": 100,
+              "proteinG": 0,
+              "carbG": 5,
+              "fatG": 9
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה; כמות הצ׳יפס והטבעות לא נאמרה — הונח חצי (נראה שהמגש משותף).",
+          "kcalLow": 1300,
+          "kcalHigh": 2000,
+          "kcal": 1590,
+          "proteinG": 51,
+          "carbG": 118,
+          "fatG": 97
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "Silverado Vineyards: ביסים, גבינות ונקניקים",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "ביס בקר עם קוויאר על טוסט + טוסט עם ריבה",
+              "kcal": 140,
+              "proteinG": 6,
+              "carbG": 12,
+              "fatG": 7
+            },
+            {
+              "cat": "grains",
+              "name": "פחזנית עם מוס כבד וענב",
+              "kcal": 95,
+              "proteinG": 3,
+              "carbG": 6,
+              "fatG": 7
+            },
+            {
+              "cat": "dairy",
+              "name": "גבינות קשות ורכות — הרבה (~120 גרם)",
+              "kcal": 480,
+              "proteinG": 28,
+              "carbG": 1,
+              "fatG": 40
+            },
+            {
+              "cat": "meat",
+              "name": "סלמי ובשר מיובש — הרבה (~80 גרם)",
+              "kcal": 300,
+              "proteinG": 20,
+              "carbG": 1,
+              "fatG": 24
+            },
+            {
+              "cat": "fat",
+              "name": "זיתים, אגוזים מסוכרים",
+              "kcal": 170,
+              "proteinG": 2,
+              "carbG": 12,
+              "fatG": 13
+            },
+            {
+              "cat": "grains",
+              "name": "קרקרים ולחם דגנים",
+              "kcal": 200,
+              "proteinG": 5,
+              "carbG": 32,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונות ו'הרבה גבינות, הרבה נקניקים' — הוערך כ~1.5 צלחות.",
+          "kcalLow": 1100,
+          "kcalHigh": 1700,
+          "kcal": 1385,
+          "proteinG": 64,
+          "carbG": 64,
+          "fatG": 96
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "טעימות יין — כבקבוק",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין — טעימות, בסה״כ כבקבוק (~750 מ״ל)",
+              "kcal": 640,
+              "proteinG": 0.5,
+              "carbG": 20,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי נועם: 'אפשר לכתוב בקבוק יין'. ~85 קק״ל/100 מ״ל.",
+          "kcalLow": 560,
+          "kcalHigh": 720,
+          "kcal": 640,
+          "proteinG": 0.5,
+          "carbG": 20,
+          "fatG": 0
         }
       ]
     }
