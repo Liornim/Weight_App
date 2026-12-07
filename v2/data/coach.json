@@ -7506,19 +7506,19 @@
             },
             {
               "cat": "dairy",
-              "name": "גבינות קשות ורכות — הרבה (~120 גרם)",
-              "kcal": 480,
-              "proteinG": 28,
+              "name": "גבינות — צלחת קטנה (~80 גרם)",
+              "kcal": 320,
+              "proteinG": 19,
               "carbG": 1,
-              "fatG": 40
+              "fatG": 26
             },
             {
               "cat": "meat",
-              "name": "סלמי ובשר מיובש — הרבה (~80 גרם)",
-              "kcal": 300,
-              "proteinG": 20,
-              "carbG": 1,
-              "fatG": 24
+              "name": "סלמי ובשר מיובש (~50 גרם)",
+              "kcal": 190,
+              "proteinG": 13,
+              "carbG": 0.5,
+              "fatG": 15
             },
             {
               "cat": "fat",
@@ -7530,21 +7530,21 @@
             },
             {
               "cat": "grains",
-              "name": "קרקרים ולחם דגנים",
-              "kcal": 200,
-              "proteinG": 5,
-              "carbG": 32,
-              "fatG": 5
+              "name": "קרקר ופרוסת לחם דגנים",
+              "kcal": 130,
+              "proteinG": 3.5,
+              "carbG": 21,
+              "fatG": 3
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונות ו'הרבה גבינות, הרבה נקניקים' — הוערך כ~1.5 צלחות.",
-          "kcalLow": 1100,
-          "kcalHigh": 1700,
-          "kcal": 1305,
-          "proteinG": 63,
-          "carbG": 57,
-          "fatG": 90
+          "basisNote": "לפי תמונות: צלחת גבינות ונקניקים קטנה אחת + 2 ביסים.",
+          "kcalLow": 800,
+          "kcalHigh": 1150,
+          "kcal": 965,
+          "proteinG": 45.5,
+          "carbG": 45.5,
+          "fatG": 65
         },
         {
           "time": "אחר הצהריים",
