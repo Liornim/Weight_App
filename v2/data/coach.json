@@ -7864,45 +7864,45 @@
           "items": [
             {
               "cat": "meat",
-              "name": "רצועות חזה עוף (~250 גרם מבושל)",
-              "kcal": 410,
-              "proteinG": 75,
+              "name": "רצועות חזה עוף (~170 גרם מבושל)",
+              "kcal": 280,
+              "proteinG": 52,
               "carbG": 0,
-              "fatG": 9
+              "fatG": 6
             },
             {
               "cat": "fat",
               "name": "שמן ורוטב",
-              "kcal": 100,
+              "kcal": 70,
               "proteinG": 0,
-              "carbG": 2,
-              "fatG": 11
+              "carbG": 1,
+              "fatG": 7.5
             },
             {
               "cat": "veg",
-              "name": "פולי סויה (~100 גרם)",
-              "kcal": 120,
-              "proteinG": 11,
-              "carbG": 9,
-              "fatG": 5
+              "name": "פולי סויה (~70 גרם)",
+              "kcal": 85,
+              "proteinG": 8,
+              "carbG": 6,
+              "fatG": 3.5
             },
             {
               "cat": "veg",
               "name": "קייל, פלפלים, אפונה",
-              "kcal": 30,
-              "proteinG": 2,
-              "carbG": 5,
+              "kcal": 25,
+              "proteinG": 1.5,
+              "carbG": 4,
               "fatG": 0.5
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונה. נועם: אין תפוח אדמה, אלה פולי סויה. הונח שאכל את כל הצלחת.",
-          "kcalLow": 560,
-          "kcalHigh": 770,
-          "kcal": 660,
-          "proteinG": 88,
-          "carbG": 16,
-          "fatG": 25.5
+          "basisNote": "לפי תמונה. נועם: צלחת קטנה; אין תפוח אדמה, אלה פולי סויה. כל הצלחת.",
+          "kcalLow": 390,
+          "kcalHigh": 540,
+          "kcal": 460,
+          "proteinG": 61.5,
+          "carbG": 11,
+          "fatG": 17.5
         }
       ]
     }
