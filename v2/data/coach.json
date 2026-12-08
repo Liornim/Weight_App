@@ -7778,12 +7778,34 @@
           "proteinG": 52.5,
           "carbG": 130,
           "fatG": 69
+        },
+        {
+          "time": "לילה",
+          "name": "טקילה 40 מ״ל",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "טקילה 40 מ״ל (40%)",
+              "kcal": 90,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "40 מ״ל × 40% אלכוהול ≈ 88 קק״ל",
+          "kcalLow": 85,
+          "kcalHigh": 95,
+          "kcal": 90,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ],
       "proteinG": 147.0,
       "carbG": 274,
       "fatG": 168.5,
-      "kcal": 3455,
+      "kcal": 3545,
       "steps": 11161
     },
     {
