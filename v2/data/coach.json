@@ -7925,6 +7925,76 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "ארוחה בטיסת אל על — פרגית, טונה, אדממה",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "פרגית צלויה — 2 חתיכות (~180 גרם)",
+              "kcal": 330,
+              "proteinG": 38,
+              "carbG": 0,
+              "fatG": 19
+            },
+            {
+              "cat": "fat",
+              "name": "רוטב מיסו שומשום (רוב הרוטב)",
+              "kcal": 70,
+              "proteinG": 1,
+              "carbG": 4,
+              "fatG": 5.5
+            },
+            {
+              "cat": "veg",
+              "name": "תרד חלוט",
+              "kcal": 50,
+              "proteinG": 3,
+              "carbG": 3,
+              "fatG": 3.5
+            },
+            {
+              "cat": "veg",
+              "name": "בטטה — מעט (~40 גרם)",
+              "kcal": 45,
+              "proteinG": 1,
+              "carbG": 10,
+              "fatG": 0.5
+            },
+            {
+              "cat": "meat",
+              "name": "טאטאקי טונה — 3 פרוסות (~90 גרם), בלי מיונז",
+              "kcal": 110,
+              "proteinG": 24,
+              "carbG": 0,
+              "fatG": 1
+            },
+            {
+              "cat": "veg",
+              "name": "אדממה (~50 גרם)",
+              "kcal": 65,
+              "proteinG": 6,
+              "carbG": 5,
+              "fatG": 3
+            },
+            {
+              "cat": "veg",
+              "name": "2 עגבניות שרי + זית קלמטה",
+              "kcal": 15,
+              "proteinG": 0.5,
+              "carbG": 2,
+              "fatG": 1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונות לפני/אחרי. נועם: מעט בטטה, בלי מיונז וואסאבי, מהסלט 2 שרי וזית. קינוח ואגוזים לא נפתחו.",
+          "kcalLow": 580,
+          "kcalHigh": 790,
+          "kcal": 685,
+          "proteinG": 73.5,
+          "carbG": 24,
+          "fatG": 33.5
         }
       ],
       "steps": 7082
