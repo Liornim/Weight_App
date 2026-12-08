@@ -7857,6 +7857,52 @@
           "proteinG": 13.5,
           "carbG": 32,
           "fatG": 11.5
+        },
+        {
+          "time": "צהריים",
+          "name": "רצועות עוף עם פולי סויה וקייל",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "רצועות חזה עוף (~250 גרם מבושל)",
+              "kcal": 410,
+              "proteinG": 75,
+              "carbG": 0,
+              "fatG": 9
+            },
+            {
+              "cat": "fat",
+              "name": "שמן ורוטב",
+              "kcal": 100,
+              "proteinG": 0,
+              "carbG": 2,
+              "fatG": 11
+            },
+            {
+              "cat": "veg",
+              "name": "פולי סויה (~100 גרם)",
+              "kcal": 120,
+              "proteinG": 11,
+              "carbG": 9,
+              "fatG": 5
+            },
+            {
+              "cat": "veg",
+              "name": "קייל, פלפלים, אפונה",
+              "kcal": 30,
+              "proteinG": 2,
+              "carbG": 5,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה. נועם: אין תפוח אדמה, אלה פולי סויה. הונח שאכל את כל הצלחת.",
+          "kcalLow": 560,
+          "kcalHigh": 770,
+          "kcal": 660,
+          "proteinG": 88,
+          "carbG": 16,
+          "fatG": 25.5
         }
       ]
     }
