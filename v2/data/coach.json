@@ -7654,6 +7654,130 @@
           "proteinG": 6,
           "carbG": 1,
           "fatG": 6
+        },
+        {
+          "time": "ערב",
+          "name": "ארוחה הודית — שליש מכל המנות",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "קארי עוף ברוטב שמנת/עגבניות — שליש",
+              "kcal": 335,
+              "proteinG": 18,
+              "carbG": 10,
+              "fatG": 25
+            },
+            {
+              "cat": "meat",
+              "name": "מלאי טיקה — שליש",
+              "kcal": 215,
+              "proteinG": 22,
+              "carbG": 3,
+              "fatG": 13
+            },
+            {
+              "cat": "meat",
+              "name": "צ׳יקן טיקה תנדורי — שליש",
+              "kcal": 140,
+              "proteinG": 17,
+              "carbG": 3,
+              "fatG": 7
+            },
+            {
+              "cat": "fried",
+              "name": "2 סמוסות — שליש",
+              "kcal": 185,
+              "proteinG": 3,
+              "carbG": 20,
+              "fatG": 10
+            },
+            {
+              "cat": "meat",
+              "name": "תבשיל נוסף (לא צולם) — שליש",
+              "kcal": 235,
+              "proteinG": 8,
+              "carbG": 12,
+              "fatG": 17
+            },
+            {
+              "cat": "snacks",
+              "name": "פאנטה (בקבוק)",
+              "kcal": 160,
+              "proteinG": 0,
+              "carbG": 42,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "נועם: שליש מכל הארוחה ההודית, כולל תבשיל נוסף שלא צולם (הערכה של כ-700 למנה שלמה). לא דווח על נאן או אורז. פאנטה לפי תווית ~150–160.",
+          "kcalLow": 900,
+          "kcalHigh": 1450,
+          "kcal": 1270,
+          "proteinG": 68,
+          "carbG": 90,
+          "fatG": 72
+        },
+        {
+          "time": "לילה",
+          "name": "חצי ליטר גינס + אולד פשנד + פיצה אישית (דטרויט, סופרים)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "גינס 0.5 ליטר",
+              "kcal": 180,
+              "proteinG": 1.5,
+              "carbG": 15,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "אולד פשנד",
+              "kcal": 190,
+              "proteinG": 0,
+              "carbG": 8,
+              "fatG": 0
+            },
+            {
+              "cat": "grains",
+              "name": "פיצה אישית בסגנון דטרויט — בצק עבה",
+              "kcal": 600,
+              "proteinG": 18,
+              "carbG": 95,
+              "fatG": 18
+            },
+            {
+              "cat": "dairy",
+              "name": "מוצרלה + גבינה מקורמלת בשוליים",
+              "kcal": 380,
+              "proteinG": 22,
+              "carbG": 3,
+              "fatG": 30
+            },
+            {
+              "cat": "meat",
+              "name": "פפרוני + נקניקייה",
+              "kcal": 220,
+              "proteinG": 10,
+              "carbG": 1,
+              "fatG": 19
+            },
+            {
+              "cat": "veg",
+              "name": "רוטב עגבניות, פטריות, פלפל, זיתים, בצל",
+              "kcal": 50,
+              "proteinG": 1,
+              "carbG": 8,
+              "fatG": 2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "פיצה אישית שלמה לפי תמונה (שני ריבועים עבים, שוליים מקורמלים). הערכה גבוהה בכוונה.",
+          "kcalLow": 1300,
+          "kcalHigh": 1900,
+          "kcal": 1620,
+          "proteinG": 52.5,
+          "carbG": 130,
+          "fatG": 69
         }
       ]
     },
