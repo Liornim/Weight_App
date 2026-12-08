@@ -7903,6 +7903,28 @@
           "proteinG": 56.5,
           "carbG": 7,
           "fatG": 15.5
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "וויסקי בטיסה (~50 מ״ל)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "וויסקי ~50 מ״ל (40%)",
+              "kcal": 115,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: כוס נייר, ~50 מ״ל. 40% ≈ 110–125.",
+          "kcalLow": 100,
+          "kcalHigh": 140,
+          "kcal": 115,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ],
       "steps": 7082
