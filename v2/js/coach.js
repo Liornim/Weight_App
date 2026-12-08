@@ -1154,7 +1154,7 @@
   }
 
   /**
-   * גיליון פיצויים: לכל אורך חלון (3–7 ימים, בגבולות קבועים מהיום הראשון של המעקב),
+   * גיליון פיצויים: לכל אורך חלון (3–7, 10, 14, 21, 28 ימים, בגבולות קבועים מהיום הראשון של המעקב),
    * החלון הפתוח הנוכחי — כמה גירעון נצבר, כמה חסר מול התוכנית, ומה צריך בכל יום שנשאר.
    */
 
@@ -1169,7 +1169,7 @@
     // הקלוריות המותרות מחושבות לפי המינימום הנדרש (6,700), לא לפי 10,000
     var stepsRef = (state.targets && state.targets.steps) || 6700;
     var stepsGoal = (state.targets && state.targets.stepsGoal) || 10000;
-    return (lens || [3, 4, 5, 6, 7]).map(function (N) {
+    return (lens || [3, 4, 5, 6, 7, 10, 14, 21, 28]).map(function (N) {
       var a = s0 + Math.floor((today - s0) / N) * N, b = a + N - 1, sum = 0, n = 0, kc = 0, fat = 0, st = 0;
       for (var x = a; x <= b; x++) if (by[x]) { sum += cfg.baseBurn + by[x].steps * cfg.kcalPerStep - by[x].kcal; kc += by[x].kcal; fat += by[x].fatG || 0; st += by[x].steps; n++; }
       var rem = N - n, goal = cfg.plannedDeficit * N, need = goal - sum;
@@ -1218,7 +1218,7 @@
   function compHistory(state) {
     var n0 = function (v) { return (v < 0 ? '−' : '') + root.Fmt.n(Math.abs(v), 0); };
     var c = function (ok, txt) { return '<td class="n score__mark--' + (ok ? 'ok' : 'no') + '">' + txt + '</td>'; };
-    var body = [3, 4, 5, 6, 7].map(function (N) {
+    var body = [3, 4, 5, 6, 7, 10, 14, 21, 28].map(function (N) {
       var list = compHistoryOf(state, N);
       if (!list.length) return '';
       var full = list.filter(function (w) { return w.full; });
@@ -1283,7 +1283,7 @@
       }
       return '<div class="comp__w">' + head + body + '</div>';
     }).join('');
-    return P.card('גיליון פיצויים', 'לכל אורך חלון (3–7 ימים, בגבולות קבועים מ-' + P.esc(root.Dates.short(state.startDate || list[0].from)) + '): כמה מותר לאכול בכל יום שנשאר כדי שהחלון ייסגר על היעדים.',
+    return P.card('גיליון פיצויים', 'לכל אורך חלון (3–7, 10, 14, 21 ו-28 ימים, בגבולות קבועים מ-' + P.esc(root.Dates.short(state.startDate || list[0].from)) + '): כמה מותר לאכול בכל יום שנשאר כדי שהחלון ייסגר על היעדים.',
       top + items +
       P.hint('לפי המודל (' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '). הקלוריות המותרות מחושבות ב-' + root.Fmt.n(list[0].stepsRef, 0) + ' צעדים; כל 1,000 צעדים נוספים = עוד ' + root.Fmt.n(1000 * cfg0(state).kcalPerStep, 0) + '.'));
   }
