@@ -8217,6 +8217,58 @@
           "proteinG": 41.5,
           "carbG": 37,
           "fatG": 14
+        },
+        {
+          "time": "ערב",
+          "name": "סופגנייה ביתית עם ממרח שוקולד",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "סופגנייה ביתית מטוגנת (~60 גרם בצק)",
+              "kcal": 200,
+              "proteinG": 4,
+              "carbG": 25,
+              "fatG": 10
+            },
+            {
+              "cat": "snacks",
+              "name": "ממרח שוקולד (~10 גרם)",
+              "kcal": 55,
+              "proteinG": 0.5,
+              "carbG": 6,
+              "fatG": 3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: סופגנייה ביתית בגודל בינוני, ממרח שוקולד בפנים.",
+          "kcalLow": 210,
+          "kcalHigh": 300,
+          "kcal": 255,
+          "proteinG": 4.5,
+          "carbG": 31,
+          "fatG": 13
+        },
+        {
+          "time": "ערב",
+          "name": "מאפין מלוח (גבינה/ביצה) — 57 גרם",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "מאפין מלוח עם גבינה וירקות — 57 גרם",
+              "kcal": 150,
+              "proteinG": 7,
+              "carbG": 12,
+              "fatG": 8
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל מדויק 57 גרם (שקילה). הונח מלוח לפי התמונה (~260 ל-100 גרם).",
+          "kcalLow": 130,
+          "kcalHigh": 200,
+          "kcal": 150,
+          "proteinG": 7,
+          "carbG": 12,
+          "fatG": 8
         }
       ]
     }
