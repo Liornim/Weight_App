@@ -8179,6 +8179,36 @@
           "proteinG": 2.5,
           "carbG": 18,
           "fatG": 8
+        },
+        {
+          "time": "ערב",
+          "name": "חזה עוף עם בצל מוקרם — 172 גרם (שקילה)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "חזה עוף מבושל (~135 גרם)",
+              "kcal": 220,
+              "proteinG": 36,
+              "carbG": 0,
+              "fatG": 7
+            },
+            {
+              "cat": "veg",
+              "name": "בצל/כרוב מוקרם עם שמן (~37 גרם)",
+              "kcal": 70,
+              "proteinG": 0.5,
+              "carbG": 6,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל מדויק 172 גרם. ~170 קק״ל ל-100 גרם כולל שמן — הערכה.",
+          "kcalLow": 250,
+          "kcalHigh": 330,
+          "kcal": 290,
+          "proteinG": 36.5,
+          "carbG": 6,
+          "fatG": 12
         }
       ]
     }
