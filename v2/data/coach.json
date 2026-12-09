@@ -8149,6 +8149,36 @@
           "proteinG": 15.5,
           "carbG": 59,
           "fatG": 15
+        },
+        {
+          "time": "ערב",
+          "name": "2 סופגניות מיני עם ממרח שוקולד",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "2 כדורי בצק מטוגנים (סופגניות מיני)",
+              "kcal": 100,
+              "proteinG": 2,
+              "carbG": 12,
+              "fatG": 5
+            },
+            {
+              "cat": "snacks",
+              "name": "ממרח שוקולד + אבקת סוכר",
+              "kcal": 50,
+              "proteinG": 0.5,
+              "carbG": 6,
+              "fatG": 3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה: 2 כדורים קטנים, מריחות ממרח על הצלחת. ~75 לכדור עם הממרח.",
+          "kcalLow": 120,
+          "kcalHigh": 190,
+          "kcal": 150,
+          "proteinG": 2.5,
+          "carbG": 18,
+          "fatG": 8
         }
       ]
     }
