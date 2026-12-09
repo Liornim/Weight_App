@@ -7995,6 +7995,28 @@
           "proteinG": 73.5,
           "carbG": 24,
           "fatG": 33.5
+        },
+        {
+          "time": "ערב",
+          "name": "Jack Link's Beef Jerky Original — שקית שלמה (84 גרם)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "Jack Link's Beef Jerky Original — 3 מנות × 28 גרם",
+              "kcal": 270,
+              "proteinG": 28,
+              "carbG": 18,
+              "fatG": 9
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית: מנה 28 גרם = 90 קק״ל, 9 חלבון, 6 פחמימות (5 סוכר), 3 שומן. שקית = 3 מנות = 270 קק״ל, 28 חלבון, 18 פחמימות, 9 שומן.",
+          "kcalLow": 270,
+          "kcalHigh": 270,
+          "kcal": 270,
+          "proteinG": 28,
+          "carbG": 18,
+          "fatG": 9
         }
       ],
       "steps": 7082
