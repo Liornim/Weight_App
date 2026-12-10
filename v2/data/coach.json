@@ -8424,6 +8424,44 @@
           "proteinG": 46,
           "carbG": 10,
           "fatG": 36.0
+        },
+        {
+          "time": "לילה",
+          "name": "אולד פשנד + צ׳ייסר ערק + 2 צ׳ייסרים וויסקי",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "אולד פשנד",
+              "kcal": 190,
+              "proteinG": 0,
+              "carbG": 8,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "צ׳ייסר ערק (~40 מ״ל)",
+              "kcal": 95,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "2 צ׳ייסרים וויסקי (~80 מ״ל)",
+              "kcal": 185,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "צ׳ייסר הונח כ-40 מ״ל (30–50). ערק ~45%, וויסקי 40%. אולד פשנד כמו ב-55 South.",
+          "kcalLow": 400,
+          "kcalHigh": 540,
+          "kcal": 470,
+          "proteinG": 0,
+          "carbG": 8,
+          "fatG": 0
         }
       ]
     }
