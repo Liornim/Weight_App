@@ -8356,6 +8356,28 @@
           "proteinG": 5.5,
           "carbG": 8,
           "fatG": 15.0
+        },
+        {
+          "time": "ערב",
+          "name": "יין אדום — 60% מבקבוק (~450 מ״ל)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין אדום ~450 מ״ל (60% מבקבוק 750)",
+              "kcal": 380,
+              "proteinG": 0,
+              "carbG": 12,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "נועם: 60% בקבוק. ~85 קק״ל ל-100 מ״ל (13.5–14%).",
+          "kcalLow": 350,
+          "kcalHigh": 410,
+          "kcal": 380,
+          "proteinG": 0,
+          "carbG": 12,
+          "fatG": 0
         }
       ]
     }
