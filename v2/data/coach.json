@@ -8378,6 +8378,52 @@
           "proteinG": 0,
           "carbG": 12,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "קפה נאפו — סלמון עם ירוקים",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "פילה סלמון צרוב עם עור (~180 גרם)",
+              "kcal": 380,
+              "proteinG": 40,
+              "carbG": 0,
+              "fatG": 24
+            },
+            {
+              "cat": "fat",
+              "name": "שמן/חמאה לצריבה",
+              "kcal": 40,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 4.5
+            },
+            {
+              "cat": "veg",
+              "name": "ברוקולי, קישוא, אפונה, תרד (~200 גרם)",
+              "kcal": 75,
+              "proteinG": 6,
+              "carbG": 10,
+              "fatG": 1
+            },
+            {
+              "cat": "fat",
+              "name": "שמן/חמאה בירקות",
+              "kcal": 60,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 6.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה. הונח שנאכלה כל המנה.",
+          "kcalLow": 470,
+          "kcalHigh": 650,
+          "kcal": 555,
+          "proteinG": 46,
+          "carbG": 10,
+          "fatG": 36.0
         }
       ]
     }
