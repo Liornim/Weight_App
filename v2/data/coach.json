@@ -8463,7 +8463,12 @@
           "carbG": 8,
           "fatG": 0
         }
-      ]
+      ],
+      "proteinG": 106.5,
+      "carbG": 93,
+      "fatG": 62.0,
+      "kcal": 2130,
+      "steps": 7357
     }
   ],
   "summary": {
