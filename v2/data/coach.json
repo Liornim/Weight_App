@@ -8288,20 +8288,20 @@
             {
               "cat": "meat",
               "name": "חזה עוף מבושל 156 גרם",
-              "kcal": 260,
-              "proteinG": 48,
+              "kcal": 235,
+              "proteinG": 46,
               "carbG": 1,
-              "fatG": 6
+              "fatG": 4
             }
           ],
           "basis": "estimate",
-          "basisNote": "משקל מדויק 156 גרם. נועם: רק חזה עוף. ~165 קק״ל ל-100 גרם מבושל.",
-          "kcalLow": 240,
-          "kcalHigh": 290,
-          "kcal": 260,
-          "proteinG": 48,
+          "basisNote": "משקל מדויק 156 גרם. נועם: רק חזה עוף, ביקש להוריד קצת. ~150 קק״ל ל-100 גרם מבושל.",
+          "kcalLow": 220,
+          "kcalHigh": 260,
+          "kcal": 235,
+          "proteinG": 46,
           "carbG": 1,
-          "fatG": 6
+          "fatG": 4
         }
       ]
     }
