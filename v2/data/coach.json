@@ -8680,25 +8680,25 @@
         },
         {
           "time": "ערב",
-          "name": "חצי פס לחם/פוקאצ׳ה",
+          "name": "פס לחם/פוקאצ׳ה (2 חצאים)",
           "items": [
             {
               "cat": "grains",
-              "name": "חצי פס לחם/פוקאצ׳ה רגיל (~22 גרם)",
-              "kcal": 60,
-              "proteinG": 2,
-              "carbG": 11,
-              "fatG": 1
+              "name": "פס לחם/פוקאצ׳ה רגיל, 2 חצאים (~45 גרם)",
+              "kcal": 120,
+              "proteinG": 4,
+              "carbG": 22,
+              "fatG": 2
             }
           ],
           "basis": "estimate",
-          "basisNote": "נועם: חצי פס כמו בתמונה. פס שלם ~45 גרם (~120).",
-          "kcalLow": 50,
-          "kcalHigh": 75,
-          "kcal": 60,
-          "proteinG": 2,
-          "carbG": 11,
-          "fatG": 1
+          "basisNote": "נועם: חצי פס, ואחר כך עוד חצי. פס שלם ~45 גרם (~120).",
+          "kcalLow": 100,
+          "kcalHigh": 150,
+          "kcal": 120,
+          "proteinG": 4,
+          "carbG": 22,
+          "fatG": 2
         }
       ],
       "steps": 6991
