@@ -11,7 +11,7 @@
   var Dates = root.Dates, Store = root.Store, Fmt = root.Fmt;
 
   var App = {
-    BUILD: 'v108',
+    BUILD: 'v109',
     // גרסה גלויה למשתמש, עולה באחד בכל עדכון שמשנה את האתר
     VERSION: 'V107',
     state: {

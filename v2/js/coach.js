@@ -1067,7 +1067,8 @@
     return !(r.meals || []).some(function (m) { return (m.items || []).some(function (i) { return i.cat === 'alcohol' && i.kcal > 0; }); });
   }
 
-  function scoresOf(state) {
+  function scoresOf(state, N) {
+    N = N || 3;
     var cfg = state.balance || { baseBurn: 2150, kcalPerStep: 0.045, plannedDeficit: 550 };
     var rows = (state.rows || []).filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; });
     var goals = goalsOf(state);
@@ -1075,11 +1076,12 @@
     rows.forEach(function (r) { byDn[dayNum(r.date)] = r; });
     var blocks = [];
     if (rows.length) {
-      // גבולות קבועים: הבלוק הראשון מתחיל ביום הראשון של המעקב, וכל 3 ימים משם. לא זזים כשנסגר יום חדש.
-      var anchor = dayNum(state.startDate || rows[0].date) + 2, lastDn = dayNum(rows[rows.length - 1].date);
-      var endOf = function (dn) { return anchor + Math.ceil((dn - anchor) / 3) * 3; };
-      for (var end = endOf(dayNum(rows[0].date)); end <= endOf(lastDn); end += 3) {
-        var list = [end - 2, end - 1, end].map(function (dn) { return byDn[dn]; }).filter(Boolean);
+      // גבולות קבועים: הבלוק הראשון מתחיל ביום הראשון של המעקב, וכל N ימים משם. לא זזים כשנסגר יום חדש.
+      var anchor = dayNum(state.startDate || rows[0].date) + N - 1, lastDn = dayNum(rows[rows.length - 1].date);
+      var endOf = function (dn) { return anchor + Math.ceil((dn - anchor) / N) * N; };
+      for (var end = endOf(dayNum(rows[0].date)); end <= endOf(lastDn); end += N) {
+        var dns = []; for (var q = end - N + 1; q <= end; q++) dns.push(q);
+        var list = dns.map(function (dn) { return byDn[dn]; }).filter(Boolean);
         if (!list.length) continue;
         var m = function (f) { return list.reduce(function (a, r) { return a + f(r); }, 0) / list.length; };
         var agg = {
@@ -1094,7 +1096,7 @@
         goals.forEach(function (g) { cr[g.key] = g.credit(agg); res[g.key] = cr[g.key] >= 1; pts += g.weight * cr[g.key]; max += g.weight; });
         var hit = goals.filter(function (g) { return res[g.key]; }).length;
         var iso = function (dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); };
-        blocks.push({ date: iso(end - 2), to: iso(end), n: list.length, full: list.length === 3, open: end > lastDn,
+        blocks.push({ date: iso(end - N + 1), to: iso(end), n: list.length, full: list.length === N, open: end > lastDn,
           agg: agg, res: res, credit: cr, hit: hit, of: goals.length, pts: max ? pts / max * 100 : 0 });
       }
     }
@@ -1110,20 +1112,27 @@
     });
     var total = scored.reduce(function (a, d) { return a + d.pts; }, 0);
     var hits = scored.reduce(function (a, d) { return a + d.hit; }, 0), possible = scored.length * goals.length;
-    return { goals: goals, days: blocks, blocks: blocks, stats: stats, score: scored.length ? Math.round(total / scored.length) : 0,
+    return { N: N, goals: goals, days: blocks, blocks: blocks, stats: stats, score: scored.length ? Math.round(total / scored.length) : 0,
       flat: possible ? Math.round(hits / possible * 100) : 0 };
   }
 
   function scorecard() {
     var state = read();
-    var sc = scoresOf(state);
-    if (!sc.days.length) return P.section('ציונים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
+    var s3 = scoresOf(state, 3);
+    if (!s3.days.length) return P.section('ציונים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
+    return P.section('ציונים', scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') +
+      P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
+  }
+
+  function scoreBlock(sc, title) {
+    var N = sc.N;
+    if (!sc.days.length) return '';
     var nFull = sc.blocks.filter(function (b) { return b.full; }).length;
     var grade = sc.score >= 80 ? 'good' : sc.score >= 60 ? 'warn' : 'bad';
     var head = '<section class="cumul">' +
-      '<div class="cumul__row"><h2 class="cumul__title">דף ציונים</h2><span class="cumul__stamp">' + nFull + ' בלוקים של 3 ימים</span></div>' +
+      '<div class="cumul__row"><h2 class="cumul__title">' + P.esc(title) + '</h2><span class="cumul__stamp">' + nFull + ' בלוקים של ' + N + ' ימים</span></div>' +
       '<div class="score__big score--' + grade + '">' + sc.score + '<small>/100</small></div>' +
-      '<div class="cumul__gap">ממוצע הניקוד של הבלוקים. כל בלוק = 3 ימים בגבולות קבועים, מהיום הראשון של המעקב; המטרות נבדקות על ממוצע הבלוק, כך שפיצוי בתוך הבלוק נספר. גירעון 55 (חלקי), חלבון 15, קלוריות 10, 10K 10, השאר 5. אלכוהול לא נספר בנפרד. בלי משקלים: ' + sc.flat + '</div>' +
+      '<div class="cumul__gap">ממוצע הניקוד של הבלוקים. כל בלוק = ' + N + ' ימים בגבולות קבועים, מהיום הראשון של המעקב; המטרות נבדקות על ממוצע הבלוק, כך שפיצוי בתוך הבלוק נספר. גירעון 55 (חלקי), חלבון 15, קלוריות 10, 10K 10, השאר 5. אלכוהול לא נספר בנפרד. בלי משקלים: ' + sc.flat + '</div>' +
     '</section>';
     var statRows = sc.stats.map(function (s) {
       var cls = s.pct >= 80 ? 'good' : s.pct >= 50 ? 'warn' : 'bad';
@@ -1138,7 +1147,7 @@
     var dayRows = sc.blocks.slice().reverse().map(function (d) {
       var label = P.esc(root.Dates.short(d.date)) + (d.to !== d.date ? '–' + P.esc(root.Dates.short(d.to)) : '');
       return '<tr' + (d.full ? '' : ' style="opacity:.55"') + '><td class="n"><bdi dir="ltr" style="white-space:nowrap">' + label + '</bdi>' +
-        '<small>' + (d.agg.def < 0 ? 'עודף ' : 'גירעון ') + root.Fmt.n(Math.abs(d.agg.def), 0) + (d.full ? '' : d.open ? ' · בתהליך (' + d.n + '/3), עוד לא נספר' : ' · חלקי, לא נספר') + '</small></td>' +
+        '<small>' + (d.agg.def < 0 ? 'עודף ' : 'גירעון ') + root.Fmt.n(Math.abs(d.agg.def), 0) + (d.full ? '' : d.open ? ' · בתהליך (' + d.n + '/' + N + '), עוד לא נספר' : ' · חלקי, לא נספר') + '</small></td>' +
         '<td class="n"><b>' + Math.round(d.pts) + '</b></td>' +
         sc.goals.map(function (g) {
           var c = d.credit[g.key], pts = Math.round(c * g.weight);
@@ -1149,8 +1158,7 @@
     var short = { kcal: 'קל׳', deficit: 'גירעון 550+', protein: 'חלבון', fat: 'שומן', steps: '6.7K', steps10: '10K', dry: 'בלי אלכ׳' };
     var dayCard = P.card('לפי בלוק', 'ציון = נקודות מ-100 · ✓ נקודות מלאות · 30/55 ניקוד חלקי · ✗ אפס',
       P.table(['ימים', 'ציון'].concat(sc.goals.map(function (g) { return (short[g.key] || g.label) + ' (' + g.weight + ')'; })), dayRows));
-    return P.section('ציונים', head + statCard + dayCard +
-      P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל 3 הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
+    return head + statCard + dayCard;
   }
 
   /**
