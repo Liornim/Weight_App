@@ -8571,6 +8571,36 @@
           "proteinG": 29,
           "carbG": 6,
           "fatG": 6.0
+        },
+        {
+          "time": "אחר הצהריים",
+          "name": "חצי לחמנייה + 2 כפות אורז",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "חצי לחמנייה ריקה (~40 גרם)",
+              "kcal": 110,
+              "proteinG": 3.5,
+              "carbG": 21,
+              "fatG": 1.5
+            },
+            {
+              "cat": "grains",
+              "name": "2 כפות אורז מבושל (~35 גרם)",
+              "kcal": 45,
+              "proteinG": 1,
+              "carbG": 10,
+              "fatG": 0.2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "נועם: חצי לחמנייה ריקה, 2 כפות אורז. לחמנייה רגילה ~80 גרם (~220), כף אורז ~17 גרם.",
+          "kcalLow": 130,
+          "kcalHigh": 190,
+          "kcal": 155,
+          "proteinG": 4.5,
+          "carbG": 31,
+          "fatG": 1.7
         }
       ]
     }
