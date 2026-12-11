@@ -8473,7 +8473,30 @@
     {
       "date": "2026-12-11",
       "weightKg": 88.1,
-      "meals": []
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "שניצל עוף — 37 גרם (שקילה)",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "שניצל עוף מטוגן 37 גרם",
+              "kcal": 95,
+              "proteinG": 7,
+              "carbG": 5,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל מדויק 37 גרם. ~255 קק״ל ל-100 גרם שניצל מטוגן.",
+          "kcalLow": 80,
+          "kcalHigh": 110,
+          "kcal": 95,
+          "proteinG": 7,
+          "carbG": 5,
+          "fatG": 5
+        }
+      ]
     }
   ],
   "summary": {
