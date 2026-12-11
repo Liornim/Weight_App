@@ -8533,6 +8533,36 @@
           "proteinG": 10,
           "carbG": 15,
           "fatG": 9
+        },
+        {
+          "time": "צהריים",
+          "name": "חזה עוף עם מעט כרוב ובצל — 102 גרם (שקילה)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "חזה עוף מבושל ~92 גרם",
+              "kcal": 140,
+              "proteinG": 28,
+              "carbG": 0,
+              "fatG": 3
+            },
+            {
+              "cat": "veg",
+              "name": "כרוב ובצל שנדבקו (~10 גרם)",
+              "kcal": 10,
+              "proteinG": 0,
+              "carbG": 1,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל מדויק 102 גרם. ~150 ל-100 גרם עוף (כמו ב-10.12), ~80 לכרוב המוקרם.",
+          "kcalLow": 135,
+          "kcalHigh": 170,
+          "kcal": 150,
+          "proteinG": 28,
+          "carbG": 1,
+          "fatG": 3.5
         }
       ]
     }
