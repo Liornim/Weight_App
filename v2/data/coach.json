@@ -8838,12 +8838,34 @@
           "proteinG": 2.2,
           "carbG": 18.5,
           "fatG": 6.8
+        },
+        {
+          "time": "לילה",
+          "name": "אבקת חלבון עוגיות, 90 גרם, עם מים",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון עוגיות 90 גרם",
+              "kcal": 345,
+              "proteinG": 69.3,
+              "carbG": 9.6,
+              "fatG": 3.2
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "מהתווית: 383 קק״ל, 77 חלבון, 10.7 פחמ׳, 3.6 שומן ל-100 גרם. נועם: 90 גרם.",
+          "kcalLow": 345,
+          "kcalHigh": 345,
+          "kcal": 345,
+          "proteinG": 69.3,
+          "carbG": 9.6,
+          "fatG": 3.2
         }
       ],
-      "proteinG": 81.2,
-      "carbG": 151.5,
-      "fatG": 119.8,
-      "kcal": 2007,
+      "proteinG": 150.5,
+      "carbG": 161.1,
+      "fatG": 123.0,
+      "kcal": 2352,
       "steps": 10691
     }
   ],
