@@ -8808,6 +8808,36 @@
           "proteinG": 79,
           "carbG": 133,
           "fatG": 113
+        },
+        {
+          "time": "ערב",
+          "name": "שוקולד ותותים — לא הרבה",
+          "items": [
+            {
+              "cat": "snacks",
+              "name": "שוקולד (~20 גרם)",
+              "kcal": 110,
+              "proteinG": 1.5,
+              "carbG": 11,
+              "fatG": 6.5
+            },
+            {
+              "cat": "veg",
+              "name": "תותים (~100 גרם)",
+              "kcal": 32,
+              "proteinG": 0.7,
+              "carbG": 7.5,
+              "fatG": 0.3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "נועם: שוקולד ותותים, לא המון. הונח ~20 גרם שוקולד ו-~100 גרם תותים.",
+          "kcalLow": 100,
+          "kcalHigh": 200,
+          "kcal": 142,
+          "proteinG": 2.2,
+          "carbG": 18.5,
+          "fatG": 6.8
         }
       ]
     }
