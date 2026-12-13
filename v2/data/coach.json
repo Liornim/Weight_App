@@ -9091,13 +9091,43 @@
           "proteinG": 10,
           "carbG": 40,
           "fatG": 22
+        },
+        {
+          "time": "ערב",
+          "name": "זוט: תפוחי אדמה צלויים עם רוטב",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "חצי מקערת תפוחי אדמה צלויים (~190 ג׳)",
+              "kcal": 285,
+              "proteinG": 4,
+              "carbG": 38,
+              "fatG": 13
+            },
+            {
+              "cat": "fat",
+              "name": "חצי קערית רוטב איולי/טרטר (~20 ג׳)",
+              "kcal": 130,
+              "proteinG": 0.3,
+              "carbG": 1,
+              "fatG": 14
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "תפו״א צלויים בשמן (~150 קק״ל ל-100 ג׳), חצי מהקערה; חצי קערית רוטב על בסיס מיונז.",
+          "kcalLow": 340,
+          "kcalHigh": 480,
+          "kcal": 415,
+          "proteinG": 4.3,
+          "carbG": 39,
+          "fatG": 27
         }
       ],
       "steps": 13919,
-      "kcal": 3041,
-      "proteinG": 190.8,
-      "carbG": 244.1,
-      "fatG": 115.7
+      "kcal": 3456,
+      "proteinG": 195.1,
+      "carbG": 283.1,
+      "fatG": 142.7
     }
   ],
   "summary": {
