@@ -8871,7 +8871,46 @@
     {
       "date": "2026-12-13",
       "weightKg": 87.8,
-      "meals": []
+      "meals": [
+        {
+          "time": "בוקר",
+          "name": "יוגורט PRO, פרוסת פסטרמה ומלפפונים",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט PRO טבעי, גביע 200 ג׳ (תווית)",
+              "kcal": 116,
+              "proteinG": 21,
+              "carbG": 6.7,
+              "fatG": 0
+            },
+            {
+              "cat": "meat",
+              "name": "פרוסת פסטרמה הודו (~22 ג׳)",
+              "kcal": 25,
+              "proteinG": 4.5,
+              "carbG": 0.7,
+              "fatG": 0.4
+            },
+            {
+              "cat": "veg",
+              "name": "מלפפון וחצי, חתוך",
+              "kcal": 27,
+              "proteinG": 1,
+              "carbG": 6,
+              "fatG": 0.2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "יוגורט לפי התווית (כמו ב-13.11 וב-18.11). פסטרמה ומלפפון לפי התמונה.",
+          "kcalLow": 155,
+          "kcalHigh": 185,
+          "kcal": 168,
+          "proteinG": 26.5,
+          "carbG": 13.4,
+          "fatG": 0.6
+        }
+      ]
     }
   ],
   "summary": {
