@@ -8931,6 +8931,82 @@
           "proteinG": 1.8,
           "carbG": 2.8,
           "fatG": 14.4
+        },
+        {
+          "time": "צהריים",
+          "name": "קופסה: חזה עוף, כרוב ופתיתים",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "חזה עוף 160 ג׳ (עם מעט כרוב)",
+              "kcal": 235,
+              "proteinG": 45,
+              "carbG": 3,
+              "fatG": 5
+            },
+            {
+              "cat": "veg",
+              "name": "כרוב מבושל עם בצל 72 ג׳",
+              "kcal": 58,
+              "proteinG": 1.5,
+              "carbG": 8,
+              "fatG": 2.5
+            },
+            {
+              "cat": "grains",
+              "name": "פתיתים מבושלים 160 ג׳",
+              "kcal": 256,
+              "proteinG": 7.5,
+              "carbG": 50,
+              "fatG": 2.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקלים מהתמונות של הבוקר (161 עם כרוב, 72 כרוב, 160 פתיתים); חזה ~150/100 ג׳, כרוב ~80/100, פתיתים ~160/100.",
+          "kcalLow": 500,
+          "kcalHigh": 600,
+          "kcal": 549,
+          "proteinG": 54.0,
+          "carbG": 61,
+          "fatG": 10.0
+        },
+        {
+          "time": "צהריים",
+          "name": "ירקות: גמבה, מלפפונים ועגבנייה",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "גמבה אחת",
+              "kcal": 50,
+              "proteinG": 1.5,
+              "carbG": 10,
+              "fatG": 0.5
+            },
+            {
+              "cat": "veg",
+              "name": "3 מלפפונים",
+              "kcal": 57,
+              "proteinG": 2.5,
+              "carbG": 12,
+              "fatG": 0.4
+            },
+            {
+              "cat": "veg",
+              "name": "עגבנייה גדולה מאוד (~250 ג׳)",
+              "kcal": 45,
+              "proteinG": 2,
+              "carbG": 10,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גמבה 50 ומלפפונים 57 כמו ברישומים קודמים; עגבנייה גדולה מאוד ~250 ג׳.",
+          "kcalLow": 130,
+          "kcalHigh": 175,
+          "kcal": 152,
+          "proteinG": 6.0,
+          "carbG": 32,
+          "fatG": 1.4
         }
       ]
     }
