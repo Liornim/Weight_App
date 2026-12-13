@@ -9007,6 +9007,36 @@
           "proteinG": 6.0,
           "carbG": 32,
           "fatG": 1.4
+        },
+        {
+          "time": "ערב",
+          "name": "זוט אלורס: חומוסים ופאולנר",
+          "items": [
+            {
+              "cat": "snacks",
+              "name": "חצי חומוס 3 צבעים עם פיתה",
+              "kcal": 375,
+              "proteinG": 12.5,
+              "carbG": 35,
+              "fatG": 21
+            },
+            {
+              "cat": "alcohol",
+              "name": "פאולנר, קנקן ליטר",
+              "kcal": 460,
+              "proteinG": 5,
+              "carbG": 38,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "חצי מהמנה לפי התוכנית (המנה המלאה ~750 לפי הערכת התפריט); פאולנר ליטר ~460.",
+          "kcalLow": 750,
+          "kcalHigh": 950,
+          "kcal": 835,
+          "proteinG": 17.5,
+          "carbG": 73,
+          "fatG": 21
         }
       ],
       "steps": 9703
