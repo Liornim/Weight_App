@@ -9069,13 +9069,35 @@
           "proteinG": 78.5,
           "carbG": 86.5,
           "fatG": 63.0
+        },
+        {
+          "time": "לילה",
+          "name": "חצי סביח של סביח עובד",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "חצי סביח בפיתה (סביח עובד)",
+              "kcal": 400,
+              "proteinG": 10,
+              "carbG": 40,
+              "fatG": 22
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "סביח שלם בפיתה עם הרבה חציל מטוגן ~650–750; חצי ~400 (הערכה גבוהה).",
+          "kcalLow": 330,
+          "kcalHigh": 450,
+          "kcal": 400,
+          "proteinG": 10,
+          "carbG": 40,
+          "fatG": 22
         }
       ],
       "steps": 13919,
-      "kcal": 2641,
-      "proteinG": 180.8,
-      "carbG": 204.1,
-      "fatG": 93.7
+      "kcal": 3041,
+      "proteinG": 190.8,
+      "carbG": 244.1,
+      "fatG": 115.7
     }
   ],
   "summary": {
