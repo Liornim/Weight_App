@@ -8909,6 +8909,28 @@
           "proteinG": 40.5,
           "carbG": 21.8,
           "fatG": 4.9
+        },
+        {
+          "time": "צהריים",
+          "name": "פקאן",
+          "items": [
+            {
+              "cat": "fat",
+              "name": "5 חצאי פקאן (~20 ג׳)",
+              "kcal": 138,
+              "proteinG": 1.8,
+              "carbG": 2.8,
+              "fatG": 14.4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "5 חצאי פקאן לפי התמונה, ~4 ג׳ לחצי (691 קק״ל ל-100 ג׳).",
+          "kcalLow": 120,
+          "kcalHigh": 150,
+          "kcal": 138,
+          "proteinG": 1.8,
+          "carbG": 2.8,
+          "fatG": 14.4
         }
       ]
     }
