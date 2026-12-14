@@ -9216,6 +9216,36 @@
           "proteinG": 25,
           "carbG": 82,
           "fatG": 28
+        },
+        {
+          "time": "ערב",
+          "name": "קיסו: יין וצ'ייסר וויסקי",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין ~450 מ״ל (60% מבקבוק 750)",
+              "kcal": 380,
+              "proteinG": 0,
+              "carbG": 12,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "צ'ייסר וויסקי (~40 מ״ל)",
+              "kcal": 90,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "יין 60% מבקבוק כמו ב-10.12 (380); צ'ייסר ~40 מ״ל.",
+          "kcalLow": 420,
+          "kcalHigh": 520,
+          "kcal": 470,
+          "proteinG": 0,
+          "carbG": 12,
+          "fatG": 0
         }
       ]
     }
