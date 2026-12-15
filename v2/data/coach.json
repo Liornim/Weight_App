@@ -9385,6 +9385,28 @@
           "proteinG": 8.2,
           "carbG": 11.4,
           "fatG": 4.2
+        },
+        {
+          "time": "לילה",
+          "name": "2 ביסים מהבקר הקריספי",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "2 חתיכות בקר קריספי ברוטב (~25 ג׳)",
+              "kcal": 63,
+              "proteinG": 5.5,
+              "carbG": 4.2,
+              "fatG": 2.6
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "ערך לגרם מהשקילה (252 ל-100 ג׳); כמות ~25 ג׳ הערכה לשני ביסים.",
+          "kcalLow": 40,
+          "kcalHigh": 90,
+          "kcal": 63,
+          "proteinG": 5.5,
+          "carbG": 4.2,
+          "fatG": 2.6
         }
       ],
       "steps": 8780
