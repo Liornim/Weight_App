@@ -9253,6 +9253,11 @@
       "proteinG": 120.5,
       "carbG": 163,
       "fatG": 65.2
+    },
+    {
+      "date": "2026-12-15",
+      "weightKg": 88.9,
+      "meals": []
     }
   ],
   "summary": {
