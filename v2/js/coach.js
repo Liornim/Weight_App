@@ -1294,6 +1294,19 @@
         body += line('לעמוד ב-' + n0(plan) + ' גירעון ממוצע — ' + per, fmtK(k550));
         body += line('להיות ב-break even — ' + per, fmtK(kBE));
         if (w.kcalCap !== null) body += line('לשמור ממוצע קלוריות עד ' + n0(cap) + ' — ' + per, fmtK(w.kcalCap));
+        // ירוק מחר בבוקר: אחרי היום יהיו בחלון closed+1 ימים. קלוריות = הנמוך מבין ממוצע עד היעד וגירעון ממוצע 550 (ב-6,700 צעדים)
+        if (w.left > 1 || w.closed) {
+          var gDef = b0 - (plan * (w.closed + 1) - w.sum);
+          var gK = w.greenToday === null ? gDef : Math.min(w.greenToday, gDef);
+          var gWhy = w.greenToday !== null && w.greenToday <= gDef ? 'ממוצע ' + n0(cap) : 'גירעון ' + n0(plan);
+          var gTxt = gK >= 500
+            ? 'עד <span class="score__mark--' + (gK >= cap ? 'ok' : 'no') + '">' + n0(gK) + '</span> קק״ל' +
+              (w.greenFat !== null ? ' · שומן ' + (w.greenFat > 0 ? 'עד ' + n0(w.greenFat) : '<span class="score__mark--no">לא אפשרי</span>') : '') +
+              (w.greenSteps !== null ? ' · לפחות ' + n0(Math.max(0, w.greenSteps)) + ' צעדים' : '') +
+              ' <small>(מגביל: ' + gWhy + ')</small>'
+            : '<span class="score__mark--no">לא אפשרי</span> <small>(' + (gK > 0 ? 'רק ' + n0(gK) + ' קק״ל' : 'גם 0 קק״ל לא מספיק') + ')</small>';
+          body += line('כדי שמחר בבוקר יהיה ירוק — היום', gTxt);
+        }
       }
       return '<div class="comp__w">' + head + body + '</div>';
     }).join('');
