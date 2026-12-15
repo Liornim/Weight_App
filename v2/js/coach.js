@@ -1192,6 +1192,11 @@
         greenToday: typeof t.kcal === 'number' && rem > 0 ? t.kcal * (n + 1) - kc : null,
         greenFat: typeof t.fatG === 'number' && rem > 0 ? t.fatG * (n + 1) - fat : null,
         greenSteps: rem > 0 ? stepsGoal * (n + 1) - st : null,
+        // מחרתיים ירוק: היום ומחר (שני ימים, לכל יום בממוצע) — רק כשנשארו לפחות שני ימים בחלון
+        green2Kcal: typeof t.kcal === 'number' && rem > 1 ? (t.kcal * (n + 2) - kc) / 2 : null,
+        green2Def: rem > 1 ? cfg.baseBurn + stepsRef * cfg.kcalPerStep - (cfg.plannedDeficit * (n + 2) - sum) / 2 : null,
+        green2Fat: typeof t.fatG === 'number' && rem > 1 ? (t.fatG * (n + 2) - fat) / 2 : null,
+        green2Steps: rem > 1 ? (stepsGoal * (n + 2) - st) / 2 : null,
         // קלוריות מול התקציב (1,900 ליום) בימים הסגורים: פלוס = עודף
         kcalOver: typeof t.kcal === 'number' ? kc - t.kcal * n : null };
     });
@@ -1242,6 +1247,20 @@
     return body ? P.card('היסטוריית חלונות', 'כל החלונות מאז ההתחלה, בגבולות הקבועים. ירוק = עמד ביעד (גירעון ' + cfg0(state).plannedDeficit + '+, עד ' + root.Fmt.n((state.targets || {}).kcal || 1900, 0) + ' קק״ל, שומן עד ' + ((state.targets || {}).fatG || 65) + ', ' + root.Fmt.n((state.targets || {}).stepsGoal || 10000, 0) + ' צעדים).', body) : '';
   }
 
+  /** התקציב של "מחר בבוקר ירוק": המינימום על פני החלונות שעוד אפשר להפוך לירוקים מחר (ממוצע קלוריות, שומן וצעדים) */
+  function greenOf(state, list) {
+    var openAll = list.filter(function (w) { return w.left > 0; });
+    var gl = openAll.filter(function (w) { return w.closed && w.greenToday !== null && w.greenToday >= 500; }); // חלון שמתחיל היום לא נספר: מחר יהיה בו רק יום אחד
+    if (!gl.length) return null;
+    return {
+      kcal: Math.min.apply(null, gl.map(function (w) { return w.greenToday; })),
+      fat: Math.min.apply(null, gl.map(function (w) { return w.greenFat === null ? Infinity : w.greenFat; })),
+      steps: Math.max.apply(null, gl.map(function (w) { return w.greenSteps === null ? 0 : w.greenSteps; })),
+      wins: gl.map(function (w) { return w.n; }),
+      no: openAll.filter(function (w) { return w.closed && (w.greenToday === null || w.greenToday < 500); }).map(function (w) { return w.n; })
+    };
+  }
+
   function compSheet(state, asOfIso, sim) {
     var list = compSheetOf(state, asOfIso || root.Dates.today());
     if (!list.length) return '';
@@ -1261,18 +1280,14 @@
     var tight = open.slice().sort(function (x, y) { return kcalOf(x) - kcalOf(y); })[0];
     var capFat = open.length ? Math.min.apply(null, open.map(function (w) { return w.fatCap === null ? Infinity : w.fatCap; })) : null;
     var needSteps = open.length ? Math.max.apply(null, open.map(function (w) { return w.stepsNeed === null ? 0 : w.stepsNeed; })) : null;
-    var gl = open.filter(function (w) { return w.closed && w.greenToday !== null && w.greenToday >= 500; }); // חלון שמתחיל היום לא נספר: מחר יהיה בו רק יום אחד
-    var green = gl.length ? Math.min.apply(null, gl.map(function (w) { return w.greenToday; })) : null;
-    var greenFat = gl.length ? Math.min.apply(null, gl.map(function (w) { return w.greenFat === null ? Infinity : w.greenFat; })) : null;
-    var greenSteps = gl.length ? Math.max.apply(null, gl.map(function (w) { return w.greenSteps === null ? 0 : w.greenSteps; })) : null;
-    // חלונות פתוחים עם ימים סגורים שאי אפשר להפוך לירוקים מחר (דורש פחות מ-500 היום) — מציגים אותם במפורש
-    var noGreen = openAll.filter(function (w) { return w.closed && (w.greenToday === null || w.greenToday < 500); })
-      .map(function (w) { return w.n; });
+    var G = greenOf(state, list);
+    var green = G ? G.kcal : null, greenFat = G ? G.fat : null, greenSteps = G ? G.steps : null;
+    var noGreen = G ? G.no : [];
     var nList = function (arr) { return arr.join(', ') + ' ימים'; };
     var top = tight ? '<div class="comp__top">' + (sim ? 'אחרי הסימולציה, מ-' + P.esc(root.Dates.short(new Date((dayNum(sim) + 1) * 864e5).toISOString().slice(0, 10))) + ', בכל יום: ' : 'לסגירת כל החלונות, בכל יום מהיום: ') + '<b>עד ' + kc(kcalOf(tight)) + ' קק״ל · שומן עד ' + n0(capFat) + ' · לפחות ' + n0(needSteps) + ' צעדים</b>' +
       '<small>הנמוך מבין: גירעון 550 בממוצע וממוצע קלוריות עד ' + n0(cap) + ' (כאן מגביל: ' + (tight.kcalCap !== null && tight.kcalCap <= tight.kcalAt ? 'ממוצע ' + n0(cap) : 'הגירעון') + '). שומן וצעדים — כדי שהממוצע בחלון יעמוד ביעד. החלון המחמיר: ' + tight.n + ' ימים (<bdi dir="ltr">' + P.esc(root.Dates.short(tight.from)) + '–' + P.esc(root.Dates.short(tight.to)) + '</bdi>).</small>' +
       (lost.length ? '<small style="display:block;margin-top:6px">לא נכלל (דורש פחות מ-500 ביום): ' + lost.map(function (w) { return w.n + ' ימים'; }).join(', ') + '.</small>' : '') +
-      (green !== null && !sim ? '<div style="margin-top:8px">כדי שמחר בבוקר חלונות ' + nList(gl.map(function (w) { return w.n; })) + ' יהיו ירוקים בממוצע קלוריות, שומן וצעדים — רק היום: <b>עד ' + kc(green) + ' קק״ל</b> · <b>שומן עד ' + n0(Math.max(0, greenFat)) + ' ג׳</b> · <b>לפחות ' + n0(Math.max(0, greenSteps)) + ' צעדים</b>' +
+      (green !== null && !sim ? '<div style="margin-top:8px">כדי שמחר בבוקר חלונות ' + nList(G.wins) + ' יהיו ירוקים בממוצע קלוריות, שומן וצעדים — רק היום: <b>עד ' + kc(green) + ' קק״ל</b> · <b>שומן עד ' + n0(Math.max(0, greenFat)) + ' ג׳</b> · <b>לפחות ' + n0(Math.max(0, greenSteps)) + ' צעדים</b>' +
         (noGreen.length ? '<small style="display:block;margin-top:4px">לא אפשרי מחר: ' + nList(noGreen) + '.</small>' : '') +
         '<small style="display:block;margin-top:4px">לא כולל את יעד הגירעון (' + n0(plan) + ').</small></div>' : '') + '</div>' : '';
     var items = list.map(function (w) {
@@ -1306,6 +1321,17 @@
               ' <small>(מגביל: ' + gWhy + ')</small>'
             : '<span class="score__mark--no">לא אפשרי</span> <small>(' + (gK > 0 ? 'רק ' + n0(gK) + ' קק״ל' : 'גם 0 קק״ל לא מספיק') + ')</small>';
           body += line('כדי שמחר בבוקר יהיה ירוק — היום', gTxt);
+          if (gK < 500 && w.left > 1 && w.green2Def !== null) {
+            var g2 = w.green2Kcal === null ? w.green2Def : Math.min(w.green2Kcal, w.green2Def);
+            var g2Why = w.green2Kcal !== null && w.green2Kcal <= w.green2Def ? 'ממוצע ' + n0(cap) : 'גירעון ' + n0(plan);
+            var g2Txt = g2 >= 500
+              ? 'עד <span class="score__mark--' + (g2 >= cap ? 'ok' : 'no') + '">' + n0(g2) + '</span> קק״ל ביום' +
+                (w.green2Fat !== null ? ' · שומן ' + (w.green2Fat > 0 ? 'עד ' + n0(w.green2Fat) + ' ביום' : '<span class="score__mark--no">לא אפשרי</span>') : '') +
+                (w.green2Steps !== null ? ' · לפחות ' + n0(Math.max(0, w.green2Steps)) + ' צעדים ביום' : '') +
+                ' <small>(מגביל: ' + g2Why + ')</small>'
+              : '<span class="score__mark--no">לא אפשרי</span> <small>(' + (g2 > 0 ? 'רק ' + n0(g2) + ' קק״ל ביום' : 'גם 0 קק״ל לא מספיק') + ')</small>';
+            body += line('כדי שמחרתיים בבוקר יהיה ירוק — היום ומחר', g2Txt);
+          }
         }
       }
       return '<div class="comp__w">' + head + body + '</div>';
@@ -2095,6 +2121,18 @@
   }
 
   /** הכרטיס הגדול בראש המסך */
+  /** בדף הראשי: התקציב של "מחר בבוקר ירוק" מגיליון הפיצויים, רק ביום פתוח של היום */
+  function greenBlock(state, row) {
+    var todayIso = root.Dates.today();
+    if (row.date !== todayIso || typeof row.kcal === 'number') return '';
+    var G = greenOf(state, compSheetOf(state, todayIso));
+    if (!G) return '';
+    var n0 = function (v) { return root.Fmt.n(Math.max(0, v), 0); };
+    return gauge('ירוק מחר בבוקר · חלונות ' + G.wins.join(', ') + ' ימים', 'קק״ל', eatenOf(row, 'kcal'), Math.round(G.kcal), false)
+      .replace('<div class="today__left">', '<div class="today__hint">שומן עד ' + n0(G.fat) + ' ג׳ · לפחות ' + n0(G.steps) + ' צעדים · ממוצעים בלבד, בלי יעד הגירעון' +
+        (G.no.length ? ' · לא אפשרי מחר: ' + G.no.join(', ') + ' ימים' : '') + '</div><div class="today__left">');
+  }
+
   function today() {
     var state = read();
     var rows = state.rows || [];
@@ -2105,6 +2143,7 @@
       '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) + '</h2>' +
         '<span class="today__stamp" data-coach-stamp>' + P.esc(stampText(state)) + '</span></div>' +
       gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false) +
+      greenBlock(state, row) +
       breakEvenBlock(row, rows, state.balance) +
       gauge('חלבון', 'גרם', eatenOf(row, 'proteinG'), targets.proteinG, true) +
       (targets.carbG && targets.fatG
