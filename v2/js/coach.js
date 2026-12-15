@@ -2139,8 +2139,10 @@
     var targets = state.targets;
     if (!rows.length || !targets) return '';
     var row = rows[rows.length - 1];
+    var closedDays = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; }).length;
     return '<section class="today">' +
-      '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) + '</h2>' +
+      '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
+        ' <small style="font-weight:400;opacity:.7">· ' + closedDays + ' ימים סגורים</small></h2>' +
         '<span class="today__stamp" data-coach-stamp>' + P.esc(stampText(state)) + '</span></div>' +
       gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false) +
       greenBlock(state, row) +
