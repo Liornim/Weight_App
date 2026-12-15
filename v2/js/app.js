@@ -13,7 +13,7 @@
   var App = {
     BUILD: 'v112',
     // גרסה גלויה למשתמש, עולה באחד בכל עדכון שמשנה את האתר
-    VERSION: 'V107',
+    VERSION: 'V112',
     state: {
       date: Dates.today(),
       tab: 'home',         // הטאב הראשי נפתח ראשון
