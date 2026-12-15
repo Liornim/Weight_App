@@ -9392,21 +9392,21 @@
           "items": [
             {
               "cat": "meat",
-              "name": "2 חתיכות בקר קריספי ברוטב (~25 ג׳)",
-              "kcal": 63,
-              "proteinG": 5.5,
-              "carbG": 4.2,
-              "fatG": 2.6
+              "name": "2 חתיכות בקר קריספי ברוטב (~15 ג׳)",
+              "kcal": 38,
+              "proteinG": 3.3,
+              "carbG": 2.5,
+              "fatG": 1.6
             }
           ],
           "basis": "partial",
-          "basisNote": "ערך לגרם מהשקילה (252 ל-100 ג׳); כמות ~25 ג׳ הערכה לשני ביסים.",
-          "kcalLow": 40,
-          "kcalHigh": 90,
-          "kcal": 63,
-          "proteinG": 5.5,
-          "carbG": 4.2,
-          "fatG": 2.6
+          "basisNote": "ערך לגרם מהשקילה (252 ל-100 ג׳); כמות ~15 ג׳ לפי מה שאמר.",
+          "kcalLow": 25,
+          "kcalHigh": 50,
+          "kcal": 38,
+          "proteinG": 3.3,
+          "carbG": 2.5,
+          "fatG": 1.6
         }
       ],
       "steps": 8780
