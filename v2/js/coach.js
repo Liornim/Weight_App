@@ -2122,14 +2122,14 @@
 
   /** הכרטיס הגדול בראש המסך */
   /**
-   * ירידה במשקל מ-9/11 עד היום: התקופה מחולקת לשני חצאים שווים (כשמספר הימים אי-זוגי, היום הראשון לא נספר),
+   * ירידה במשקל מ-9/11 עד אתמול (ימים שהסתיימו): התקופה מחולקת לשני חצאים שווים (כשמספר הימים אי-זוגי, היום הראשון לא נספר),
    * וההפרש הוא בין ממוצע השקילות בחצי השני לממוצע בחצי הראשון.
    */
   var HALVES_FROM = '2026-11-09';
   function halvesOf(rows, todayIso) {
     var dn = function (iso) { return Math.round(Date.parse(iso) / 864e5); };
     var iso = function (n) { return new Date(n * 864e5).toISOString().slice(0, 10); };
-    var a = dn(HALVES_FROM), b = dn(todayIso), h = Math.floor((b - a + 1) / 2);
+    var a = dn(HALVES_FROM), b = dn(todayIso) - 1, h = Math.floor((b - a + 1) / 2); // עד אתמול: רק ימים שהסתיימו
     if (h < 2) return null;
     var avg = function (x, y) {
       var v = rows.filter(function (r) { var d = dn(r.date); return typeof r.weightKg === 'number' && d >= x && d <= y; })
