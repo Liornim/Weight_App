@@ -9257,7 +9257,38 @@
     {
       "date": "2026-12-15",
       "weightKg": 88.9,
-      "meals": []
+      "meals": [
+        {
+          "time": "בוקר",
+          "name": "יוגורט GO ומלפפונים",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט GO, 200 ג׳ (גביע, לפי התווית)",
+              "kcal": 136,
+              "proteinG": 20,
+              "carbG": 6,
+              "fatG": 3.6
+            },
+            {
+              "cat": "veg",
+              "name": "3 מלפפונים",
+              "kcal": 57,
+              "proteinG": 2.5,
+              "carbG": 12,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "יוגורט לפי התווית (136 קק״ל, 20 ג׳ חלבון לגביע); מלפפונים כמו ברישומים קודמים.",
+          "kcalLow": 185,
+          "kcalHigh": 205,
+          "kcal": 193,
+          "proteinG": 22.5,
+          "carbG": 18,
+          "fatG": 4.0
+        }
+      ]
     }
   ],
   "summary": {
