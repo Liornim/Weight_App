@@ -1265,10 +1265,16 @@
     var green = gl.length ? Math.min.apply(null, gl.map(function (w) { return w.greenToday; })) : null;
     var greenFat = gl.length ? Math.min.apply(null, gl.map(function (w) { return w.greenFat === null ? Infinity : w.greenFat; })) : null;
     var greenSteps = gl.length ? Math.max.apply(null, gl.map(function (w) { return w.greenSteps === null ? 0 : w.greenSteps; })) : null;
+    // חלונות פתוחים עם ימים סגורים שאי אפשר להפוך לירוקים מחר (דורש פחות מ-500 היום) — מציגים אותם במפורש
+    var noGreen = openAll.filter(function (w) { return w.closed && (w.greenToday === null || w.greenToday < 500); })
+      .map(function (w) { return w.n; });
+    var nList = function (arr) { return arr.join(', ') + ' ימים'; };
     var top = tight ? '<div class="comp__top">' + (sim ? 'אחרי הסימולציה, מ-' + P.esc(root.Dates.short(new Date((dayNum(sim) + 1) * 864e5).toISOString().slice(0, 10))) + ', בכל יום: ' : 'לסגירת כל החלונות, בכל יום מהיום: ') + '<b>עד ' + kc(kcalOf(tight)) + ' קק״ל · שומן עד ' + n0(capFat) + ' · לפחות ' + n0(needSteps) + ' צעדים</b>' +
       '<small>הנמוך מבין: גירעון 550 בממוצע וממוצע קלוריות עד ' + n0(cap) + ' (כאן מגביל: ' + (tight.kcalCap !== null && tight.kcalCap <= tight.kcalAt ? 'ממוצע ' + n0(cap) : 'הגירעון') + '). שומן וצעדים — כדי שהממוצע בחלון יעמוד ביעד. החלון המחמיר: ' + tight.n + ' ימים (<bdi dir="ltr">' + P.esc(root.Dates.short(tight.from)) + '–' + P.esc(root.Dates.short(tight.to)) + '</bdi>).</small>' +
       (lost.length ? '<small style="display:block;margin-top:6px">לא נכלל (דורש פחות מ-500 ביום): ' + lost.map(function (w) { return w.n + ' ימים'; }).join(', ') + '.</small>' : '') +
-      (green !== null && !sim ? '<div style="margin-top:8px">כדי שמחר בבוקר הכל יהיה ירוק, רק היום: <b>עד ' + kc(green) + ' קק״ל</b> · <b>שומן עד ' + n0(Math.max(0, greenFat)) + ' ג׳</b> · <b>לפחות ' + n0(Math.max(0, greenSteps)) + ' צעדים</b></div>' : '') + '</div>' : '';
+      (green !== null && !sim ? '<div style="margin-top:8px">כדי שמחר בבוקר חלונות ' + nList(gl.map(function (w) { return w.n; })) + ' יהיו ירוקים בממוצע קלוריות, שומן וצעדים — רק היום: <b>עד ' + kc(green) + ' קק״ל</b> · <b>שומן עד ' + n0(Math.max(0, greenFat)) + ' ג׳</b> · <b>לפחות ' + n0(Math.max(0, greenSteps)) + ' צעדים</b>' +
+        (noGreen.length ? '<small style="display:block;margin-top:4px">לא אפשרי מחר: ' + nList(noGreen) + '.</small>' : '') +
+        '<small style="display:block;margin-top:4px">לא כולל את יעד הגירעון (' + n0(plan) + ').</small></div>' : '') + '</div>' : '';
     var items = list.map(function (w) {
       var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(w.from)) + '–' + P.esc(root.Dates.short(w.to)) + '</bdi>';
       var b0 = cfg0(state).baseBurn + w.stepsRef * w.kps; // שריפה ב-6,700
