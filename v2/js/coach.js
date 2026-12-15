@@ -2122,7 +2122,7 @@
 
   /** הכרטיס הגדול בראש המסך */
   /**
-   * ירידה במשקל מ-9/11 עד היום: התקופה מחולקת לשני חצאים שווים (ביום אי-זוגי היום האמצעי לא נספר),
+   * ירידה במשקל מ-9/11 עד היום: התקופה מחולקת לשני חצאים שווים (כשמספר הימים אי-זוגי, היום הראשון לא נספר),
    * וההפרש הוא בין ממוצע השקילות בחצי השני לממוצע בחצי הראשון.
    */
   var HALVES_FROM = '2026-11-09';
@@ -2136,9 +2136,10 @@
         .map(function (r) { return r.weightKg; });
       return v.length ? v.reduce(function (s, k) { return s + k; }, 0) / v.length : null;
     };
-    var m1 = avg(a, a + h - 1), m2 = avg(b - h + 1, b);
+    var s = b - 2 * h + 1; // ביום אי-זוגי היום הראשון לא נספר
+    var m1 = avg(s, s + h - 1), m2 = avg(b - h + 1, b);
     if (m1 === null || m2 === null) return null;
-    return { diff: m2 - m1, from1: iso(a), to1: iso(a + h - 1), from2: iso(b - h + 1), to2: iso(b) };
+    return { diff: m2 - m1, from1: iso(s), to1: iso(s + h - 1), from2: iso(b - h + 1), to2: iso(b) };
   }
   function halvesText(rows) {
     var H = halvesOf(rows, root.Dates.today());
