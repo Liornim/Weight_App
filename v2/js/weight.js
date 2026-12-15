@@ -404,7 +404,7 @@
         '. הערך הוא ממוצע 7 הימים האחרונים, לא שקילה בודדת.'));
 
     return P.section('משקל — ממוצעים לפי חלונות',
-      head + avgSheet(entries, date));
+      head + (root.Coach && root.Coach.halvesCard ? root.Coach.halvesCard(14) : '') + avgSheet(entries, date));
   }
 
   root.WeightTab = {

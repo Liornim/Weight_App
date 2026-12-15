@@ -2139,8 +2139,29 @@
     var s = b - 2 * h + 1; // ביום אי-זוגי היום הראשון לא נספר
     var m1 = avg(s, s + h - 1), m2 = avg(b - h + 1, b);
     if (m1 === null || m2 === null) return null;
-    return { diff: m2 - m1, from1: iso(s), to1: iso(s + h - 1), from2: iso(b - h + 1), to2: iso(b) };
+    return { diff: m2 - m1, m1: m1, m2: m2, days: b - a + 1, h: h, from1: iso(s), to1: iso(s + h - 1), from2: iso(b - h + 1), to2: iso(b) };
   }
+  /** טבלה לטאב המשקל: חצי מול חצי כפי שהיה בכל אחד מ-N הימים האחרונים */
+  function halvesCard(N) {
+    var rows = read().rows || [];
+    var todayIso = root.Dates.today();
+    var sh = function (d) { return P.esc(root.Dates.short(d)); };
+    var lines = [];
+    for (var i = 0; i < (N || 14); i++) {
+      var day = new Date((Math.round(Date.parse(todayIso) / 864e5) - i) * 864e5).toISOString().slice(0, 10);
+      var H = halvesOf(rows, day);
+      if (!H) continue;
+      lines.push('<tr><td class="n">' + sh(day) + '<small>' + H.days + ' ימים · ' + H.h + ' מול ' + H.h + '</small></td>' +
+        '<td class="n"><bdi dir="ltr">' + sh(H.from1) + '–' + sh(H.to1) + '</bdi><small>' + root.Fmt.n(H.m1, 2) + '</small></td>' +
+        '<td class="n"><bdi dir="ltr">' + sh(H.from2) + '–' + sh(H.to2) + '</bdi><small>' + root.Fmt.n(H.m2, 2) + '</small></td>' +
+        '<td class="n"><span class="score__mark--' + (H.diff <= 0 ? 'ok' : 'no') + '">' + (H.diff <= 0 ? '−' : '+') + root.Fmt.n(Math.abs(H.diff), 2) + '</span></td></tr>');
+    }
+    if (!lines.length) return '';
+    return P.card('חצי מול חצי מ-9/11 — ' + (N || 14) + ' הימים האחרונים',
+      'בכל יום: התקופה מ-9/11 עד אותו יום מחולקת לשני חצאים שווים (ביום אי-זוגי היום הראשון לא נספר), וההפרש בין ממוצעי השקילות',
+      P.table([{ label: 'יום', n: false }, 'חצי ראשון · ממוצע', 'חצי שני · ממוצע', 'שינוי'], lines));
+  }
+
   function halvesText(rows) {
     var H = halvesOf(rows, root.Dates.today());
     if (!H) return '';
@@ -3024,5 +3045,5 @@
       problems(state).map(function (line) { return P.hint('⚠ ' + line); }).join('')));
   }
 
-  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
+  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
 })(typeof window !== 'undefined' ? window : globalThis);
