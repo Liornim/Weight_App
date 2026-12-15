@@ -2121,6 +2121,33 @@
   }
 
   /** הכרטיס הגדול בראש המסך */
+  /**
+   * ירידה במשקל מ-9/11 עד היום: התקופה מחולקת לשני חצאים שווים (ביום אי-זוגי היום האמצעי לא נספר),
+   * וההפרש הוא בין ממוצע השקילות בחצי השני לממוצע בחצי הראשון.
+   */
+  var HALVES_FROM = '2026-11-09';
+  function halvesOf(rows, todayIso) {
+    var dn = function (iso) { return Math.round(Date.parse(iso) / 864e5); };
+    var iso = function (n) { return new Date(n * 864e5).toISOString().slice(0, 10); };
+    var a = dn(HALVES_FROM), b = dn(todayIso), h = Math.floor((b - a + 1) / 2);
+    if (h < 2) return null;
+    var avg = function (x, y) {
+      var v = rows.filter(function (r) { var d = dn(r.date); return typeof r.weightKg === 'number' && d >= x && d <= y; })
+        .map(function (r) { return r.weightKg; });
+      return v.length ? v.reduce(function (s, k) { return s + k; }, 0) / v.length : null;
+    };
+    var m1 = avg(a, a + h - 1), m2 = avg(b - h + 1, b);
+    if (m1 === null || m2 === null) return null;
+    return { diff: m2 - m1, from1: iso(a), to1: iso(a + h - 1), from2: iso(b - h + 1), to2: iso(b) };
+  }
+  function halvesText(rows) {
+    var H = halvesOf(rows, root.Dates.today());
+    if (!H) return '';
+    var sh = function (d) { return root.Dates.short(d); };
+    return ' · ' + (H.diff <= 0 ? 'ירידה ' : 'עלייה ') + root.Fmt.n(Math.abs(H.diff), 2) + ' ק״ג' +
+      ' <bdi dir="ltr" style="white-space:nowrap">(' + P.esc(sh(H.from1)) + '–' + P.esc(sh(H.to1)) + ' מול ' + P.esc(sh(H.from2)) + '–' + P.esc(sh(H.to2)) + ')</bdi>';
+  }
+
   /** בדף הראשי: התקציב של "מחר בבוקר ירוק" מגיליון הפיצויים, רק ביום פתוח של היום */
   function greenBlock(state, row) {
     var todayIso = root.Dates.today();
@@ -2142,7 +2169,7 @@
     var closedDays = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; }).length;
     return '<section class="today">' +
       '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
-        ' <small style="font-weight:400;opacity:.7">· ' + closedDays + ' ימים סגורים</small></h2>' +
+        ' <small style="font-weight:400;opacity:.7">· ' + closedDays + ' ימים סגורים' + halvesText(rows) + '</small></h2>' +
         '<span class="today__stamp" data-coach-stamp>' + P.esc(stampText(state)) + '</span></div>' +
       gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false) +
       greenBlock(state, row) +
