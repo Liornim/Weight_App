@@ -2157,9 +2157,16 @@
         '<td class="n"><span class="score__mark--' + (H.diff <= 0 ? 'ok' : 'no') + '">' + (H.diff <= 0 ? '−' : '+') + root.Fmt.n(Math.abs(H.diff), 2) + '</span></td></tr>');
     }
     if (!lines.length) return '';
-    return P.card('חצי מול חצי מ-9/11 — ' + (N || 14) + ' הימים האחרונים',
-      'בכל יום: התקופה מ-9/11 עד אותו יום מחולקת לשני חצאים שווים (ביום אי-זוגי היום הראשון לא נספר), וההפרש בין ממוצעי השקילות',
-      P.table([{ label: 'יום', n: false }, 'חצי ראשון · ממוצע', 'חצי שני · ממוצע', 'שינוי'], lines));
+    var H0 = halvesOf(rows, todayIso);
+    var sg = function (v) { return (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + root.Fmt.n(Math.abs(v), 2); };
+    // מקופל כמו שאר החלונות בטאב המשקל
+    return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t">' +
+      '<span class="avg-fold__h"><b>חצי מול חצי מ-9/11</b> <span class="avg-fold__left">· ' + (N || 14) + ' הימים האחרונים</span></span>' +
+      '<span class="avg-fold__s">היום <span class="ltrn">' + (H0 ? sg(H0.diff) : '—') + '</span>' +
+        (H0 ? ' · ' + H0.days + ' ימים, ' + H0.h + ' מול ' + H0.h : '') + '</span></span></summary><div class="body">' +
+      P.hint('בכל יום: התקופה מ-9/11 עד אותו יום מחולקת לשני חצאים שווים (ביום אי-זוגי היום הראשון לא נספר), וההפרש בין ממוצעי השקילות.') +
+      P.table([{ label: 'יום', n: false }, 'חצי ראשון · ממוצע', 'חצי שני · ממוצע', 'שינוי'], lines) +
+      '</div></details>';
   }
 
   function halvesText(rows) {
