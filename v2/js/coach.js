@@ -1179,13 +1179,20 @@
       if (!sc.days.length) return '';
       var E = expOf(sc);
       return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t">' +
-        '<span class="avg-fold__h"><b>' + N + ' ימים</b> <span class="avg-fold__left">· ' + sc.score + '/100</span></span>' +
+        '<span class="avg-fold__h"><b>' + N + ' ימים</b> <span class="avg-fold__left">· ' + sc.score + '/100</span>' + leftTag(sc.need, N) + '</span>' +
         '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span>' +
         (sc.need ? '<span class="avg-fold__s">' + to100(sc.need) + '</span>' : '') + '</span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
     return P.section('ציונים', closeAll(state) + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
+  }
+
+  /** כמה ימים נשארו לבלוק הנוכחי (כולל היום): קרוב = ירוק, באמצע = כתום, רחוק = אדום */
+  function leftTag(d, N) {
+    if (!d) return '';
+    var cls = d.rem <= 2 ? 'ok' : d.rem <= 6 ? 'part' : 'no'; // לפי מספר הימים עצמו: 1–2 ירוק, 3–6 כתום, 7+ אדום
+    return ' <span class="score__mark--' + cls + '" style="font-weight:600;font-size:inherit">· ' + (d.rem === 1 ? 'נסגר היום' : 'נשארו ' + d.rem + ' ימים') + '</span>';
   }
 
   /** מה צריך כדי שהבלוק הנוכחי ייסגר על 100, או למה זה כבר לא אפשרי */
