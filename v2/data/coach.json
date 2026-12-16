@@ -9620,6 +9620,28 @@
           "proteinG": 3.5,
           "carbG": 11,
           "fatG": 3
+        },
+        {
+          "time": "ערב",
+          "name": "שייק חלבון עוגיות, 40 ג׳",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון עוגיות, 40 ג׳ (383/77 ל-100 ג׳, במים)",
+              "kcal": 153,
+              "proteinG": 30.8,
+              "carbG": 4.3,
+              "fatG": 1.4
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית, נשקל",
+          "kcalLow": 150,
+          "kcalHigh": 157,
+          "kcal": 153,
+          "proteinG": 30.8,
+          "carbG": 4.3,
+          "fatG": 1.4
         }
       ],
       "steps": 10061
