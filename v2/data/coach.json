@@ -9440,7 +9440,8 @@
     {
       "date": "2026-12-16",
       "weightKg": 87.1,
-      "meals": []
+      "meals": [],
+      "steps": 3820
     }
   ],
   "summary": {
