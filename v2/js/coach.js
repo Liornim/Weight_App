@@ -902,6 +902,13 @@
     var wOf = {};
     (state.rows || []).forEach(function (r) { if (typeof r.weightKg === 'number') wOf[r.date] = r.weightKg; });
     list = list.map(function (d) { var o = {}; for (var k in d) o[k] = d[k]; o.weight = wOf[d.date]; return o; });
+    // יום שיש בו שקילה אבל עוד לא נסגר (למשל היום): שורה עם המשקל בלבד
+    if (list.length) {
+      var has = {};
+      list.forEach(function (d) { has[d.date] = true; });
+      Object.keys(wOf).forEach(function (iso) { if (!has[iso] && iso > list[0].date) list.push({ date: iso, weight: wOf[iso], weightOnly: true }); });
+      list.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+    }
     if (!list.length) return P.section('מגמה', P.card(null, null, P.empty('עוד אין ימים סגורים להשוואה.')));
     var fmt = function (v, d) { return root.Fmt.n(Math.abs(v), d || 0); };
     var kg = function (v) { return fmt(v / KCAL_PER_KG, 2); };
@@ -926,8 +933,9 @@
         (m.delta ? m.delta(d) : fmt(d)) + '</span>';
     };
     var cell = function (m, v) { return typeof v === 'number' ? m.show(v) : '—'; };
-    var now = list[list.length - 1];
-    var prev = list.length > 1 ? list[list.length - 2] : null;
+    var closedList = list.filter(function (d) { return !d.weightOnly; });
+    var now = closedList[closedList.length - 1];
+    var prev = closedList.length > 1 ? closedList[closedList.length - 2] : null;
     var compare = '<section class="cumul trend">' +
       '<div class="cumul__row"><h2 class="cumul__title">' +
         (prev ? P.esc(root.Dates.short(prev.date)) + ' מול ' : '') + P.esc(root.Dates.short(now.date)) + '</h2>' +
@@ -941,14 +949,16 @@
             '<span class="trend__v trend__v--now">' + cell(m, now[m.key]) + '</span>' +
             (prev ? arrow(m, prev[m.key], now[m.key]) : '<span class="trend__d">—</span>');
         }).join('') +
-      '</div>' + trendChart(list, cfg.plannedDeficit) + '</section>';
+      '</div>' + trendChart(closedList, cfg.plannedDeficit) + '</section>';
     var table = P.table(['עד יום', 'משקל', 'מאזן', 'ק״ג', 'מול התוכנית', 'צעדים נוספים ליום', 'ממוצע 3', 'ממוצע 7'],
       list.slice().reverse().map(function (d, i, arr) {
         var before = arr[i + 1];
         var withArrow = function (m, v) {
-          return '<td class="n">' + cell(m, v) + (before ? '<br>' + arrow(m, before[m.key], v) : '') + '</td>';
+          if (d.weightOnly && m.key !== 'weight') return '<td class="n">—</td>';
+          var b4 = m.key === 'weight' ? before : arr.slice(i + 1).find(function (x) { return !x.weightOnly; });
+          return '<td class="n">' + cell(m, v) + (b4 ? '<br>' + arrow(m, b4[m.key], v) : '') + '</td>';
         };
-        return '<tr><td class="n">' + P.esc(root.Dates.short(d.date)) + '</td>' + withArrow(METRICS[7], d.weight) +
+        return '<tr><td class="n">' + P.esc(root.Dates.short(d.date)) + (d.weightOnly ? '<br><small>פתוח</small>' : '') + '</td>' + withArrow(METRICS[7], d.weight) +
           withArrow(METRICS[0], d.deficit) + withArrow(METRICS[1], d.deficit) + withArrow(METRICS[2], d.ahead) +
           withArrow(METRICS[5], d.stepsPerDay) + withArrow(METRICS[8], d.weight3) + withArrow(METRICS[9], d.weight7) + '</tr>';
       }));
