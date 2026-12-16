@@ -898,6 +898,10 @@
     var state = read();
     var cfg = state.balance;
     var list = cfg ? trendOf(state.rows || [], cfg, state.targets) : [];
+    // משקל הבוקר של אותו יום (מהשורה של התאריך), לצד המצטבר
+    var wOf = {};
+    (state.rows || []).forEach(function (r) { if (typeof r.weightKg === 'number') wOf[r.date] = r.weightKg; });
+    list = list.map(function (d) { var o = {}; for (var k in d) o[k] = d[k]; o.weight = wOf[d.date]; return o; });
     if (!list.length) return P.section('מגמה', P.card(null, null, P.empty('עוד אין ימים סגורים להשוואה.')));
     var fmt = function (v, d) { return root.Fmt.n(Math.abs(v), d || 0); };
     var kg = function (v) { return fmt(v / KCAL_PER_KG, 2); };
@@ -909,13 +913,14 @@
       { key: 'walk', label: 'הליכה מול התוכנית', show: function (v) { return fmt(v) + ' ' + (v >= 0 ? 'יותר' : 'פחות'); } },
       { key: 'stepsPerDay', label: 'צעדים נוספים ליום (10 ימים)', show: function (v) { return v ? fmt(v) : 'אין פער'; }, lowerIsBetter: true },
       { key: 'protein', label: 'חלבון מול היעד (ג׳)', show: function (v) { return fmt(v) + ' ' + (v >= 0 ? 'עודף' : 'חוסר'); } },
+      { key: 'weight', label: 'משקל הבוקר', show: function (v) { return fmt(v, 1); }, delta: function (v) { return fmt(v, 1); }, lowerIsBetter: true },
       { key: 'weight3', label: 'ממוצע 3 שקילות', show: function (v) { return fmt(v, 1); }, delta: function (v) { return fmt(v, 1); }, lowerIsBetter: true },
       { key: 'weight7', label: 'ממוצע 7 שקילות', show: function (v) { return fmt(v, 1); }, delta: function (v) { return fmt(v, 1); }, lowerIsBetter: true }
     ];
     var arrow = function (m, a, b) {
       if (typeof a !== 'number' || typeof b !== 'number') return '<span class="trend__d">—</span>';
       var d = b - a;
-      if (Math.abs(d) < (m.key === 'weight3' ? 0.05 : 1)) return '<span class="trend__d">ללא שינוי</span>';
+      if (Math.abs(d) < (m.key === 'weight3' || m.key === 'weight' ? 0.05 : 1)) return '<span class="trend__d">ללא שינוי</span>';
       var good = m.lowerIsBetter ? d < 0 : d > 0;
       return '<span class="trend__d trend__d--' + (good ? 'good' : 'bad') + '">' + (good ? '✓ ' : '✗ ') +
         (m.delta ? m.delta(d) : fmt(d)) + '</span>';
@@ -937,15 +942,15 @@
             (prev ? arrow(m, prev[m.key], now[m.key]) : '<span class="trend__d">—</span>');
         }).join('') +
       '</div>' + trendChart(list, cfg.plannedDeficit) + '</section>';
-    var table = P.table(['עד יום', 'מאזן', 'ק״ג', 'מול התוכנית', 'צעדים נוספים ליום', 'ממוצע 3', 'ממוצע 7'],
+    var table = P.table(['עד יום', 'משקל', 'מאזן', 'ק״ג', 'מול התוכנית', 'צעדים נוספים ליום', 'ממוצע 3', 'ממוצע 7'],
       list.slice().reverse().map(function (d, i, arr) {
         var before = arr[i + 1];
         var withArrow = function (m, v) {
           return '<td class="n">' + cell(m, v) + (before ? '<br>' + arrow(m, before[m.key], v) : '') + '</td>';
         };
-        return '<tr><td class="n">' + P.esc(root.Dates.short(d.date)) + '</td>' +
+        return '<tr><td class="n">' + P.esc(root.Dates.short(d.date)) + '</td>' + withArrow(METRICS[7], d.weight) +
           withArrow(METRICS[0], d.deficit) + withArrow(METRICS[1], d.deficit) + withArrow(METRICS[2], d.ahead) +
-          withArrow(METRICS[5], d.stepsPerDay) + withArrow(METRICS[7], d.weight3) + withArrow(METRICS[8], d.weight7) + '</tr>';
+          withArrow(METRICS[5], d.stepsPerDay) + withArrow(METRICS[8], d.weight3) + withArrow(METRICS[9], d.weight7) + '</tr>';
       }));
     return P.section('מגמה', compare + P.card('המצב בסוף כל יום', 'מהחדש לישן', table) +
       P.hint('✓ ירוק = השתפר מהיום הקודם, ✗ אדום = הורע. ק״ג = קק״ל ÷ 7,700. צעדים נוספים = כמה צעדים מעל 6,700 ביום, לאורך 10 ימים, כדי לסגור את הפער.'));
