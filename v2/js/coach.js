@@ -1127,8 +1127,43 @@
     });
     var total = scored.reduce(function (a, d) { return a + d.pts; }, 0);
     var hits = scored.reduce(function (a, d) { return a + d.hit; }, 0), possible = scored.length * goals.length;
+    var last5 = scored.slice(-5);
     return { N: N, goals: goals, days: blocks, blocks: blocks, stats: stats, score: scored.length ? Math.round(total / scored.length) : 0,
-      flat: possible ? Math.round(hits / possible * 100) : 0 };
+      flat: possible ? Math.round(hits / possible * 100) : 0,
+      recent: last5.length ? Math.round(last5.reduce(function (a, d) { return a + d.pts; }, 0) / last5.length) : null, recentN: last5.length,
+      need: rows.length ? blockNeed(state, N, cfg, byDn, dayNum(state.startDate || rows[0].date)) : null };
+  }
+
+  /** הבלוק שבו נמצא היום: מה צריך בממוצע בכל יום שנשאר (כולל היום) כדי לסגור אותו על הציון הגבוה האפשרי */
+  function blockNeed(state, N, cfg, byDn, s0) {
+    var t = state.targets || {}, today = dayNum(root.Dates.today());
+    var a = s0 + Math.floor((today - s0) / N) * N, b = a + N - 1;
+    var n = 0, def = 0, kc = 0, fat = 0, st = 0, protHit = 0, rem = 0;
+    for (var x = a; x <= b; x++) {
+      var r = byDn[x];
+      if (r) { n++; def += cfg.baseBurn + r.steps * cfg.kcalPerStep - r.kcal; kc += r.kcal; fat += r.fatG || 0; st += r.steps;
+        if (typeof t.proteinG === 'number' && Math.round(r.proteinG || 0) >= t.proteinG) protHit++; }
+      else if (x >= today) rem++;
+    }
+    if (!rem) return null;
+    var iso = function (dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); };
+    var sGoal = t.stepsGoal || 10000;
+    var stepsNeed = Math.max(0, (sGoal * N - st) / rem);
+    var stepsAt = Math.max(sGoal, stepsNeed); // הקלוריות לגירעון מחושבות בצעדים שצריך ממילא
+    var defNeed = (cfg.plannedDeficit * N - def) / rem;
+    var kDef = cfg.baseBurn + stepsAt * cfg.kcalPerStep - defNeed;
+    var kCap = typeof t.kcal === 'number' ? (t.kcal * N - kc) / rem : Infinity;
+    var fatCap = typeof t.fatG === 'number' ? (t.fatG * N - fat) / rem : null;
+    var kcal = Math.min(kDef, kCap);
+    // הציון המקסימלי: כל מה שעוד אפשרי מתקבל במלואו; חלבון לפי הימים שנשארו
+    var max = 0;
+    max += kDef > 0 ? 55 : 55 * Math.max(0, Math.min(1, (def + rem * (cfg.baseBurn + stepsAt * cfg.kcalPerStep)) / N / cfg.plannedDeficit));
+    if (typeof t.proteinG === 'number') max += 15 * (protHit + rem) / N;
+    if (typeof t.kcal === 'number') max += kCap > 0 ? 10 : 0;
+    max += 10 + (typeof t.steps === 'number' ? 5 : 0);
+    if (fatCap !== null) max += fatCap > 0 ? 5 : 0;
+    return { from: iso(a), to: iso(b), rem: rem, closed: n, kcal: kcal, why: kCap <= kDef ? 'ממוצע ' + root.Fmt.n(t.kcal, 0) : 'גירעון ' + cfg.plannedDeficit,
+      kDefOk: kDef > 0, fat: fatCap, steps: stepsNeed, stepsAt: stepsAt, protein: t.proteinG, protLost: n - protHit, max: Math.round(max) };
   }
 
   function scorecard() {
@@ -1139,6 +1174,22 @@
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
   }
 
+  function needLine(sc) {
+    var d = sc.need;
+    var rec = sc.recent !== null ? '<div class="cumul__gap"><b>' + sc.recentN + ' הבלוקים האחרונים: ' + sc.recent + '/100</b> · כל התקופה: ' + sc.score + '/100</div>' : '';
+    if (!d) return rec;
+    var n0 = function (v) { return root.Fmt.n(Math.max(0, v), 0); };
+    var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(d.from)) + '–' + P.esc(root.Dates.short(d.to)) + '</bdi>';
+    var per = d.rem === 1 ? 'היום' : 'בממוצע בכל יום שנשאר (' + d.rem + ' ימים כולל היום)';
+    var parts = [];
+    parts.push(d.kcal > 0 ? 'עד <b>' + n0(d.kcal) + '</b> קק״ל <small>(מגביל: ' + d.why + ', ב-' + n0(d.stepsAt) + ' צעדים)</small>' : '<b class="score__mark--no">קלוריות: לא אפשרי</b>');
+    if (typeof d.protein === 'number') parts.push('חלבון <b>' + d.protein + '</b> בכל יום');
+    if (d.fat !== null) parts.push(d.fat > 0 ? 'שומן עד <b>' + n0(d.fat) + '</b>' : '<b class="score__mark--no">שומן: לא אפשרי</b>');
+    parts.push('לפחות <b>' + n0(d.steps) + '</b> צעדים');
+    return rec + '<div class="comp__top" style="margin:10px 0">בלוק נוכחי ' + range + ' · ' + per + ': ' + parts.join(' · ') +
+      '<small style="display:block;margin-top:4px">כך הבלוק ייסגר על <b>' + d.max + '/100</b>' + (d.protLost ? ' (חלבון: ' + d.protLost + ' ' + (d.protLost === 1 ? 'יום' : 'ימים') + ' בבלוק כבר מתחת ל-' + d.protein + ')' : '') + '.</small></div>';
+  }
+
   function scoreBlock(sc, title) {
     var N = sc.N;
     if (!sc.days.length) return '';
@@ -1147,6 +1198,7 @@
     var head = '<section class="cumul">' +
       '<div class="cumul__row"><h2 class="cumul__title">' + P.esc(title) + '</h2><span class="cumul__stamp">' + nFull + ' בלוקים של ' + N + ' ימים</span></div>' +
       '<div class="score__big score--' + grade + '">' + sc.score + '<small>/100</small></div>' +
+      needLine(sc) +
       '<div class="cumul__gap">ממוצע הניקוד של הבלוקים. כל בלוק = ' + N + ' ימים בגבולות קבועים, מהיום הראשון של המעקב; המטרות נבדקות על ממוצע הבלוק, כך שפיצוי בתוך הבלוק נספר. גירעון 55 (חלקי), חלבון 15, קלוריות 10, 10K 10, השאר 5. אלכוהול לא נספר בנפרד. בלי משקלים: ' + sc.flat + '</div>' +
     '</section>';
     var statRows = sc.stats.map(function (s) {
