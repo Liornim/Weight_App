@@ -1130,6 +1130,7 @@
     var last5 = scored.slice(-5);
     return { N: N, goals: goals, days: blocks, blocks: blocks, stats: stats, score: scored.length ? Math.round(total / scored.length) : 0,
       flat: possible ? Math.round(hits / possible * 100) : 0,
+      total: total, cnt: scored.length, last4: scored.slice(-4).reduce(function (a, d) { return a + d.pts; }, 0), last4n: Math.min(4, scored.length),
       recent: last5.length ? Math.round(last5.reduce(function (a, d) { return a + d.pts; }, 0) / last5.length) : null, recentN: last5.length,
       need: rows.length ? blockNeed(state, N, cfg, byDn, dayNum(state.startDate || rows[0].date)) : null };
   }
@@ -1157,21 +1158,40 @@
     var kcal = Math.min(kDef, kCap);
     // הציון המקסימלי: כל מה שעוד אפשרי מתקבל במלואו; חלבון לפי הימים שנשארו
     var max = 0;
-    max += kDef > 0 ? 55 : 55 * Math.max(0, Math.min(1, (def + rem * (cfg.baseBurn + stepsAt * cfg.kcalPerStep)) / N / cfg.plannedDeficit));
+    // מתחת ל-1,200 קק״ל ביום לא נחשב ריאלי; אז הגירעון מחושב לפי 1,200 ביום
+    var MIN = 1200; // פחות מזה ביום לאורך זמן לא ריאלי
+    max += kDef >= MIN ? 55 : 55 * Math.max(0, Math.min(1, (def + rem * (cfg.baseBurn + stepsAt * cfg.kcalPerStep - MIN)) / N / cfg.plannedDeficit));
     if (typeof t.proteinG === 'number') max += 15 * (protHit + rem) / N;
-    if (typeof t.kcal === 'number') max += kCap > 0 ? 10 : 0;
+    if (typeof t.kcal === 'number') max += kCap >= MIN ? 10 : 0;
     max += 10 + (typeof t.steps === 'number' ? 5 : 0);
     if (fatCap !== null) max += fatCap > 0 ? 5 : 0;
     return { from: iso(a), to: iso(b), rem: rem, closed: n, kcal: kcal, why: kCap <= kDef ? 'ממוצע ' + root.Fmt.n(t.kcal, 0) : 'גירעון ' + cfg.plannedDeficit,
-      kDefOk: kDef > 0, fat: fatCap, steps: stepsNeed, stepsAt: stepsAt, protein: t.proteinG, protLost: n - protHit, max: Math.round(max) };
+      kDefOk: kDef >= MIN, kCapOk: kCap >= MIN, kDef: kDef, kCap: kCap, fat: fatCap, steps: stepsNeed, stepsAt: stepsAt, protein: t.proteinG, protLost: n - protHit, max: Math.round(max) };
   }
 
   function scorecard() {
     var state = read();
     var s3 = scoresOf(state, 3);
     if (!s3.days.length) return P.section('ציונים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
-    return P.section('ציונים', scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') +
+    // חלונות נוספים, מקופלים: אותו חישוב בבלוקים באורכים אחרים
+    var more = [4, 5, 6, 10, 14, 21, 28].map(function (N) {
+      var sc = scoresOf(state, N);
+      if (!sc.days.length) return '';
+      var E = expOf(sc);
+      return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t">' +
+        '<span class="avg-fold__h"><b>' + N + ' ימים</b> <span class="avg-fold__left">· ' + sc.score + '/100</span></span>' +
+        '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span></span></summary>' +
+        '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
+    }).join('');
+    return P.section('ציונים', scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
+  }
+
+  /** הציון הצפוי אם הבלוק הנוכחי ייסגר על המקסימום האפשרי */
+  function expOf(sc) {
+    var m = sc.need ? sc.need.max : null;
+    if (m === null) return { all: sc.score, recent: sc.recent };
+    return { all: Math.round((sc.total + m) / (sc.cnt + 1)), recent: Math.round((sc.last4 + m) / (sc.last4n + 1)) };
   }
 
   function needLine(sc) {
@@ -1182,12 +1202,17 @@
     var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(d.from)) + '–' + P.esc(root.Dates.short(d.to)) + '</bdi>';
     var per = d.rem === 1 ? 'היום' : 'בממוצע בכל יום שנשאר (' + d.rem + ' ימים כולל היום)';
     var parts = [];
-    parts.push(d.kcal > 0 ? 'עד <b>' + n0(d.kcal) + '</b> קק״ל <small>(מגביל: ' + d.why + ', ב-' + n0(d.stepsAt) + ' צעדים)</small>' : '<b class="score__mark--no">קלוריות: לא אפשרי</b>');
+    if (d.kcal >= 1200) parts.push('עד <b>' + n0(d.kcal) + '</b> קק״ל <small>(מגביל: ' + d.why + ', ב-' + n0(d.stepsAt) + ' צעדים)</small>');
+    else {
+      var ok = [d.kDefOk ? 'גירעון 550: עד ' + n0(d.kDef) : null, d.kCapOk ? 'ממוצע 1,900: עד ' + n0(d.kCap) : null].filter(Boolean);
+      parts.push('<b class="score__mark--no">' + (!d.kDefOk && !d.kCapOk ? 'גירעון 550 וממוצע 1,900: לא אפשרי' : (d.kDefOk ? 'ממוצע 1,900' : 'גירעון 550') + ': לא ריאלי (פחות מ-1,200 ביום)') + '</b>' + (ok.length ? ' <small>(' + ok.join(' · ') + ' קק״ל)</small>' : ''));
+    }
     if (typeof d.protein === 'number') parts.push('חלבון <b>' + d.protein + '</b> בכל יום');
     if (d.fat !== null) parts.push(d.fat > 0 ? 'שומן עד <b>' + n0(d.fat) + '</b>' : '<b class="score__mark--no">שומן: לא אפשרי</b>');
     parts.push('לפחות <b>' + n0(d.steps) + '</b> צעדים');
     return rec + '<div class="comp__top" style="margin:10px 0">בלוק נוכחי ' + range + ' · ' + per + ': ' + parts.join(' · ') +
-      '<small style="display:block;margin-top:4px">כך הבלוק ייסגר על <b>' + d.max + '/100</b>' + (d.protLost ? ' (חלבון: ' + d.protLost + ' ' + (d.protLost === 1 ? 'יום' : 'ימים') + ' בבלוק כבר מתחת ל-' + d.protein + ')' : '') + '.</small></div>';
+      '<small style="display:block;margin-top:4px">כך הבלוק ייסגר על <b>' + d.max + '/100</b>' + (d.protLost ? ' (חלבון: ' + d.protLost + ' ' + (d.protLost === 1 ? 'יום' : 'ימים') + ' בבלוק כבר מתחת ל-' + d.protein + ')' : '') + '.</small>' +
+      '<small style="display:block;margin-top:4px">צפוי אחרי שייסגר: כל התקופה ' + sc.score + ' → <b>' + expOf(sc).all + '</b> · ' + Math.min(5, sc.last4n + 1) + ' אחרונים ' + (sc.recent === null ? '—' : sc.recent) + ' → <b>' + expOf(sc).recent + '</b></small></div>';
   }
 
   function scoreBlock(sc, title) {
