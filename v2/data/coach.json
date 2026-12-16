@@ -9576,6 +9576,28 @@
           "proteinG": 26,
           "carbG": 62,
           "fatG": 27
+        },
+        {
+          "time": "ערב",
+          "name": "מאפין מלוח, 57 ג׳",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "מאפין מלוח (גבינה/ביצה, כנראה), 57 ג׳ (~260 ל-100 ג׳)",
+              "kcal": 148,
+              "proteinG": 8,
+              "carbG": 11,
+              "fatG": 9
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל שקול 57 ג׳; ההרכב מוערך מהתמונה (גבינה וביצה, אולי קמח)",
+          "kcalLow": 110,
+          "kcalHigh": 185,
+          "kcal": 148,
+          "proteinG": 8,
+          "carbG": 11,
+          "fatG": 9
         }
       ],
       "steps": 10061
