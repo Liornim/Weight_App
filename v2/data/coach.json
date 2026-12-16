@@ -9598,6 +9598,28 @@
           "proteinG": 8,
           "carbG": 11,
           "fatG": 9
+        },
+        {
+          "time": "ערב",
+          "name": "ביס סושי-בוריטו עם שרימפס",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "ביס סושי-בוריטו עם שרימפס טמפורה, סלמון וטריאקי (~40 ג׳)",
+              "kcal": 85,
+              "proteinG": 3.5,
+              "carbG": 11,
+              "fatG": 3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גודל הביס ותוכן הטמפורה והרוטב מוערכים מהתמונה",
+          "kcalLow": 55,
+          "kcalHigh": 125,
+          "kcal": 85,
+          "proteinG": 3.5,
+          "carbG": 11,
+          "fatG": 3
         }
       ],
       "steps": 10061
