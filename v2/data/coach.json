@@ -9440,7 +9440,30 @@
     {
       "date": "2026-12-16",
       "weightKg": 87.1,
-      "meals": []
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "צהריים: אורז",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "אורז לבן מבושל, 130 ג׳",
+              "kcal": 169,
+              "proteinG": 3.4,
+              "carbG": 37,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל שקול; ערך ל-100 ג׳ מוערך (אורז מבושל ~130 קק״ל)",
+          "kcalLow": 155,
+          "kcalHigh": 185,
+          "kcal": 169,
+          "proteinG": 3.4,
+          "carbG": 37,
+          "fatG": 0.4
+        }
+      ]
     }
   ],
   "summary": {
