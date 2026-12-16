@@ -1180,11 +1180,28 @@
       var E = expOf(sc);
       return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t">' +
         '<span class="avg-fold__h"><b>' + N + ' ימים</b> <span class="avg-fold__left">· ' + sc.score + '/100</span></span>' +
-        '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span></span></summary>' +
+        '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span>' +
+        (sc.need ? '<span class="avg-fold__s">' + to100(sc.need) + '</span>' : '') + '</span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
     return P.section('ציונים', closeAll(state) + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
+  }
+
+  /** מה צריך כדי שהבלוק הנוכחי ייסגר על 100, או למה זה כבר לא אפשרי */
+  function to100(d) {
+    var n0 = function (v) { return root.Fmt.n(Math.max(0, v), 0); };
+    var per = d.rem === 1 ? 'היום' : 'בכל יום (' + d.rem + ')';
+    var no = [];
+    if (d.protLost) no.push('חלבון: ' + d.protLost + ' ' + (d.protLost === 1 ? 'יום' : 'ימים') + ' מתחת ל-' + d.protein);
+    if (!d.kDefOk) no.push('גירעון 550');
+    if (!d.kCapOk) no.push('ממוצע 1,900');
+    if (d.fat !== null && d.fat <= 0) no.push('שומן');
+    var kTxt = d.kcal >= 1200 ? 'עד ' + n0(d.kcal) + ' קק״ל · ' : d.kDefOk ? 'עד ' + n0(d.kDef) + ' קק״ל · ' : ''; // כשאף יעד קלוריות לא אפשרי — אין גבול להציג
+    var req = kTxt + (d.fat !== null && d.fat > 0 ? 'שומן עד ' + n0(d.fat) + ' · ' : '') + n0(d.steps) + ' צעדים' + (typeof d.protein === 'number' ? ' · חלבון ' + d.protein : '');
+    return no.length
+      ? '<span class="score__mark--no">100 לא אפשרי</span> (' + no.join(', ') + ') · ל-' + d.max + ' ' + per + ': ' + req
+      : '<b class="score__mark--ok">ל-100 ' + per + ':</b> ' + req;
   }
 
   /** הציון הצפוי אם הבלוק הנוכחי ייסגר על המקסימום האפשרי */
