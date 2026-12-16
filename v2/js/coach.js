@@ -1258,8 +1258,28 @@
       }).join('');
       return '<details class="comph"' + (N === 3 ? ' open' : '') + '><summary><b>' + N + ' ימים</b> · ' + good + '/' + full.length + ' חלונות סגורים בגירעון ' + cfg0(state).plannedDeficit + '+</summary>' +
         P.table(['חלון', 'גירעון ממוצע', 'קק״ל ממוצע', 'שומן ממוצע', 'צעדים ממוצע'], [rows]) + '</details>';
-    }).join('');
+    }).join('') + halvesFold(state, c, n0);
     return body ? P.card('היסטוריית חלונות', 'כל החלונות מאז ההתחלה, בגבולות הקבועים. ירוק = עמד ביעד (גירעון ' + cfg0(state).plannedDeficit + '+, עד ' + root.Fmt.n((state.targets || {}).kcal || 1900, 0) + ' קק״ל, שומן עד ' + ((state.targets || {}).fatG || 65) + ', ' + root.Fmt.n((state.targets || {}).stepsGoal || 10000, 0) + ' צעדים).', body) : '';
+  }
+
+  /** חצי מול חצי מ-9/11, באותה צורה כמו שאר החלונות: שורה לכל חצי, עם ממוצעי אוכל, שומן, צעדים ומשקל */
+  function halvesFold(state, c, n0) {
+    var rows = state.rows || [], H = halvesOf(rows, root.Dates.today());
+    if (!H) return '';
+    var cfg = cfg0(state), T = state.targets || {}, cap = T.kcal || 1900, fatCap = T.fatG || 65, sGoal = T.stepsGoal || 10000;
+    var half = function (from, to, m) {
+      var ds = rows.filter(function (r) { return r.date >= from && r.date <= to && typeof r.kcal === 'number' && typeof r.steps === 'number'; });
+      var n = ds.length, sm = function (k) { return ds.reduce(function (a, r) { return a + (+r[k] || 0); }, 0); };
+      var w = n ? { kcal: sm('kcal') / n, fat: sm('fatG') / n, steps: sm('steps') / n, def: (n * cfg.baseBurn + sm('steps') * cfg.kcalPerStep - sm('kcal')) / n } : null;
+      var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(from)) + '–' + P.esc(root.Dates.short(to)) + '</bdi>';
+      var sub = '<small>משקל ממוצע ' + root.Fmt.n(m, 2) + ' · ' + n + ' ימים סגורים</small>';
+      if (!w) return '<tr><td class="n">' + range + sub + '</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>';
+      return '<tr><td class="n">' + range + sub + '</td>' + c(w.def >= cfg.plannedDeficit, w.def < 0 ? 'עודף ' + root.Fmt.n(-w.def, 0) : n0(w.def)) +
+        c(w.kcal <= cap, n0(w.kcal)) + c(w.fat <= fatCap, n0(w.fat)) + c(w.steps >= sGoal, n0(w.steps)) + '</tr>';
+    };
+    var sg = (H.diff > 0.005 ? '+' : H.diff < -0.005 ? '−' : '') + root.Fmt.n(Math.abs(H.diff), 2);
+    return '<details class="comph"><summary><b>חצי מול חצי</b> · מ-9/11, ' + H.days + ' ימים, ' + H.h + ' מול ' + H.h + ' · משקל <span class="ltrn">' + sg + '</span></summary>' +
+      P.table(['חצי', 'גירעון ממוצע', 'קק״ל ממוצע', 'שומן ממוצע', 'צעדים ממוצע'], [half(H.from2, H.to2, H.m2) + half(H.from1, H.to1, H.m1)]) + '</details>';
   }
 
   /** התקציב של "מחר בבוקר ירוק": המינימום על פני החלונות שעוד אפשר להפוך לירוקים מחר (ממוצע קלוריות, שומן וצעדים) */
@@ -1921,7 +1941,7 @@
     var state = read();
     var sheet = compSheet(state);
     if (!sheet) return P.section('פיצויים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
-    return P.section('פיצויים', sheet + compHistory(state) + halvesCard(14));
+    return P.section('פיצויים', sheet + compHistory(state));
   }
 
   function simTab() {
