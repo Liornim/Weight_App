@@ -1921,7 +1921,7 @@
     var state = read();
     var sheet = compSheet(state);
     if (!sheet) return P.section('פיצויים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
-    return P.section('פיצויים', sheet + compHistory(state));
+    return P.section('פיצויים', sheet + compHistory(state) + halvesCard(14));
   }
 
   function simTab() {
