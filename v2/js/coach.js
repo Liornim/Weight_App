@@ -1150,7 +1150,10 @@
     var iso = function (dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); };
     var sGoal = t.stepsGoal || 10000;
     var stepsNeed = Math.max(0, (sGoal * N - st) / rem);
-    var stepsAt = Math.max(sGoal, stepsNeed); // הקלוריות לגירעון מחושבות בצעדים שצריך ממילא
+    // הגירעון לפי הצעדים בפועל: היום — מה שנספר עד עכשיו (עולה במהלך היום); ימים עתידיים בבלוק — 10,000
+    var todayRow = (state.rows || []).filter(function (r) { return r.date === root.Dates.today(); })[0];
+    var todayOpen = !byDn[today] && today >= a && today <= b, tSteps = todayRow && typeof todayRow.steps === 'number' ? todayRow.steps : 0;
+    var stepsAt = todayOpen ? (tSteps + sGoal * (rem - 1)) / rem : sGoal;
     var defNeed = (cfg.plannedDeficit * N - def) / rem;
     var kDef = cfg.baseBurn + stepsAt * cfg.kcalPerStep - defNeed;
     var kCap = typeof t.kcal === 'number' ? (t.kcal * N - kc) / rem : Infinity;
@@ -1255,7 +1258,7 @@
     var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(d.from)) + '–' + P.esc(root.Dates.short(d.to)) + '</bdi>';
     var per = d.rem === 1 ? 'היום' : 'בממוצע בכל יום שנשאר (' + d.rem + ' ימים כולל היום)';
     var parts = [];
-    if (d.kcal >= 1200) parts.push('עד <b>' + n0(d.kcal) + '</b> קק״ל <small>(מגביל: ' + d.why + ', ב-' + n0(d.stepsAt) + ' צעדים)</small>');
+    if (d.kcal >= 1200) parts.push('עד <b>' + n0(d.kcal) + '</b> קק״ל <small>(מגביל: ' + d.why + (d.why.indexOf('גירעון') === 0 ? ', לפי הצעדים עד עכשיו — כל 1,000 צעדים נוספים: +' + n0(45 / d.rem) + ' קק״ל' : '') + ')</small>');
     else {
       var ok = [d.kDefOk ? 'גירעון 550: עד ' + n0(d.kDef) : null, d.kCapOk ? 'ממוצע 1,900: עד ' + n0(d.kCap) : null].filter(Boolean);
       parts.push('<b class="score__mark--no">' + (!d.kDefOk && !d.kCapOk ? 'גירעון 550 וממוצע 1,900: לא אפשרי' : (d.kDefOk ? 'ממוצע 1,900' : 'גירעון 550') + ': לא ריאלי (פחות מ-1,200 ביום)') + '</b>' + (ok.length ? ' <small>(' + ok.join(' · ') + ' קק״ל)</small>' : ''));
