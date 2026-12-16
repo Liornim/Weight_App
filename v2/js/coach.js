@@ -1184,7 +1184,7 @@
       return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t">' +
         '<span class="avg-fold__h"><b>' + N + ' ימים</b> <span class="avg-fold__left">· ' + sc.score + '/100</span>' + leftTag(sc, N) + '</span>' +
         '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span>' +
-        (sc.need ? '<span class="avg-fold__s">' + to100(sc.need) + '</span>' : '') + '</span></summary>' +
+        (sc.need ? to100(sc.need) : '') + '</span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
     return P.section('ציונים', closeAll(state) + more +
@@ -1213,9 +1213,12 @@
     if (d.fat !== null && d.fat <= 0) no.push('שומן');
     var kTxt = d.kcal >= 1200 ? 'עד ' + n0(d.kcal) + ' קק״ל · ' : d.kDefOk ? 'עד ' + n0(d.kDef) + ' קק״ל · ' : ''; // כשאף יעד קלוריות לא אפשרי — אין גבול להציג
     var req = kTxt + (d.fat !== null && d.fat > 0 ? 'שומן עד ' + n0(d.fat) + ' · ' : '') + n0(d.steps) + ' צעדים' + (typeof d.protein === 'number' ? ' · חלבון ' + d.protein : '');
-    return no.length
-      ? '<span class="score__mark--no">100 לא אפשרי</span> (' + no.join(', ') + ') · ל-' + d.max + ' ' + per + ': ' + req
-      : '<b class="score__mark--ok">ל-100 ' + per + ':</b> ' + req;
+    // שתי שורות נפרדות: האם 100 אפשרי (ולמה לא), ומתחת — מה צריך לציון האפשרי
+    var s = 'display:block';
+    return (no.length
+      ? '<span class="avg-fold__s" style="' + s + '"><span class="score__mark--no">100 לא אפשרי</span> (' + no.join(', ') + ')</span>'
+      : '<span class="avg-fold__s" style="' + s + '"><span class="score__mark--ok">100 אפשרי</span></span>') +
+      '<span class="avg-fold__s" style="' + s + '"><b>ציון אפשרי ' + d.max + ' ' + per + ':</b> ' + req + '</span>';
   }
 
   /** הציון הצפוי אם הבלוק הנוכחי ייסגר על המקסימום האפשרי */
