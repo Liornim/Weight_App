@@ -1174,7 +1174,7 @@
     var s3 = scoresOf(state, 3);
     if (!s3.days.length) return P.section('ציונים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
     // חלונות נוספים, מקופלים: אותו חישוב בבלוקים באורכים אחרים
-    var more = [4, 5, 6, 10, 14, 21, 28].map(function (N) {
+    var more = [3, 4, 5, 6, 7, 10, 14, 21, 28].map(function (N) {
       var sc = scoresOf(state, N);
       if (!sc.days.length) return '';
       var E = expOf(sc);
@@ -1183,7 +1183,7 @@
         '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span></span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
-    return P.section('ציונים', closeAll(state) + scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') + more +
+    return P.section('ציונים', closeAll(state) + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
   }
 
@@ -1215,10 +1215,12 @@
         '<td class="n">' + n0(cS) + '</td></tr>';
     }).join('');
     if (!rows) return '';
-    return P.card('סגירה של הכל — היום', 'מתחילים בבלוק של 3 ימים ומוסיפים בכל שורה עוד חלון. כל שורה = מה צריך היום כדי שכל החלונות עד אליה ייסגרו על הציון הגבוה האפשרי (בחלון ארוך: הממוצע לכל יום שנשאר בו). חלבון ' + (prot || 150) + ' בכל מקרה.',
+    var fin = 'עד ' + (cK === Infinity ? '—' : n0(cK)) + ' קק״ל · שומן עד ' + (cF === Infinity ? '—' : n0(cF)) + ' · ' + n0(cS) + ' צעדים';
+    return '<details class="fold avg-fold avg-fold--closed"><summary><span class="avg-fold__t"><span class="avg-fold__h"><b>כל החלונות ביחד — היום</b></span>' +
+      '<span class="avg-fold__s">' + fin + '</span></span></summary><div class="body">' + P.card(null, 'מתחילים בבלוק של 3 ימים ומוסיפים בכל שורה עוד חלון. כל שורה = מה צריך היום כדי שכל החלונות עד אליה ייסגרו על הציון הגבוה האפשרי (בחלון ארוך: הממוצע לכל יום שנשאר בו). חלבון ' + (prot || 150) + ' בכל מקרה.',
       P.table([{ label: 'חלון', n: false }, 'קק״ל עד', 'שומן עד', 'צעדים לפחות'], [rows]) +
       '<div class="comp__top" style="margin-top:10px">הכל ביחד, היום: <b>עד ' + (cK === Infinity ? '—' : n0(cK)) + ' קק״ל · שומן עד ' + (cF === Infinity ? '—' : n0(cF)) + ' · לפחות ' + n0(cS) + ' צעדים · חלבון ' + (prot || 150) + '</b>' +
-      (skipped.length ? '<small style="display:block;margin-top:4px">לא נכנס (דורש פחות מ-1,200 קק״ל או שומן שלילי): ' + skipped.join(', ') + '.</small>' : '') + '</div>');
+      (skipped.length ? '<small style="display:block;margin-top:4px">לא נכנס (דורש פחות מ-1,200 קק״ל או שומן שלילי): ' + skipped.join(', ') + '.</small>' : '') + '</div>') + '</div></details>';
   }
 
   function needLine(sc) {
