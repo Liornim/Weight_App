@@ -1183,7 +1183,7 @@
         '<span class="avg-fold__s">' + (sc.recent !== null ? sc.recentN + ' אחרונים ' + sc.recent + ' · ' : '') + (sc.need ? 'צפוי ' + E.all + ' (בלוק נוכחי עד ' + sc.need.max + ')' : '') + '</span></span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
-    return P.section('ציונים', scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') + more +
+    return P.section('ציונים', closeAll(state) + scoreBlock(s3, 'דף ציונים') + scoreBlock(scoresOf(state, 7), 'דף ציונים — שבועי (7 ימים)') + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
   }
 
@@ -1192,6 +1192,33 @@
     var m = sc.need ? sc.need.max : null;
     if (m === null) return { all: sc.score, recent: sc.recent };
     return { all: Math.round((sc.total + m) / (sc.cnt + 1)), recent: Math.round((sc.last4 + m) / (sc.last4n + 1)) };
+  }
+
+  /** סגירה של הכל: מתחילים בבלוק של 3 ימים ומוסיפים 4, 5... כל שורה = הגבול המצטבר אחרי שמוסיפים את החלון */
+  function closeAll(state) {
+    var n0 = function (v) { return root.Fmt.n(Math.max(0, v), 0); };
+    var cK = Infinity, cF = Infinity, cS = 0, prot = null, skipped = [];
+    var rows = [3, 4, 5, 6, 7, 10, 14, 21, 28].map(function (N) {
+      var d = scoresOf(state, N).need;
+      if (!d) return '';
+      prot = d.protein;
+      var notes = [];
+      if (d.kcal >= 1200) cK = Math.min(cK, d.kcal);
+      else { notes.push(d.kDefOk ? 'ממוצע 1,900' : 'קלוריות'); if (d.kDefOk) cK = Math.min(cK, d.kDef); } // הגירעון עוד אפשרי גם כשממוצע הקלוריות לא
+      if (d.fat !== null) { if (d.fat > 0) cF = Math.min(cF, d.fat); else notes.push('שומן'); }
+      cS = Math.max(cS, d.steps);
+      if (notes.length) skipped.push(N + ' ימים (' + notes.join(', ') + ')');
+      var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(d.from)) + '–' + P.esc(root.Dates.short(d.to)) + '</bdi>';
+      return '<tr><td class="n"><b>+' + N + '</b><small>' + range + ' · עד ' + d.max + '</small></td>' +
+        '<td class="n">' + (cK === Infinity ? '—' : n0(cK)) + (d.kcal >= 1200 ? '' : '<small>' + (d.kDefOk ? 'ממוצע 1,900 לא ריאלי' : 'לא ריאלי') + '</small>') + '</td>' +
+        '<td class="n">' + (cF === Infinity ? '—' : n0(cF)) + (d.fat !== null && d.fat <= 0 ? '<small>לא אפשרי</small>' : '') + '</td>' +
+        '<td class="n">' + n0(cS) + '</td></tr>';
+    }).join('');
+    if (!rows) return '';
+    return P.card('סגירה של הכל — היום', 'מתחילים בבלוק של 3 ימים ומוסיפים בכל שורה עוד חלון. כל שורה = מה צריך היום כדי שכל החלונות עד אליה ייסגרו על הציון הגבוה האפשרי (בחלון ארוך: הממוצע לכל יום שנשאר בו). חלבון ' + (prot || 150) + ' בכל מקרה.',
+      P.table([{ label: 'חלון', n: false }, 'קק״ל עד', 'שומן עד', 'צעדים לפחות'], [rows]) +
+      '<div class="comp__top" style="margin-top:10px">הכל ביחד, היום: <b>עד ' + (cK === Infinity ? '—' : n0(cK)) + ' קק״ל · שומן עד ' + (cF === Infinity ? '—' : n0(cF)) + ' · לפחות ' + n0(cS) + ' צעדים · חלבון ' + (prot || 150) + '</b>' +
+      (skipped.length ? '<small style="display:block;margin-top:4px">לא נכנס (דורש פחות מ-1,200 קק״ל או שומן שלילי): ' + skipped.join(', ') + '.</small>' : '') + '</div>');
   }
 
   function needLine(sc) {
