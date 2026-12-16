@@ -1812,19 +1812,26 @@
       var excess = tripDays.reduce(function (a, r) { return a + r.kcal - burnOf(r); }, 0);
       var next = trips[i + 1];
       var after = rows.filter(function (r) { return r.date > trip.to && (!next || r.date < next.from); });
+      // הקיזוז נעצר ביום שבו העודף נסגר במלואו — ימים אחריו כבר לא נספרים לנסיעה הזו
+      var cum = 0, closedOn = null;
+      for (var k = 0; k < after.length; k++) {
+        cum += burnOf(after[k]) - after[k].kcal;
+        if (excess > 0 && cum >= excess) { closedOn = after[k].date; after = after.slice(0, k + 1); break; }
+      }
       var closed = after.reduce(function (a, r) { return a + burnOf(r) - r.kcal; }, 0);
+      var when = sd(trip.from) + '–' + sd(trip.to) + (closedOn ? ' · קוזז ב-' + sd(closedOn) : '');
       var left = excess - closed;
       var pct = excess > 0 ? closed / excess * 100 : 100;
       if (excess <= 0) {
         var perDef = tripDays.map(function (r) { var v = r.kcal - burnOf(r); return '<div class="trip__d"><span>' + sd(r.date) + (r.open ? ' <small class="muted">(פתוח)</small>' : '') + '</span><b class="score__mark--' + (v > 0 ? 'no' : 'ok') + '">' + (v > 0 ? '+' : '−') + n0(v) + '</b></div>'; }).join('');
-        return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550.',
+        return P.card(trip.name || 'נסיעה', when + ' · סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550.',
           '<div class="trip__sum"><div>גירעון בנסיעה: <b class="score__mark--ok">' + n0(-excess) + '</b> קק״ל (~' + (-excess / 7700).toFixed(2) + ' ק״ג) — אין מה לסגור.</div></div>' +
           '<div class="trip__days"><div><h4>לפי ימים (+ עודף / − גירעון)</h4>' + perDef + '</div></div>');
       }
       var big = '<div class="trip__sum">' +
         '<div>עודף בנסיעה: <b class="score__mark--no">' + n0(excess) + '</b> קק״ל (~' + (excess / 7700).toFixed(2) + ' ק״ג)</div>' +
         '<div>סגרת מאז: <b class="score__mark--ok">' + n0(Math.max(0, closed)) + '</b> (' + Math.round(Math.max(0, pct)) + '%)</div>' +
-        '<div>' + (left > 0 ? 'נשאר לסגור: <b>' + n0(left) + '</b> (~' + (left / 7700).toFixed(2) + ' ק״ג)' : '<b class="score__mark--ok">נסגר במלואו!</b>') + '</div></div>';
+        '<div>' + (left > 0 ? 'נשאר לסגור: <b>' + n0(left) + '</b> (~' + (left / 7700).toFixed(2) + ' ק״ג)' : '<b class="score__mark--ok">קוזז במלואו ב-' + sd(closedOn) + '</b>') + '</div></div>';
       var chart = '<div class="trip__bars">' +
         bar(100, 'trip__b-used', 'עודף ' + n0(excess)) +
         bar(pct, 'trip__b-ok', 'סגרת ' + n0(Math.max(0, closed))) + '</div>';
@@ -1832,7 +1839,7 @@
       var perAfter = after.map(function (r) { var v = burnOf(r) - r.kcal; return '<div class="trip__d"><span>' + sd(r.date) + '</span><b class="score__mark--' + (v >= 0 ? 'ok' : 'no') + '">' + (v >= 0 ? '−' : '+') + n0(v) + '</b></div>'; }).join('');
       var days = '<div class="trip__days"><div><h4>בנסיעה (+ עודף / − גירעון)</h4>' + perTrip + '</div>' +
         (perAfter ? '<div><h4>אחרי (סגרת)</h4>' + perAfter + '</div>' : '') + '</div>';
-      return P.card(trip.name || 'נסיעה', 'סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי.', big + chart + days + (op ? '<p class="hint" style="margin-top:8px">היום הפתוח נכלל זמנית: מה שנאכל עד עכשיו מול ' + root.Fmt.n(op.steps, 0) + ' צעדים. מתעדכן עם כל רישום.</p>' : ''));
+      return P.card(trip.name || 'נסיעה', when + ' · סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי, עד שהעודף נסגר.', big + chart + days + (op ? '<p class="hint" style="margin-top:8px">היום הפתוח נכלל זמנית: מה שנאכל עד עכשיו מול ' + root.Fmt.n(op.steps, 0) + ' צעדים. מתעדכן עם כל רישום.</p>' : ''));
     }).join('');
     return P.section('נסיעה', html + P.hint('יום פתוח בנסיעה נכלל זמנית לפי מה שנרשם עד עכשיו, ומתעדכן עד שהוא נסגר.'));
   }
