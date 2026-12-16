@@ -22,7 +22,6 @@
   var KEY = 'metricsLab.coach';
   var URL_PATH = 'data/coach.json';
   var POLL_MS = 120000;
-  var RECHECK_MS = 2000;
 
   var GROUPS = {
     body: ['weightKg', 'bodyFatKg', 'muscleKg', 'waterKg'],
@@ -47,7 +46,7 @@
       : entries;
   };
 
-  function blank() { return { applied: {}, sheet: {}, summary: null, updatedAt: null }; }
+  function blank() { return { applied: {}, sheet: {}, updatedAt: null }; }
 
   function read() {
     try {
@@ -112,7 +111,6 @@
     if (data) {
       var view = {
         updatedAt: data.updatedAt || null,
-        summary: data.summary || null,
         rows: validEntries(data),
         targets: data.targets || null,
         balance: data.balance || null,
@@ -129,78 +127,13 @@
     return changed;
   }
 
-  function wait(ms) {
-    return new Promise(function (done) { setTimeout(done, ms); });
-  }
 
   /**
    * מצב אחד של יום וקבוצה מול הגיליון.
    * 'unknown' אינו נשמר, כדי שתקלה זמנית תנוסה שוב. 'sent' נשמר, כי
    * כתיבה שעדיין לא נראית לא צריכה לחזור ולהוסיף שורה שנייה.
    */
-  function syncOne(url, job) {
-    var Sheets = root.Sheets;
-    var row = Object.assign({ date: job.date }, job.values);
 
-    return Sheets.verify(url, row, job.group).then(function (found) {
-      if (found.state !== 'missing') return found.state;
-
-      return Sheets.save(url, row, job.group).then(function (saved) {
-        if (saved.state !== 'missing') return saved.state;
-        return wait(RECHECK_MS).then(function () {
-          return Sheets.verify(url, row, job.group);
-        }).then(function (again) {
-          if (again.state !== 'missing') return again.state;
-          return saved.sent ? 'sent' : 'unknown';
-        });
-      });
-    }).catch(function () { return 'unknown'; });
-  }
-
-  function syncSheet(data, state) {
-    var url = (Store.getSettings().sync || {}).url;
-    if (!url || !root.Sheets) return Promise.resolve(false);
-
-    var jobs = [];
-    validEntries(data).forEach(function (entry) {
-      Object.keys(GROUPS).forEach(function (group) {
-        var values = part(entry, group);
-        if (!values) return;
-        var sign = JSON.stringify(values);
-        var known = state.sheet[entry.date + ':' + group];
-        if (known && known.sign === sign) return;
-        jobs.push({ date: entry.date, group: group, values: values, sign: sign });
-      });
-    });
-
-    var changed = false;
-    var log = {};
-    // בזה אחר זה: בקשות JSONP במקביל מתנגשות
-    return jobs.reduce(function (chain, job) {
-      return chain.then(function () {
-        return syncOne(url, job);
-      }).then(function (result) {
-        if (result === 'unknown') return;
-        var key = job.date + ':' + job.group;
-        state.sheet[key] = { sign: job.sign, state: result };
-        log[key] = result === 'sent' ? 'unknown' : result;
-        changed = true;
-      });
-    }, Promise.resolve()).then(function () {
-      if (changed) {
-        var app = root.App || {};
-        app.quiet = true;
-        try {
-          Store.updateSettings({
-            syncLog: Object.assign({}, Store.getSettings().syncLog || {}, log)
-          });
-        } finally {
-          app.quiet = false;
-        }
-      }
-      return changed;
-    });
-  }
 
   /** שעת הרענון מתעדכנת בכל טעינה, גם כשהנתונים לא השתנו */
   function stampNow(state) {
@@ -234,12 +167,7 @@
         write(state);
         if (applied) refresh();
         stampNow(state);
-
-        return syncSheet(data, state).then(function (synced) {
-          write(state);
-          if (synced) refresh();
-          return applied || synced;
-        });
+        return applied;
       })
       // קובץ חסר או רשת נופלת: מה שכבר במכשיר ממשיך לעבוד
       .catch(function () { return false; })
@@ -260,20 +188,6 @@
     setInterval(function () {
       if (!root.document || root.document.visibilityState === 'visible') load();
     }, POLL_MS);
-  }
-
-  function problems(state) {
-    var names = { body: 'משקל', food: 'אוכל' };
-    return Object.keys(state.sheet).filter(function (key) {
-      var s = state.sheet[key].state;
-      return s === 'mismatch' || s === 'duplicate';
-    }).map(function (key) {
-      var bits = key.split(':');
-      var what = names[bits[1]] + ' של ' + root.Dates.short(bits[0]);
-      return state.sheet[key].state === 'mismatch'
-        ? what + ': בגיליון יש ערכים אחרים, ולכן הוא לא עודכן.'
-        : what + ': בגיליון יש כמה שורות לתאריך הזה.';
-    });
   }
 
   /** הסכום של היום: מה שנסגר, ואם לא נסגר אז סכום הארוחות */
@@ -3217,57 +3131,7 @@
   }
 
   /** הגיליון הפשוט: יום בשורה, החדש למעלה */
-  function sheet(rows, cfg) {
-    if (!rows || !rows.length) return '';
-    var cell = function (value, digits) {
-      return typeof value === 'number'
-        ? '<td class="n">' + root.Fmt.n(value, digits) + '</td>'
-        : '<td class="n flat">—</td>';
-    };
-    // תצוגה בלבד: שני סוגי האימון כבר נספרים בסך הצעדים היומי
-    var minutesOf = function (row, isElliptical) {
-      var walks = Array.isArray(row.walks) ? row.walks : [];
-      var minutes = walks.filter(function (walk) {
-        return (walk.type === 'אליפטיקל') === isElliptical;
-      }).reduce(function (sum, walk) {
-        return sum + (typeof walk.minutes === 'number' ? walk.minutes : 0);
-      }, 0);
-      return minutes ? minutes : null;
-    };
-    return P.table(['תאריך', 'משקל', 'קלוריות', 'חלבון', 'פחמימות', 'שומן', 'צעדים', 'הליכה (דק׳)', 'אורביטרק (דק׳)', 'מאזן'],
-      rows.slice().reverse().map(function (row) {
-        return '<tr><td class="n">' + P.esc(root.Dates.short(row.date)) + '</td>' +
-          cell(row.weightKg, 1) + cell(eatenOf(row, 'kcal'), 0) +
-          cell(eatenOf(row, 'proteinG'), 0) +
-          cell(eatenOf(row, 'carbG'), 0) + cell(eatenOf(row, 'fatG'), 0) +
-          cell(row.steps, 0) + cell(minutesOf(row, false), 0) + cell(minutesOf(row, true), 0) +
-          cell(cfg ? dayBalance(row, cfg) : null, 0) + '</tr>';
-      }));
-  }
-
-  function card() {
-    var state = read();
-    var s = state.summary;
-    if (!s) return '';
-
-    var tiles = Array.isArray(s.tiles) ? s.tiles.map(function (t) {
-      var tone = /^(good|warn|bad)$/.test(t.tone || '') ? ' tile--' + t.tone : '';
-      return '<div class="tile' + tone + '">' +
-        '<span class="k">' + P.esc(t.label) + '</span>' +
-        '<span class="v">' + P.esc(t.value) + '</span>' +
-        (t.sub ? '<span class="s">' + P.esc(t.sub) + '</span>' : '') +
-      '</div>';
-    }) : [];
-
-    var lines = Array.isArray(s.lines) ? s.lines : [];
-
-    return P.section('הסיכום של Claude', P.card(s.headline || null,
-      s.date ? root.Dates.short(s.date) : null,
-      (tiles.length ? P.tiles(tiles) : '') +
-      sheet(state.rows, state.balance) +
-      lines.map(function (line) { return P.hint(String(line)); }).join('') +
-      problems(state).map(function (line) { return P.hint('⚠ ' + line); }).join('')));
-  }
+  function card() { return ''; }
 
   root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
 })(typeof window !== 'undefined' ? window : globalThis);

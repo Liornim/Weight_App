@@ -11,9 +11,9 @@
   var Dates = root.Dates, Store = root.Store, Fmt = root.Fmt;
 
   var App = {
-    BUILD: 'v135',
+    BUILD: 'v136',
     // גרסה גלויה למשתמש, עולה באחד בכל עדכון שמשנה את האתר
-    VERSION: 'V135',
+    VERSION: 'V136',
     state: {
       date: Dates.today(),
       tab: 'home',         // הטאב הראשי נפתח ראשון
@@ -330,75 +330,9 @@
           return;
         }
 
-        var sync = Store.getSettings().sync || {};
-        var status = view.querySelector('#save-status');
-
-        if (!sync.write || !sync.url) {
-          App.toast('נשמר במכשיר');
-          App.setState({ entryDay: day });
-          return;
-        }
-
-        var names = { food: 'האוכל', body: 'השקילה' };
-        status.innerHTML = '<p class="stage">נשמר במכשיר · שולח לגיליון ומאמת…</p>';
-
-        /**
-         * רצף ולא במקביל: שתי כתיבות בו זמנית לאותו סקריפט עלולות
-         * להתנגש, ואז אחת מהן נכשלת בלי סיבה נראית.
-         */
-        var results = [];
-        jobs.reduce(function (chain, job) {
-          return chain.then(function () {
-            var entry = Store.getEntry(job.date);
-            return root.Sheets.save(sync.url, entry, job.group).then(function (r) {
-              // הגיליון לא תמיד מציג כתיבה מיד; ניסיון נוסף לפני שמסיקים
-              if (r.state !== 'missing') return r;
-              return new Promise(function (wait) { setTimeout(wait, 2000); })
-                .then(function () {
-                  return root.Sheets.verify(sync.url, entry, job.group);
-                })
-                .then(function (again) {
-                  return Object.assign({}, r, { state: again.state, count: again.count });
-                });
-            });
-          }).then(function (r) { results.push(r); });
-        }, Promise.resolve()).then(function () {
-          var log = Object.assign({}, Store.getSettings().syncLog || {});
-          results.forEach(function (r) { log[r.date + ':' + r.group] = r.state; });
-          Store.updateSettings({ syncLog: log });
-
-          var lines = results.map(function (r) {
-            var what = names[r.group] + ' (' + Dates.short(r.date) + ')';
-            if (r.state === 'verified') return '✓ ' + what + ' נשמר ואומת בגיליון.';
-            if (r.state === 'duplicate') {
-              return '⚠ ' + what + ' נשמר, אבל בגיליון יש ' + r.count +
-                ' שורות לתאריך הזה. הסקריפט כנראה מוסיף שורה במקום לעדכן — ' +
-                'צריך למחוק ידנית את הישנה.';
-            }
-            if (r.state === 'mismatch') {
-              return '⚠ ' + what + ': בגיליון יש שורה לתאריך הזה, אבל עם ערכים אחרים.';
-            }
-            if (r.state === 'missing') {
-              return '✗ ' + what + ' לא נמצא בגיליון.' +
-                (r.error ? ' ' + r.error.message : '');
-            }
-            return '⏳ ' + what + ' נשלח, אבל לא הצלחתי לקרוא את הגיליון כדי לאמת.';
-          });
-
-          var bad = results.some(function (r) {
-            return r.state === 'missing' || r.state === 'mismatch';
-          });
-
-          App.setState({ entryDay: day });
-          var fresh = document.querySelector('#save-status');
-          if (fresh) {
-            fresh.innerHTML = '<p class="stage' + (bad ? ' stage--bad' : '') + '">' +
-              lines.map(root.Fmt.esc).join('<br>') + '</p>';
-          }
-          App.toast(bad ? 'בדוק את הגיליון'
-            : results.every(function (r) { return r.state === 'verified'; })
-              ? 'נשמר ואומת' : 'נשמר');
-        });
+        // השמירה במכשיר בלבד; הסנכרון לגיליון Google הוסר
+        App.toast('נשמר במכשיר');
+        App.setState({ entryDay: day });
       });
     }
 
@@ -560,77 +494,6 @@
         }).catch(function (error) {
           box.innerHTML = '<p class="stage stage--bad">' +
             root.Fmt.esc(error.message) + '</p>';
-        });
-      });
-    }
-
-    var syncUrl = view.querySelector('[data-sync="url"]');
-    if (syncUrl) {
-      syncUrl.addEventListener('change', function () {
-        var current = Store.getSettings().sync || {};
-        Store.updateSettings({ sync: { url: syncUrl.value.trim(), write: current.write } });
-        App.toast('כתובת הגיליון נשמרה');
-      });
-    }
-
-    var syncWrite = view.querySelector('#sync-write');
-    if (syncWrite) {
-      syncWrite.addEventListener('change', function () {
-        var current = Store.getSettings().sync || {};
-        Store.updateSettings({ sync: { url: current.url, write: syncWrite.checked } });
-        App.toast(syncWrite.checked ? 'שמירה לגיליון הופעלה' : 'שמירה לגיליון כבויה');
-      });
-    }
-
-    var testSync = view.querySelector('#test-sync');
-    if (testSync) {
-      testSync.addEventListener('click', function () {
-        // המיכל נוצר לפי הצורך ולא מניחים שהוא קיים: כתיבה
-        // לאלמנט חסר נופלת בשקט, וזה נראה כאילו הכפתור לא עובד
-        var box = outputAfter(testSync, 'sync-probe');
-        var url = (Store.getSettings().sync || {}).url;
-        if (!url) {
-          box.innerHTML = '<p class="stage stage--bad">לא הוגדרה כתובת גיליון. ' +
-            'אפשר להזין אותה בשדה שלמעלה.</p>';
-          return;
-        }
-
-        box.innerHTML = '<p class="stage">בודק…</p>';
-
-        root.Sheets.probe(url).then(function (result) {
-          box.innerHTML = '<p class="stage">החיבור לגיליון עובד' +
-            (result.rows !== null ? ' · ' + result.rows + ' שורות' : '') + '.</p>' +
-            '<details class="round"><summary>מה הגיליון החזיר</summary>' +
-            '<p class="why">' + root.Fmt.esc(result.body) + '</p></details>';
-        }).catch(function (error) {
-          box.innerHTML = '<p class="stage stage--bad">' +
-            root.Fmt.esc(error.message) + '</p>';
-        });
-      });
-    }
-
-    var pull = view.querySelector('#pull');
-    if (pull) {
-      pull.addEventListener('click', function () {
-        var url = (Store.getSettings().sync || {}).url;
-        if (!url) {
-          App.toast('לא הוגדרה כתובת גיליון');
-          return;
-        }
-        var status = outputAfter(pull, 'pull-status');
-        status.innerHTML = '<p class="stage">מושך נתונים…</p>';
-
-        App.toast('מושך נתונים…');
-        root.Sheets.pull(url).then(function (result) {
-          status.innerHTML = '<p class="stage">נמשכו ' + result.entries.length +
-            ' רשומות.</p>';
-          Store.importJSON(JSON.stringify({ entries: result.entries }), 'merge');
-          Store.updateSettings({ sync: { url: url, lastSyncAt: new Date().toISOString() } });
-          App.toast('נמשכו ' + result.entries.length + ' רשומות');
-        }).catch(function (error) {
-          status.innerHTML = '<p class="stage stage--bad">' +
-            root.Fmt.esc(error.message) + '</p>';
-          App.toast('המשיכה נכשלה');
         });
       });
     }

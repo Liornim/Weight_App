@@ -1,5 +1,5 @@
 /**
- * בדיקות לקובץ של Claude: מיזוג חד-פעמי, ובלי כפילויות בגיליון.
+ * בדיקות לקובץ של Claude: מיזוג חד-פעמי.
  */
 const fs = require('fs');
 const path = require('path');
@@ -17,18 +17,10 @@ w.scrollTo = () => {};
   w.eval(fs.readFileSync(file, 'utf8'));
 });
 
-const { Store, Coach, Sheets } = w;
+const { Store, Coach } = w;
 let file = null;
 w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(file))) });
 
-let sheetState = 'missing';
-let saves = [];
-Sheets.verify = () => Promise.resolve({ state: sheetState, count: sheetState === 'missing' ? 0 : 1 });
-Sheets.save = (url, row, group) => {
-  saves.push({ row, group });
-  sheetState = 'verified';
-  return Promise.resolve({ state: 'verified', sent: true });
-};
 
 let passed = 0;
 const failures = [];
@@ -38,48 +30,8 @@ const assert = (ok, msg) => { if (!ok) throw new Error(msg || 'assertion failed'
 
 const base = (over) => Object.assign({
   updatedAt: 't1',
-  entries: [{ date: '2026-11-02', weightKg: 90.8 }],
-  summary: { date: '2026-11-02', headline: 'כותרת', lines: ['<b>שורה</b>'],
-    tiles: [{ label: 'משקל', value: '90.8' }] }
+  entries: [{ date: '2026-11-02', weightKg: 90.8 }]
 }, over);
-
-test('ערך מהקובץ נכנס למאגר, והסיכום מוצג', async () => {
-  file = base();
-  await Coach.load();
-  assert(Store.getEntry('2026-11-02').weightKg === 90.8);
-  assert(w.document.getElementById('view').textContent.includes('כותרת'), 'אין סיכום במסך');
-});
-
-test('הגיליון הפשוט מציג יום בשורה', () => {
-  const box = w.document.createElement('div');
-  box.innerHTML = Coach.card();
-  const cells = [...box.querySelectorAll('tbody tr td')].map((td) => td.textContent);
-  assert(cells.length === 10, 'תאים: ' + cells.length);
-  assert(cells[1].includes('90.8'), cells.join('|'));
-});
-
-test('הליכה מוצגת בעמודה משלה ולא נכנסת לצעדים', async () => {
-  file = base({ updatedAt: 't0', entries: [{ date: '2026-11-02', weightKg: 90.8,
-    walks: [{ minutes: 34, steps: 3461 }, { minutes: 10, steps: 900 }] }] });
-  await Coach.load();
-  const box = w.document.createElement('div');
-  box.innerHTML = Coach.card();
-  const cells = [...box.querySelectorAll('tbody tr td')].map((td) => td.textContent);
-  assert(cells[7].includes('44'), cells.join('|'));
-  assert(!cells[6].match(/\d/), 'הליכה נכנסה לצעדים: ' + cells[6]);
-  assert(Store.getEntry('2026-11-02').steps === undefined);
-});
-
-test('יום פתוח מציג סכום ארוחות, בלי לכתוב למאגר', async () => {
-  file = base({ updatedAt: 't00', entries: [{ date: '2026-11-02', weightKg: 90.8,
-    meals: [{ kcal: 235, proteinG: 27 }, { kcal: 605, proteinG: 62 }] }] });
-  await Coach.load();
-  const box = w.document.createElement('div');
-  box.innerHTML = Coach.card();
-  const cells = [...box.querySelectorAll('tbody tr td')].map((td) => td.textContent.replace(/\D/g, ''));
-  assert(cells[2] === '840' && cells[3] === '89', cells.join('|'));
-  assert(Store.getEntry('2026-11-02').kcal === undefined, 'נכנס למאגר');
-});
 
 test('הכרטיס הגדול מציג נאכל, יעד ונשאר', async () => {
   file = base({ updatedAt: 't01', targets: { kcal: 1900, proteinG: 170 },
@@ -173,16 +125,6 @@ test('צעדים מול שני היעדים, זה לצד זה', async () => {
   await Coach.load();
   const html = Coach.today();
   assert(html.includes('7,097') && html.includes('497'), html);
-});
-
-test('הליכה ואורביטרק בעמודות נפרדות', async () => {
-  file = base({ updatedAt: 't06', entries: [{ date: '2026-11-06', weightKg: 89.6,
-    walks: [{ minutes: 20 }, { type: 'אליפטיקל', minutes: 45 }] }] });
-  await Coach.load();
-  const box = w.document.createElement('div');
-  box.innerHTML = Coach.card();
-  const cells = [...box.querySelectorAll('tbody tr td')].map((td) => td.textContent);
-  assert(cells[7].includes('20') && cells[8].includes('45'), cells.join('|'));
 });
 
 test('המצטבר: גרף, צבעים ושעת רענון', async () => {
@@ -351,41 +293,6 @@ test('נתוני אוכל לא מוחקים שקילה', async () => {
   assert(e.weightKg === 90.7 && e.kcal === 1850 && e.proteinG === 175);
 });
 
-test('הסיכום לא מזריק HTML', () => {
-  assert(!Coach.card().includes('<b>שורה'));
-});
-
-test('בלי כתובת גיליון אין כתיבה', () => { assert(saves.length === 0); });
-
-test('כותב לגיליון פעם אחת בלבד, גם בטעינות חוזרות', async () => {
-  Store.updateSettings({ sync: { url: 'https://script.google.com/x' } });
-  file = base({ updatedAt: 't2', entries: [{ date: '2026-11-03', weightKg: 90.4 }] });
-  sheetState = 'missing';
-  await Coach.load();
-  await Coach.load();
-  assert(saves.length === 1, 'נכתבו ' + saves.length);
-  assert(saves[0].group === 'body' && saves[0].row.weightKg === 90.4);
-});
-
-test('שורה קיימת עם ערכים אחרים: מדווח ולא מוסיף', async () => {
-  saves = [];
-  sheetState = 'mismatch';
-  file = base({ updatedAt: 't3', entries: [{ date: '2026-11-04', weightKg: 90.1 }] });
-  await Coach.load();
-  assert(saves.length === 0);
-  assert(Coach.card().includes('ערכים אחרים'), 'אין אזהרה');
-});
-
-test('תקלה בבדיקה: לא כותב, ומנסה שוב בפעם הבאה', async () => {
-  saves = [];
-  sheetState = 'unknown';
-  file = base({ updatedAt: 't4', entries: [{ date: '2026-11-05', weightKg: 90 }] });
-  await Coach.load();
-  assert(saves.length === 0);
-  sheetState = 'missing';
-  await Coach.load();
-  assert(saves.length === 1);
-});
 
 test('תאריך התחלה מסתיר היסטוריה בלי למחוק אותה', async () => {
   Store.upsert({ date: '2026-01-01', weightKg: 95 });
