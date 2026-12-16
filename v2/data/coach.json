@@ -9470,6 +9470,36 @@
           "proteinG": 14.9,
           "carbG": 38,
           "fatG": 6.9
+        },
+        {
+          "time": "צהריים",
+          "name": "שווארמה ביתית עם בצל, 131 ג׳",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "שווארמה ביתית (הודו, כנראה), ~115 ג׳",
+              "kcal": 230,
+              "proteinG": 31,
+              "carbG": 0,
+              "fatG": 11
+            },
+            {
+              "cat": "veg",
+              "name": "בצל מטוגן, ~16 ג׳",
+              "kcal": 32,
+              "proteinG": 0.2,
+              "carbG": 3,
+              "fatG": 2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל שקול 131 ג׳; סוג הבשר (הודו) והשמן לא ודאיים — ~200 קק״ל ל-100 ג׳ בשר",
+          "kcalLow": 210,
+          "kcalHigh": 320,
+          "kcal": 262,
+          "proteinG": 31.2,
+          "carbG": 3,
+          "fatG": 13
         }
       ]
     }
