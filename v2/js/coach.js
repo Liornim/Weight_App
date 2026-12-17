@@ -71,8 +71,29 @@
 
   /** החישובים של שאר המסכים מסתמכים על תאריכי ISO */
   function validEntries(data) {
+    var today = root.Dates && root.Dates.today ? root.Dates.today() : null;
     return (data && Array.isArray(data.entries) ? data.entries : [])
-      .filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date); });
+      .filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date); })
+      .map(function (e) { return autoClose(e, today); });
+  }
+
+  /**
+   * סגירה אוטומטית: יום שעבר (היום מתחלף ב-4 בבוקר, daystart.js) עם צעדים
+   * וארוחות נחשב סגור, והסכומים שלו מחושבים מהארוחות. הקובץ לא משתנה,
+   * ולכן אוכל או צעדים שנוספים אחר כך מעדכנים את הסכומים מעצמם.
+   */
+  function autoClose(e, today) {
+    if (!today || e.date >= today || typeof e.kcal === 'number' || typeof e.steps !== 'number' ||
+        !Array.isArray(e.meals) || !e.meals.length) return e;
+    var out = Object.assign({}, e, { autoClosed: true });
+    ['kcal', 'proteinG', 'carbG', 'fatG', 'fiberG'].forEach(function (k) {
+      var has = false, s = e.meals.reduce(function (a, m) {
+        if (typeof m[k] === 'number') { has = true; return a + m[k]; }
+        return a;
+      }, 0);
+      if (has) out[k] = k === 'kcal' ? Math.round(s) : Math.round(s * 10) / 10;
+    });
+    return out;
   }
 
   function apply(data, state) {

@@ -33,6 +33,18 @@ const base = (over) => Object.assign({
   entries: [{ date: '2026-11-02', weightKg: 90.8 }]
 }, over);
 
+test('יום שעבר עם צעדים וארוחות נסגר לבד, היום נשאר פתוח', async () => {
+  const today = w.Dates.today();
+  file = base({ updatedAt: 'tauto', entries: [
+    { date: '2026-11-03', steps: 12000, meals: [{ kcal: 800, proteinG: 60 }, { kcal: 700.4, proteinG: 50.25 }] },
+    { date: today, steps: 5000, meals: [{ kcal: 500, proteinG: 40 }] }] });
+  await Coach.load();
+  const e = Store.getEntries().find((x) => x.date === '2026-11-03');
+  assert(e && e.kcal === 1500 && Math.abs(e.proteinG - 110.3) < 0.01, JSON.stringify(e));
+  const t = Store.getEntries().find((x) => x.date === today);
+  assert(!t || typeof t.kcal !== 'number', 'היום נסגר');
+});
+
 test('הכרטיס הגדול מציג נאכל, יעד ונשאר', async () => {
   file = base({ updatedAt: 't01', targets: { kcal: 1900, proteinG: 170 },
     entries: [{ date: '2026-11-02', weightKg: 90.8, meals: [{ kcal: 840, proteinG: 89 }] }] });
