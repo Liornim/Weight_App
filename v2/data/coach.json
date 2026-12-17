@@ -9736,6 +9736,60 @@
           "proteinG": 7.1,
           "carbG": 11.7,
           "fatG": 1.1
+        },
+        {
+          "time": "ערב",
+          "name": "כריך טונה-קוטג׳ עם פסטרמה על לחם חלבון",
+          "items": [
+            {
+              "cat": "carb",
+              "name": "לחם חלבון עשיר, 2 פרוסות 62 ג׳",
+              "kcal": 136,
+              "proteinG": 17.5,
+              "carbG": 8,
+              "fatG": 2.1
+            },
+            {
+              "cat": "fish",
+              "name": "טונה במים מסוננת, ~110 ג׳",
+              "kcal": 120,
+              "proteinG": 28,
+              "carbG": 0,
+              "fatG": 1
+            },
+            {
+              "cat": "meat",
+              "name": "פסטרמה הודו, 3 פרוסות 54 ג׳",
+              "kcal": 64,
+              "proteinG": 8.1,
+              "carbG": 4.3,
+              "fatG": 1.6
+            },
+            {
+              "cat": "fat",
+              "name": "מיונז קל, 20 ג׳",
+              "kcal": 48,
+              "proteinG": 0,
+              "carbG": 1.7,
+              "fatG": 4.6
+            },
+            {
+              "cat": "dairy",
+              "name": "קוטג׳ 5%, 170 ג׳",
+              "kcal": 162,
+              "proteinG": 18.7,
+              "carbG": 4.3,
+              "fatG": 8.5
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "לחם, פסטרמה, מיונז וקוטג׳ שקולים ולפי תוויות; משקל הטונה מוערך (~110 ג׳ מסוננת)",
+          "kcalLow": 505,
+          "kcalHigh": 570,
+          "kcal": 530,
+          "proteinG": 72.3,
+          "carbG": 18.3,
+          "fatG": 17.8
         }
       ]
     }
