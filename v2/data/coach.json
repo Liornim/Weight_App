@@ -9902,6 +9902,28 @@
           "proteinG": 6.2,
           "carbG": 12.9,
           "fatG": 14.3
+        },
+        {
+          "time": "ערב",
+          "name": "בירה גולדסטאר 330 מ״ל",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "גולדסטאר 4.9%, 330 מ״ל",
+              "kcal": 140,
+              "proteinG": 1.5,
+              "carbG": 11,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "~42 קק״ל ל-100 מ״ל לבירת לאגר 4.9% (לא מתווית)",
+          "kcalLow": 130,
+          "kcalHigh": 155,
+          "kcal": 140,
+          "proteinG": 1.5,
+          "carbG": 11,
+          "fatG": 0
         }
       ]
     }
