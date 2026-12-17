@@ -9812,6 +9812,28 @@
           "proteinG": 20,
           "carbG": 8.8,
           "fatG": 3
+        },
+        {
+          "time": "ערב",
+          "name": "פיסטוק קלוי, 10 יח׳",
+          "items": [
+            {
+              "cat": "snack",
+              "name": "פיסטוק קלוי, 10 יח׳ (~6.5 ג׳ גרעין)",
+              "kcal": 35,
+              "proteinG": 1.3,
+              "carbG": 1.8,
+              "fatG": 2.8
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי התווית 526 קק״ל ל-100 ג׳; משקל גרעין ~0.65 ג׳ ליחידה מוערך",
+          "kcalLow": 28,
+          "kcalHigh": 45,
+          "kcal": 35,
+          "proteinG": 1.3,
+          "carbG": 1.8,
+          "fatG": 2.8
         }
       ]
     }
