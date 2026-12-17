@@ -9790,6 +9790,28 @@
           "proteinG": 72.3,
           "carbG": 18.3,
           "fatG": 17.8
+        },
+        {
+          "time": "ערב",
+          "name": "יוגורט GO 1.5%, גביע 200 ג׳",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט GO 1.5%, 200 ג׳",
+              "kcal": 143,
+              "proteinG": 20,
+              "carbG": 8.8,
+              "fatG": 3
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית, גביע שלם",
+          "kcalLow": 140,
+          "kcalHigh": 146,
+          "kcal": 143,
+          "proteinG": 20,
+          "carbG": 8.8,
+          "fatG": 3
         }
       ]
     }
