@@ -2434,7 +2434,7 @@
     var row = rows[rows.length - 1];
     // היום החדש עוד בלי שורה בקובץ (אחרי סגירה ידנית או לפני השקילה): מציגים יום ריק ולא את אתמול
     var todayIso = root.Dates.today();
-    if (row.date < todayIso) row = { date: todayIso, meals: [] };
+    if (row.date < todayIso && typeof row.kcal === 'number' && typeof row.steps === 'number') row = { date: todayIso, meals: [] };
     var closedDays = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; }).length;
     return '<section class="today">' +
       '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
