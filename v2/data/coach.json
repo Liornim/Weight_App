@@ -9946,6 +9946,36 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "ביסלי בצל 10 יח׳ + קשיו 20 יח׳",
+          "items": [
+            {
+              "cat": "snack",
+              "name": "ביסלי בצל, 10 יח׳ (~16 ג׳)",
+              "kcal": 80,
+              "proteinG": 1.4,
+              "carbG": 10,
+              "fatG": 3.8
+            },
+            {
+              "cat": "snack",
+              "name": "קשיו קלוי, 20 יח׳ (~32 ג׳)",
+              "kcal": 172,
+              "proteinG": 5.8,
+              "carbG": 8.6,
+              "fatG": 13.6
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תוויות (קשיו 537, ביסלי 504 קק״ל ל-100 ג׳); משקל ליחידה מוערך",
+          "kcalLow": 205,
+          "kcalHigh": 300,
+          "kcal": 252,
+          "proteinG": 7.2,
+          "carbG": 18.6,
+          "fatG": 17.4
         }
       ]
     }
