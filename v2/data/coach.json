@@ -10180,6 +10180,36 @@
           "proteinG": 9,
           "carbG": 6,
           "fatG": 16.5
+        },
+        {
+          "time": "ערב",
+          "name": "נאפו: 5 זיתים + חצי פרוסת לחם קלוי",
+          "items": [
+            {
+              "cat": "snack",
+              "name": "זיתים, 5 יח׳",
+              "kcal": 50,
+              "proteinG": 0.3,
+              "carbG": 1,
+              "fatG": 5
+            },
+            {
+              "cat": "carb",
+              "name": "לחם קלוי של הטרין, חצי פרוסה (~20 ג׳)",
+              "kcal": 55,
+              "proteinG": 2,
+              "carbG": 10,
+              "fatG": 1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "זית ~10 קק״ל; חצי פרוסה לפי תמונה",
+          "kcalLow": 80,
+          "kcalHigh": 130,
+          "kcal": 105,
+          "proteinG": 2.3,
+          "carbG": 11,
+          "fatG": 6
         }
       ],
       "steps": 10480
