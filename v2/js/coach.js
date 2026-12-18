@@ -1438,6 +1438,8 @@
     var G = greenOf(state, list);
     var green = G ? G.kcal : null, greenFat = G ? G.fat : null, greenSteps = G ? G.steps : null;
     var noGreen = G ? G.no : [];
+    var glAll = list.filter(function (w) { return w.left > 0 && w.closed && w.greenToday !== null && w.greenToday >= 500; });
+    var greenMax = glAll.length ? glAll.slice().sort(function (x, y) { return y.greenToday - x.greenToday; }).map(function (w) { return { v: w.greenToday, n: w.n }; })[0] : null; // החלון הכי פחות לחוץ
     var nList = function (arr) { return arr.join(', ') + ' ימים'; };
     // גירעון 550 בממוצע בכל החלונות (בלי תקרת 1,900): גירעון יומי נדרש מהיום, ומה זה בקלוריות לפי צעדים
     var C0 = cfg0(state), sGoal = list[0].stepsGoal, kAt = function (def, st) { return C0.baseBurn + st * C0.kcalPerStep - def; };
@@ -1454,15 +1456,19 @@
     var gw = openAll.filter(function (w) { return w.closed > 0; }).map(function (w) { return { n: w.n, d: C0.plannedDeficit * (w.closed + 1) - w.sum }; });
     var gOk = gw.filter(function (g) { return kAt(g.d, sGoal) >= 500; }), gNo = gw.filter(function (g) { return gOk.indexOf(g) < 0; });
     var gDef = gOk.length ? Math.max.apply(null, gOk.map(function (g) { return g.d; })) : null;
-    var gDefLine = gDef === null || sim ? '' : ln('ירוק מחר בגירעון', 'לפחות <b>' + n0(Math.max(0, gDef)) + '</b> · עד ' + kc(kAt(gDef, stepsNow)) + ' עכשיו · ' + n0(Math.max(0, kAt(gDef, sGoal))) + ' ב-' + K10(sGoal));
+    var gLoose = gOk.length ? gOk.slice().sort(function (x, y) { return x.d - y.d; })[0] : null; // החלון הכי פחות לחוץ: הגירעון הנמוך ביותר
+    var gDefLine = gDef === null || sim ? '' : ln('ירוק מחר בגירעון', 'עד ' + kc(kAt(gDef, stepsNow)) + ' עכשיו (כולם)' +
+      (gLoose && gLoose.d < gDef ? ' · עד ' + kc(kAt(gLoose.d, stepsNow)) + ' (רק ' + gLoose.n + ' ימים)' : '') +
+      ' · ב-' + K10(sGoal) + ' צעדים: ' + n0(Math.max(0, kAt(gDef, sGoal))) + (gLoose && gLoose.d < gDef ? '/' + n0(Math.max(0, kAt(gLoose.d, sGoal))) : ''));
     var uniq = function (arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }).sort(function (x, y) { return x - y; }); };
     var outAll = uniq(lost.concat(defLost).map(function (w) { return w.n; }));
     var outTmr = uniq(noGreen.concat(gNo.map(function (g) { return g.n; }))).filter(function (n) { return outAll.indexOf(n) < 0; });
     var outTxt = (outAll.length ? nList(outAll) : '') + (outTmr.length && !sim ? (outAll.length ? ' · ' : '') + 'מחר: ' + nList(outTmr) : '');
     var top = tight ? '<div class="comp__top">' +
-      ln(sim ? 'אחרי הסימולציה, בכל יום' : 'כל יום מהיום', 'עד ' + kc(kcalOf(tight)) + ' קק״ל · שומן ' + n0(capFat) + ' · ' + n0(needSteps) + ' צעדים') +
-      defLine +
-      (green !== null && !sim ? ln('ירוק מחר — היום', 'עד ' + kc(green) + ' קק״ל · שומן ' + n0(Math.max(0, greenFat)) + ' · ' + n0(Math.max(0, greenSteps)) + ' צעדים') : '') +
+      ln(sim ? 'אחרי הסימולציה' : 'החלון הלחוץ', tight.n + ' ימים, עד ' + P.esc(root.Dates.short(tight.to)) + ' — ממוצע עד ' + kc(kcalOf(tight)) + ' קק״ל') +
+      (green !== null && !sim ? ln('ירוק מחר — היום', 'עד ' + kc(green) + ' (כולם)' +
+        (greenMax !== null && greenMax.v > green ? ' · עד ' + kc(greenMax.v) + ' (רק ' + greenMax.n + ' ימים)' : '') +
+        ' · שומן ' + n0(Math.max(0, greenFat)) + ' · ' + n0(Math.max(0, greenSteps)) + ' צעדים') : '') +
       gDefLine +
       (outTxt ? '<small style="display:block;margin-top:6px">לא אפשרי: ' + outTxt + '</small>' : '') +
       '</div>' : '';
