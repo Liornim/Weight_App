@@ -10232,6 +10232,28 @@
           "proteinG": 4.7,
           "carbG": 12.3,
           "fatG": 10.2
+        },
+        {
+          "time": "ערב",
+          "name": "סן ז׳רמן 30 מ״ל",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "ליקר סן ז׳רמן (20%, ממותק), 30 מ״ל",
+              "kcal": 100,
+              "proteinG": 0,
+              "carbG": 14,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "30 מ״ל לפי נועם; ליקר 20% עם הרבה סוכר, ~330 קק״ל ל-100 מ״ל (ערך כללי)",
+          "kcalLow": 90,
+          "kcalHigh": 110,
+          "kcal": 100,
+          "proteinG": 0,
+          "carbG": 14,
+          "fatG": 0
         }
       ],
       "steps": 12830
