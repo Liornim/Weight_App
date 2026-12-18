@@ -1439,12 +1439,32 @@
     var green = G ? G.kcal : null, greenFat = G ? G.fat : null, greenSteps = G ? G.steps : null;
     var noGreen = G ? G.no : [];
     var nList = function (arr) { return arr.join(', ') + ' ימים'; };
+    // גירעון 550 בממוצע בכל החלונות (בלי תקרת 1,900): גירעון יומי נדרש מהיום, ומה זה בקלוריות לפי צעדים
+    var C0 = cfg0(state), sGoal = list[0].stepsGoal, kAt = function (def, st) { return C0.baseBurn + st * C0.kcalPerStep - def; };
+    var defOk = openAll.filter(function (w) { return w.needPerDay !== null && kAt(w.needPerDay, sGoal) >= 1200; }); // פחות מ-1,200 ביום לא ריאלי, כמו בציונים
+    var defLost = openAll.filter(function (w) { return defOk.indexOf(w) < 0; });
+    var defNeed = defOk.length ? Math.max.apply(null, defOk.map(function (w) { return w.needPerDay; })) : null;
+    var defTight = defOk.filter(function (w) { return w.needPerDay === defNeed; })[0];
+    var defLine = defNeed === null ? '' : '<div style="margin-top:8px">לגירעון ' + n0(plan) + ' בממוצע בכל החלונות, בכל יום מהיום: <b>גירעון של לפחות ' + n0(Math.max(0, defNeed)) + '</b> — ' +
+      '<b>עד ' + kc(kAt(defNeed, sGoal)) + ' קק״ל</b> ב-' + n0(sGoal) + ' צעדים · עד ' + n0(Math.max(0, kAt(defNeed, list[0].stepsRef))) + ' ב-' + n0(list[0].stepsRef) +
+      '<small style="display:block;margin-top:4px">בלי תקרת ה-' + n0(cap) + '. החלון המחמיר: ' + defTight.n + ' ימים (<bdi dir="ltr">' + P.esc(root.Dates.short(defTight.from)) + '–' + P.esc(root.Dates.short(defTight.to)) + '</bdi>).' +
+      (defLost.length ? ' לא ריאלי (פחות מ-1,200 קק״ל ביום גם ב-' + n0(sGoal) + ' צעדים): ' + nList(defLost.map(function (w) { return w.n; })) + '.' : '') + '</small></div>';
+    // ירוק מחר בבוקר גם בגירעון: כמה גירעון צריך היום, ומה זה בקלוריות לפי הצעדים עד עכשיו
+    var todayRow = (state.rows || []).filter(function (r) { return r.date === (asOfIso || root.Dates.today()); })[0];
+    var stepsNow = todayRow && typeof todayRow.steps === 'number' ? todayRow.steps : 0;
+    var gw = openAll.filter(function (w) { return w.closed > 0; }).map(function (w) { return { n: w.n, d: C0.plannedDeficit * (w.closed + 1) - w.sum }; });
+    var gOk = gw.filter(function (g) { return kAt(g.d, sGoal) >= 500; }), gNo = gw.filter(function (g) { return gOk.indexOf(g) < 0; });
+    var gDef = gOk.length ? Math.max.apply(null, gOk.map(function (g) { return g.d; })) : null;
+    var gDefLine = gDef === null || sim ? '' : '<div style="margin-top:8px">כדי שמחר בבוקר חלונות ' + nList(gOk.map(function (g) { return g.n; })) + ' יהיו ירוקים <b>בגירעון ' + n0(plan) + '</b> — רק היום: <b>גירעון של לפחות ' + n0(Math.max(0, gDef)) + '</b> — ' +
+      '<b>עד ' + kc(kAt(gDef, stepsNow)) + ' קק״ל</b> לפי ' + n0(stepsNow) + ' צעדים עד עכשיו · עד ' + n0(Math.max(0, kAt(gDef, sGoal))) + ' ב-' + n0(sGoal) +
+      (gNo.length ? '<small style="display:block;margin-top:4px">לא אפשרי מחר בגירעון: ' + nList(gNo.map(function (g) { return g.n; })) + '.</small>' : '') + '</div>';
     var top = tight ? '<div class="comp__top">' + (sim ? 'אחרי הסימולציה, מ-' + P.esc(root.Dates.short(new Date((dayNum(sim) + 1) * 864e5).toISOString().slice(0, 10))) + ', בכל יום: ' : 'לסגירת כל החלונות, בכל יום מהיום: ') + '<b>עד ' + kc(kcalOf(tight)) + ' קק״ל · שומן עד ' + n0(capFat) + ' · לפחות ' + n0(needSteps) + ' צעדים</b>' +
       '<small>הנמוך מבין: גירעון 550 בממוצע וממוצע קלוריות עד ' + n0(cap) + ' (כאן מגביל: ' + (tight.kcalCap !== null && tight.kcalCap <= tight.kcalAt ? 'ממוצע ' + n0(cap) : 'הגירעון') + '). שומן וצעדים — כדי שהממוצע בחלון יעמוד ביעד. החלון המחמיר: ' + tight.n + ' ימים (<bdi dir="ltr">' + P.esc(root.Dates.short(tight.from)) + '–' + P.esc(root.Dates.short(tight.to)) + '</bdi>).</small>' +
       (lost.length ? '<small style="display:block;margin-top:6px">לא נכלל (דורש פחות מ-500 ביום): ' + lost.map(function (w) { return w.n + ' ימים'; }).join(', ') + '.</small>' : '') +
+      defLine +
       (green !== null && !sim ? '<div style="margin-top:8px">כדי שמחר בבוקר חלונות ' + nList(G.wins) + ' יהיו ירוקים בממוצע קלוריות, שומן וצעדים — רק היום: <b>עד ' + kc(green) + ' קק״ל</b> · <b>שומן עד ' + n0(Math.max(0, greenFat)) + ' ג׳</b> · <b>לפחות ' + n0(Math.max(0, greenSteps)) + ' צעדים</b>' +
         (noGreen.length ? '<small style="display:block;margin-top:4px">לא אפשרי מחר: ' + nList(noGreen) + '.</small>' : '') +
-        '<small style="display:block;margin-top:4px">לא כולל את יעד הגירעון (' + n0(plan) + ').</small></div>' : '') + '</div>' : '';
+        '<small style="display:block;margin-top:4px">לא כולל את יעד הגירעון (' + n0(plan) + ') — ראו את השורה הבאה.</small></div>' : '') + gDefLine + '</div>' : '';
     var cardOf = function (w) {
       var range = '<bdi dir="ltr" style="white-space:nowrap">' + P.esc(root.Dates.short(w.from)) + '–' + P.esc(root.Dates.short(w.to)) + '</bdi>';
       var b0 = cfg0(state).baseBurn + w.stepsRef * w.kps; // שריפה ב-6,700
