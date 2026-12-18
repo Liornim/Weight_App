@@ -10210,6 +10210,28 @@
           "proteinG": 2.3,
           "carbG": 11,
           "fatG": 6
+        },
+        {
+          "time": "ערב",
+          "name": "במבה 30 ג׳",
+          "items": [
+            {
+              "cat": "snack",
+              "name": "במבה, 30 ג׳",
+              "kcal": 163,
+              "proteinG": 4.7,
+              "carbG": 12.3,
+              "fatG": 10.2
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "30 ג׳ לפי נועם; ~544 קק״ל ל-100 ג׳ (ערך ידוע, לא מתווית שנשלחה)",
+          "kcalLow": 155,
+          "kcalHigh": 170,
+          "kcal": 163,
+          "proteinG": 4.7,
+          "carbG": 12.3,
+          "fatG": 10.2
         }
       ],
       "steps": 10480
