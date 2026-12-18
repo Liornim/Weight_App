@@ -9985,7 +9985,55 @@
     },
     {
       "date": "2026-12-18",
-      "weightKg": 87.0
+      "weightKg": 87.0,
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "קוקטייל ערק מסמיך ספיישל (ליצ׳י, שקדים, סומק, פירות יער)",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "ערק ~50 מ״ל",
+              "kcal": 150,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            },
+            {
+              "cat": "drink",
+              "name": "ליצ׳י/סירופ/מיץ ~150 מ״ל",
+              "kcal": 110,
+              "proteinG": 0.5,
+              "carbG": 27,
+              "fatG": 0
+            },
+            {
+              "cat": "snack",
+              "name": "שקדים פרוסים ~8 ג׳",
+              "kcal": 46,
+              "proteinG": 1.7,
+              "carbG": 1.6,
+              "fatG": 4
+            },
+            {
+              "cat": "fruit",
+              "name": "פירות יער קפואים ממותקים ~30 ג׳",
+              "kcal": 30,
+              "proteinG": 0.3,
+              "carbG": 7,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי התפריט ותמונה; כמות הערק והסירופ לא ידועות — הוערך גבוה",
+          "kcalLow": 250,
+          "kcalHigh": 450,
+          "kcal": 336,
+          "proteinG": 2.5,
+          "carbG": 35.6,
+          "fatG": 4
+        }
+      ]
     }
   ],
   "targets": {
