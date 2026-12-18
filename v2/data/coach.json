@@ -10070,6 +10070,28 @@
           "proteinG": 46,
           "carbG": 34,
           "fatG": 39
+        },
+        {
+          "time": "צהריים",
+          "name": "ערק, 2 מנות × 60 מ״ל (אחרי הקוקטייל)",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "ערק 40%, 120 מ״ל (עם מים/קרח)",
+              "kcal": 270,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "120 מ״ל לפי נועם; ~38 ג׳ אלכוהול × 7 קק״ל; בלי משקה ממותק",
+          "kcalLow": 255,
+          "kcalHigh": 285,
+          "kcal": 270,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ]
     }
