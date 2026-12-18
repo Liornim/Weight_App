@@ -10120,6 +10120,66 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "נאפו: נגרוני + אולד פאשנד",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "נגרוני (~30 מ״ל ג׳ין, קמפרי, ורמוט מתוק)",
+              "kcal": 200,
+              "proteinG": 0,
+              "carbG": 12,
+              "fatG": 0
+            },
+            {
+              "cat": "drink",
+              "name": "אולד פאשנד (~60 מ״ל וויסקי/בורבון, סוכר)",
+              "kcal": 170,
+              "proteinG": 0,
+              "carbG": 5,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "מתכון קלאסי; כמויות במסעדה לא ידועות",
+          "kcalLow": 310,
+          "kcalHigh": 430,
+          "kcal": 370,
+          "proteinG": 0,
+          "carbG": 17,
+          "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "נאפו: חצי טרין כבדי עוף + חצי סלט ירוק",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "טרין כבדי עוף, חצי (בלי לחם וריבה)",
+              "kcal": 165,
+              "proteinG": 7.5,
+              "carbG": 2,
+              "fatG": 13
+            },
+            {
+              "cat": "veg",
+              "name": "סלט ירוק (אפונה, אספרגוס, עשבים), חצי מנה",
+              "kcal": 50,
+              "proteinG": 1.5,
+              "carbG": 4,
+              "fatG": 3.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "טרין לפי ההערכה מ-10.11 (~330 שלם); סלט לפי תמונה",
+          "kcalLow": 170,
+          "kcalHigh": 280,
+          "kcal": 215,
+          "proteinG": 9,
+          "carbG": 6,
+          "fatG": 16.5
         }
       ],
       "steps": 10480
