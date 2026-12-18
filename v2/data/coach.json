@@ -10076,6 +10076,28 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "וויסקי 100 מ״ל",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "וויסקי 40%, 100 מ״ל",
+              "kcal": 221,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "100 מ״ל לפי נועם; ~32 ג׳ אלכוהול × 7 קק״ל (אם 43% — ~238)",
+          "kcalLow": 215,
+          "kcalHigh": 240,
+          "kcal": 221,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ],
       "steps": 9262
