@@ -10098,6 +10098,28 @@
           "proteinG": 0,
           "carbG": 0,
           "fatG": 0
+        },
+        {
+          "time": "ערב",
+          "name": "מסקל 60 מ״ל",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "מסקל 40–45%, 60 מ״ל",
+              "kcal": 145,
+              "proteinG": 0,
+              "carbG": 0,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "60 מ״ל לפי נועם; אחוז האלכוהול לא ידוע (40%≈133, 45%≈150) — הוערך גבוה",
+          "kcalLow": 133,
+          "kcalHigh": 150,
+          "kcal": 145,
+          "proteinG": 0,
+          "carbG": 0,
+          "fatG": 0
         }
       ],
       "steps": 9262
