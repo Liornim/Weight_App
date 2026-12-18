@@ -2214,7 +2214,7 @@
       return '<tr>' +
         '<td>' + P.esc(root.Dates.short(h.date)) + (h.open ? ' <span class="hint">(פתוח)</span>' : '') + '</td>' +
         '<td class="n"><b class="score__mark--' + (h.def < 0 ? 'no' : 'ok') + '">' + (h.def < 0 ? '−' : '') + n0(h.def) + '</b></td>' +
-        '<td class="n">' + n0(h.eaten) + ' / ' + n0(h.burn) + '</td>' +
+        '<td class="n">' + n0(h.burn) + ' / ' + n0(h.eaten) + '</td>' + // התא משמאל לימין (td.n): השריפה משמאל והאכילה מימין, מתחת ל"אכלת"
         '<td class="n">' + sg(h.to550) + '</td>' +
         '<td class="n">' + sg(h.to1900) + '</td>' +
         '<td class="n"><span class="score__mark--' + (pOk ? 'ok' : 'no') + '">' + n0(h.protein) + '</span></td>' +
