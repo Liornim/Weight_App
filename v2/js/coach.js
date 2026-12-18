@@ -2136,6 +2136,78 @@
 
   function cfg0(state) { return state.balance || { baseBurn: 2150, kcalPerStep: 0.045, plannedDeficit: 550 }; }
 
+  /**
+   * טאב היסטוריה: לכל יום, מה שהווידג'ט היה מראה בסוף אותו יום.
+   * גירעון סה״כ, אכלת מתוך שריפה, עד גירעון 550, עד 1,900, חלבון, צעדים,
+   * עד ירוק (כמה היה מותר לאכול כדי שכל החלונות יהיו ירוקים למחרת) וציונים (למקסם את הבלוקים).
+   * אותו חישוב כמו בווידג'ט, רק שה"היום" הוא כל יום בתורו והימים הסגורים הם אלה שלפניו.
+   */
+  var HIST_WINS = [3, 4, 5, 6, 7, 10, 14, 21, 28];
+  function historyOf(rows, cfg, targets, start) {
+    var T = targets || {}, cap = T.kcal || 1900, pGoal = T.proteinG || 150, sGoal = T.stepsGoal || 10000;
+    var base = cfg.baseBurn, kps = cfg.kcalPerStep, plan = cfg.plannedDeficit;
+    var dn = function (iso) { var p = iso.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 864e5; };
+    var mealSum = function (r, k) { return (r.meals || []).reduce(function (a, m) { return a + (typeof m[k] === 'number' ? m[k] : 0); }, 0); };
+    var today = root.Dates.today();
+    var closed = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var days = closed.slice();
+    var open = rows.filter(function (r) { return r.date === today && typeof r.kcal !== 'number' && Array.isArray(r.meals) && r.meals.length; })[0];
+    if (open) days.push({ date: open.date, kcal: mealSum(open, 'kcal'), proteinG: mealSum(open, 'proteinG'), steps: typeof open.steps === 'number' ? open.steps : 0, open: true });
+    var s0 = dn(start || (days[0] && days[0].date) || today);
+    return days.map(function (r) {
+      var D = dn(r.date), eaten = r.kcal, steps = r.steps, burn = base + steps * kps, def = burn - eaten;
+      var prior = closed.filter(function (x) { return x.date < r.date; });
+      var green = null, best = null;
+      HIST_WINS.forEach(function (N) {
+        var a = s0 + Math.floor((D - s0) / N) * N, b = a + N - 1, rem = b - D + 1;
+        var w = prior.filter(function (x) { var t = dn(x.date); return t >= a && t <= b; });
+        var kc = w.reduce(function (t, x) { return t + x.kcal; }, 0);
+        var wdef = w.reduce(function (t, x) { return t + base + x.steps * kps - x.kcal; }, 0);
+        if (rem > 1 && w.length) {
+          var g = Math.min(cap * (w.length + 1) - kc, wdef + burn - plan * (w.length + 1));
+          if (g >= 500) green = green === null ? g : Math.min(green, g);
+        }
+        var stAt = (steps + sGoal * (rem - 1)) / rem;
+        var kDef = base + stAt * kps - (plan * N - wdef) / rem, kCap = (cap * N - kc) / rem;
+        var k = Math.min(kDef, kCap) >= 1200 ? Math.min(kDef, kCap) : kDef >= 1200 ? kDef : null;
+        if (k !== null) best = best === null ? k : Math.min(best, k);
+      });
+      var protein = typeof r.proteinG === 'number' ? r.proteinG : mealSum(r, 'proteinG');
+      return { date: r.date, open: !!r.open, eaten: eaten, burn: burn, def: def, to550: def - plan, to1900: cap - eaten,
+        protein: protein, pGoal: pGoal, steps: steps, sGoal: sGoal,
+        green: green, toGreen: green === null ? null : green - eaten, best: best, toBest: best === null ? null : best - eaten };
+    }).reverse();
+  }
+
+  function historyTab() {
+    var state = read(), cfg = cfg0(state);
+    var list = historyOf(state.rows || [], cfg, state.targets, state.startDate);
+    if (!list.length) return P.section('היסטוריה', P.card(null, null, P.empty('עוד אין ימים.')));
+    var n0 = function (v) { return root.Fmt.n(Math.round(Math.abs(v)), 0); };
+    var sg = function (v) {
+      if (v === null) return '<span class="flat">—</span>';
+      return '<b class="score__mark--' + (v < 0 ? 'no' : 'ok') + '">' + (v < 0 ? '−' : '+') + n0(v) + '</b>';
+    };
+    var body = list.map(function (h) {
+      var pOk = h.protein >= h.pGoal, sOk = h.steps >= h.sGoal;
+      return '<tr>' +
+        '<td>' + P.esc(root.Dates.short(h.date)) + (h.open ? ' <span class="hint">(פתוח)</span>' : '') + '</td>' +
+        '<td class="n"><b class="score__mark--' + (h.def < 0 ? 'no' : 'ok') + '">' + (h.def < 0 ? '−' : '') + n0(h.def) + '</b></td>' +
+        '<td class="n">' + n0(h.eaten) + ' / ' + n0(h.burn) + '</td>' +
+        '<td class="n">' + sg(h.to550) + '</td>' +
+        '<td class="n">' + sg(h.to1900) + '</td>' +
+        '<td class="n"><span class="score__mark--' + (pOk ? 'ok' : 'no') + '">' + n0(h.protein) + '</span></td>' +
+        '<td class="n"><span class="score__mark--' + (sOk ? 'ok' : 'no') + '">' + root.Fmt.n(h.steps, 0) + '</span></td>' +
+        '<td class="n">' + sg(h.toGreen) + (h.green !== null ? ' <span class="hint">מ-' + n0(h.green) + '</span>' : '') + '</td>' +
+        '<td class="n">' + sg(h.toBest) + (h.best !== null ? ' <span class="hint">מ-' + n0(h.best) + '</span>' : '') + '</td>' +
+        '</tr>';
+    });
+    return P.section('היסטוריה', P.card(null, null,
+      P.table([{ label: 'יום', n: false }, 'גירעון סה״כ', 'אכלת / שריפה', 'גירעון 550', 'עד 1,900', 'חלבון', 'צעדים', 'עד ירוק', 'ציונים'], body,
+        { hint: 'כל שורה היא מה שהווידג\'ט היה מראה בסוף אותו יום. פלוס בירוק: כמה נשאר לאכול; מינוס באדום: כמה עברת. "עד ירוק" ו"ציונים" מחושבים מול הימים הסגורים שלפני אותו יום; — אם לא היה אפשרי.' })));
+  }
+
   /** שם היום בשבוע, לפי תאריך ISO ובלי תלות באזור הזמן של הדפדפן */
   function weekday(iso) {
     var names = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -2360,6 +2432,9 @@
     var targets = state.targets;
     if (!rows.length || !targets) return '';
     var row = rows[rows.length - 1];
+    // היום החדש עוד בלי שורה בקובץ (אחרי סגירה ידנית או לפני השקילה): מציגים יום ריק ולא את אתמול
+    var todayIso = root.Dates.today();
+    if (row.date < todayIso) row = { date: todayIso, meals: [] };
     var closedDays = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; }).length;
     return '<section class="today">' +
       '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
@@ -3167,5 +3242,5 @@
   /** הגיליון הפשוט: יום בשורה, החדש למעלה */
   function card() { return ''; }
 
-  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
+  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, historyTab: historyTab, historyOf: historyOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
 })(typeof window !== 'undefined' ? window : globalThis);
