@@ -71,6 +71,12 @@
 
   /** החישובים של שאר המסכים מסתמכים על תאריכי ISO */
   function validEntries(data) {
+    // ימים שנסגרו ידנית בקובץ — daystart.js עובר בזכותם ליום החדש לפני 04:00
+    if (root.Dates && root.Dates.closedDays && data && Array.isArray(data.entries)) {
+      data.entries.forEach(function (e) {
+        if (e && typeof e.kcal === 'number' && typeof e.steps === 'number') root.Dates.closedDays[e.date] = true;
+      });
+    }
     var today = root.Dates && root.Dates.today ? root.Dates.today() : null;
     return (data && Array.isArray(data.entries) ? data.entries : [])
       .filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date); })
