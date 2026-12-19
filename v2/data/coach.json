@@ -10261,7 +10261,31 @@
     {
       "date": "2026-12-19",
       "weightKg": 87.0,
-      "steps": 7588
+      "steps": 7588,
+      "meals": [
+        {
+          "time": "צהריים",
+          "name": "בירה סאן מיגל אספסיאל 250 מ״ל",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "סאן מיגל אספסיאל 5.4%, 250 מ״ל",
+              "kcal": 123,
+              "proteinG": 1,
+              "carbG": 9,
+              "fatG": 0
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית: 49 קק״ל ל-100 מ״ל, בקבוק 250 מ״ל",
+          "kcalLow": 120,
+          "kcalHigh": 125,
+          "kcal": 123,
+          "proteinG": 1,
+          "carbG": 9,
+          "fatG": 0
+        }
+      ]
     }
   ],
   "targets": {
