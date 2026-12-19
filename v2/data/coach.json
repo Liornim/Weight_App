@@ -10330,6 +10330,28 @@
           "proteinG": 70,
           "carbG": 140,
           "fatG": 81
+        },
+        {
+          "time": "14:56",
+          "name": "עוגת גזר — 3 ביסים",
+          "items": [
+            {
+              "cat": "dessert",
+              "name": "עוגת גזר עם קרם גבינה, 3 ביסים",
+              "kcal": 150,
+              "proteinG": 2,
+              "carbG": 16,
+              "fatG": 9
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "פרוסה ~600–700; ביס כפית ~40–50",
+          "kcalLow": 120,
+          "kcalHigh": 150,
+          "kcal": 150,
+          "proteinG": 2,
+          "carbG": 16,
+          "fatG": 9
         }
       ]
     }
