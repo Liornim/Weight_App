@@ -10284,6 +10284,52 @@
           "proteinG": 1,
           "carbG": 9,
           "fatG": 0
+        },
+        {
+          "time": "14:50",
+          "name": "מתחת לעץ — צהריים",
+          "items": [
+            {
+              "cat": "main",
+              "name": "כריך קורנביף וסלט ביצים, לחם שיפון ארוך (שלם)",
+              "kcal": 1050,
+              "proteinG": 48,
+              "carbG": 105,
+              "fatG": 45
+            },
+            {
+              "cat": "main",
+              "name": "חצי סלט קינואה וטופו מצופה, כולל חצי רוטב",
+              "kcal": 460,
+              "proteinG": 18,
+              "carbG": 32,
+              "fatG": 28
+            },
+            {
+              "cat": "side",
+              "name": "מעט אבוקדו (~30 ג׳) בלי לחם",
+              "kcal": 50,
+              "proteinG": 1,
+              "carbG": 3,
+              "fatG": 5
+            },
+            {
+              "cat": "side",
+              "name": "חצי ביצה רכה",
+              "kcal": 38,
+              "proteinG": 3,
+              "carbG": 0,
+              "fatG": 3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות; כריך 900–1,100, חצי סלט 375–500 (רוטב לא צוין — הונח חצי)",
+          "kcalLow": 1350,
+          "kcalHigh": 1700,
+          "kcal": 1598,
+          "proteinG": 70,
+          "carbG": 140,
+          "fatG": 81
         }
       ]
     }
