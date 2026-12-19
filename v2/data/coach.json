@@ -10352,6 +10352,28 @@
           "proteinG": 2,
           "carbG": 16,
           "fatG": 9
+        },
+        {
+          "time": "16:18",
+          "name": "נגרוני",
+          "items": [
+            {
+              "cat": "drink",
+              "name": "נגרוני (ג׳ין, קמפרי, ורמוט ~30 מ״ל כל אחד)",
+              "kcal": 210,
+              "proteinG": 0,
+              "carbG": 14,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "מתכון קלאסי 1:1:1, ~90 מ״ל משקה",
+          "kcalLow": 180,
+          "kcalHigh": 220,
+          "kcal": 210,
+          "proteinG": 0,
+          "carbG": 14,
+          "fatG": 0
         }
       ]
     }
