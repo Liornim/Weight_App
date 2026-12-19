@@ -10404,6 +10404,28 @@
           "proteinG": 62.5,
           "carbG": 55,
           "fatG": 40
+        },
+        {
+          "time": "22:01",
+          "name": "שייק חלבון",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון עוגיות, 41 ג׳ (383/77 ל-100 ג׳, במים)",
+              "kcal": 157,
+              "proteinG": 31.6,
+              "carbG": 2.9,
+              "fatG": 2.1
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית",
+          "kcalLow": 157,
+          "kcalHigh": 157,
+          "kcal": 157,
+          "proteinG": 31.6,
+          "carbG": 2.9,
+          "fatG": 2.1
         }
       ]
     }
