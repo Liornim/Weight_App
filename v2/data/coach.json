@@ -10260,7 +10260,8 @@
     },
     {
       "date": "2026-12-19",
-      "weightKg": 87.0
+      "weightKg": 87.0,
+      "steps": 7588
     }
   ],
   "targets": {
