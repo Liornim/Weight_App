@@ -10411,21 +10411,21 @@
           "items": [
             {
               "cat": "protein",
-              "name": "אבקת חלבון עוגיות, ~16.5 ג׳ (286 מתוך 710 ג׳ שייק מ-41 ג׳ אבקה)",
-              "kcal": 63,
-              "proteinG": 12.7,
-              "carbG": 1.2,
-              "fatG": 0.8
+              "name": "אבקת חלבון עוגיות, ~20.4 ג׳ (354 מתוך 710 ג׳ שייק מ-41 ג׳ אבקה)",
+              "kcal": 78,
+              "proteinG": 15.7,
+              "carbG": 1.4,
+              "fatG": 1.0
             }
           ],
           "basis": "exact",
-          "basisNote": "לפי התווית; שתה 286 ג׳ מתוך 710",
-          "kcalLow": 63,
-          "kcalHigh": 63,
-          "kcal": 63,
-          "proteinG": 12.7,
-          "carbG": 1.2,
-          "fatG": 0.8
+          "basisNote": "לפי התווית; שתה 354 ג׳ מתוך 710",
+          "kcalLow": 78,
+          "kcalHigh": 78,
+          "kcal": 78,
+          "proteinG": 15.7,
+          "carbG": 1.4,
+          "fatG": 1.0
         }
       ]
     }
