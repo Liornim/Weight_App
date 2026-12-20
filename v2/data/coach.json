@@ -10516,6 +10516,36 @@
           "proteinG": 51.2,
           "carbG": 51,
           "fatG": 15.0
+        },
+        {
+          "time": "21:09",
+          "name": "סלט קטן עם ויניגרט",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "סלט ירקות קטן",
+              "kcal": 50,
+              "proteinG": 2,
+              "carbG": 9,
+              "fatG": 0.5
+            },
+            {
+              "cat": "fat",
+              "name": "ויניגרט: כף שמן זית (~14 ג׳), חרדל, כפית דבש",
+              "kcal": 145,
+              "proteinG": 0.2,
+              "carbG": 6.5,
+              "fatG": 14
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "שמן זית כף מדודה; ירקות וכמות דבש (כפית) הערכה",
+          "kcalLow": 170,
+          "kcalHigh": 215,
+          "kcal": 195,
+          "proteinG": 2.2,
+          "carbG": 15.5,
+          "fatG": 14.5
         }
       ],
       "steps": 6945
