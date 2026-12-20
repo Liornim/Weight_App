@@ -10432,7 +10432,46 @@
     {
       "date": "2026-12-20",
       "weightKg": 87.7,
-      "meals": []
+      "meals": [
+        {
+          "time": "12:50",
+          "name": "פסטרמה, PRO ומלפפונים",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "פסטרמה הודו, 4 פרוסות × 22 ג׳ = 88 ג׳ (119/15 ל-100 ג׳)",
+              "kcal": 105,
+              "proteinG": 13.2,
+              "carbG": 7,
+              "fatG": 2.6
+            },
+            {
+              "cat": "protein",
+              "name": "יוגורט PRO 1.5%, 200 ג׳ (גביע, לפי התווית)",
+              "kcal": 140,
+              "proteinG": 20,
+              "carbG": 6.8,
+              "fatG": 3.0
+            },
+            {
+              "cat": "veg",
+              "name": "3 מלפפונים (~270 ג׳)",
+              "kcal": 40,
+              "proteinG": 1.8,
+              "carbG": 8,
+              "fatG": 0.3
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "פסטרמה ו-PRO לפי התווית (משקל פרוסה לפי 16.12); מלפפונים הערכה",
+          "kcalLow": 265,
+          "kcalHigh": 290,
+          "kcal": 285,
+          "proteinG": 35.0,
+          "carbG": 21.8,
+          "fatG": 5.9
+        }
+      ]
     }
   ],
   "targets": {
