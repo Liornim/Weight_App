@@ -10685,6 +10685,28 @@
           "proteinG": 67.2,
           "carbG": 26,
           "fatG": 31
+        },
+        {
+          "time": "19:00",
+          "name": "טעימות: שווארמה בגלייז גוצ׳וג׳אנג",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "שווארמה בגלייז קוריאני, ~10 ג׳ (2 ביסים; 260/31 ל-100 ג׳ מבושל)",
+              "kcal": 26,
+              "proteinG": 3,
+              "carbG": 1,
+              "fatG": 1.2
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "מתכון נשקל; כמות הטעימה הערכה",
+          "kcalLow": 20,
+          "kcalHigh": 40,
+          "kcal": 26,
+          "proteinG": 3,
+          "carbG": 1,
+          "fatG": 1.2
         }
       ],
       "steps": 4970
