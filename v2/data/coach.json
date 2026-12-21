@@ -10753,6 +10753,44 @@
           "proteinG": 55.5,
           "carbG": 22,
           "fatG": 44
+        },
+        {
+          "time": "21:40",
+          "name": "אוסקר ווילד — גינס, חציל, לחם",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "גינס דראפט 4.2%, 2 × 500 מ״ל",
+              "kcal": 380,
+              "proteinG": 3,
+              "carbG": 32,
+              "fatG": 0
+            },
+            {
+              "cat": "veg",
+              "name": "חציל בלאדי (טחינה, שקדים, חומוס, טאבולה כרובית) — 4 ביסים",
+              "kcal": 180,
+              "proteinG": 5,
+              "carbG": 8,
+              "fatG": 15
+            },
+            {
+              "cat": "grains",
+              "name": "לחם מהסל, מעט (~20 ג׳)",
+              "kcal": 55,
+              "proteinG": 2,
+              "carbG": 10,
+              "fatG": 1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גינס ~38/100 מ״ל; ביס חציל ~45 (מנה שלמה ~735); לחם הערכה",
+          "kcalLow": 520,
+          "kcalHigh": 680,
+          "kcal": 615,
+          "proteinG": 10,
+          "carbG": 50,
+          "fatG": 16
         }
       ],
       "steps": 10061
