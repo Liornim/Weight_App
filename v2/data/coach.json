@@ -10707,6 +10707,52 @@
           "proteinG": 3,
           "carbG": 1,
           "fatG": 1.2
+        },
+        {
+          "time": "21:30",
+          "name": "אוסקר ווילד — חרבות פרגית",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "2 שיפודי פרגית (~190 ג׳ מבושל)",
+              "kcal": 400,
+              "proteinG": 50,
+              "carbG": 2,
+              "fatG": 22
+            },
+            {
+              "cat": "veg",
+              "name": "ירקות צלויים עם שמן (קישוא, פלפל, בצל)",
+              "kcal": 180,
+              "proteinG": 3,
+              "carbG": 15,
+              "fatG": 12
+            },
+            {
+              "cat": "snacks",
+              "name": "שקדים פרוסים ~10 ג׳",
+              "kcal": 60,
+              "proteinG": 2,
+              "carbG": 2,
+              "fatG": 5
+            },
+            {
+              "cat": "fat",
+              "name": "סקורדליה ~כף (רוב הקערית נשארה)",
+              "kcal": 55,
+              "proteinG": 0.5,
+              "carbG": 3,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות; הצלחת נגמרה, הסקורדליה כמעט לא נגעה",
+          "kcalLow": 580,
+          "kcalHigh": 760,
+          "kcal": 695,
+          "proteinG": 55.5,
+          "carbG": 22,
+          "fatG": 44
         }
       ],
       "steps": 10061
