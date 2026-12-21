@@ -10642,7 +10642,7 @@
       "meals": [
         {
           "time": "13:19",
-          "name": "צהריים: שווארמה, פלפל ממולא, גפילטע",
+          "name": "צהריים: שווארמה, מילוי פלפל, גפילטע",
           "items": [
             {
               "cat": "meat",
@@ -10659,14 +10659,6 @@
               "proteinG": 21,
               "carbG": 13,
               "fatG": 14
-            },
-            {
-              "cat": "veg",
-              "name": "קליפת פלפל ממולא עם רוטב, 120 ג׳ (נשקל)",
-              "kcal": 40,
-              "proteinG": 1,
-              "carbG": 7,
-              "fatG": 1
             },
             {
               "cat": "meat",
@@ -10687,12 +10679,12 @@
           ],
           "basis": "partial",
           "basisNote": "משקלים נשקלו; צפיפות קלורית הערכה",
-          "kcalLow": 600,
-          "kcalHigh": 730,
-          "kcal": 673,
-          "proteinG": 68.2,
-          "carbG": 33,
-          "fatG": 32
+          "kcalLow": 570,
+          "kcalHigh": 690,
+          "kcal": 633,
+          "proteinG": 67.2,
+          "carbG": 26,
+          "fatG": 31
         }
       ],
       "steps": 4970
