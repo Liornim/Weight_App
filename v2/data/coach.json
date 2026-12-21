@@ -10791,6 +10791,28 @@
           "proteinG": 10,
           "carbG": 50,
           "fatG": 16
+        },
+        {
+          "time": "22:27",
+          "name": "חצי כוס יין",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין, חצי כוס (~75 מ״ל)",
+              "kcal": 65,
+              "proteinG": 0,
+              "carbG": 2,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "כוס ~150 מ״ל ~125 קק״ל",
+          "kcalLow": 55,
+          "kcalHigh": 75,
+          "kcal": 65,
+          "proteinG": 0,
+          "carbG": 2,
+          "fatG": 0
         }
       ],
       "steps": 10061
