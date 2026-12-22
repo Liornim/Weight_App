@@ -11060,16 +11060,24 @@
               "proteinG": 1.5,
               "carbG": 14,
               "fatG": 1.5
+            },
+            {
+              "cat": "veg",
+              "name": "אדממה — עוד 20 תרמילים (~50 ג׳ פולים)",
+              "kcal": 60,
+              "proteinG": 5.5,
+              "carbG": 4,
+              "fatG": 2.5
             }
           ],
           "basis": "estimate",
           "basisNote": "הערכה לפי התפריט (אין ערכים מפורסמים); גודל המנות לא ידוע",
-          "kcalLow": 700,
-          "kcalHigh": 950,
-          "kcal": 845,
-          "proteinG": 53.0,
-          "carbG": 101,
-          "fatG": 21.5
+          "kcalLow": 760,
+          "kcalHigh": 1010,
+          "kcal": 905,
+          "proteinG": 58.5,
+          "carbG": 105,
+          "fatG": 24.0
         }
       ],
       "steps": 7845
