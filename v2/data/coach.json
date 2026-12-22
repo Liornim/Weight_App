@@ -10940,6 +10940,66 @@
           "proteinG": 59.4,
           "carbG": 92,
           "fatG": 22.3
+        },
+        {
+          "time": "21:00",
+          "name": "זוט אלורס: חומוס טריקולור וקרפצ׳יו דג (חצי מכל אחד)",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "חומוס טריקולור (רגיל, סלק, קארי) — חצי מ-3 קערות",
+              "kcal": 400,
+              "proteinG": 12,
+              "carbG": 30,
+              "fatG": 25
+            },
+            {
+              "cat": "grains",
+              "name": "פיתה קטנה — חצי מ-2 מיני פיתות",
+              "kcal": 125,
+              "proteinG": 4,
+              "carbG": 25,
+              "fatG": 1
+            },
+            {
+              "cat": "meat",
+              "name": "קרפצ׳יו דג ים — חצי (בלי הטוסט), כולל שמן זית",
+              "kcal": 180,
+              "proteinG": 10,
+              "carbG": 4,
+              "fatG": 13
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות; מנות לחלוקה, החצי שלי",
+          "kcalLow": 560,
+          "kcalHigh": 820,
+          "kcal": 705,
+          "proteinG": 26,
+          "carbG": 59,
+          "fatG": 39
+        },
+        {
+          "time": "21:00",
+          "name": "גולדסטאר מהחבית, ליטר",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "גולדסטאר מהחבית, ליטר",
+              "kcal": 430,
+              "proteinG": 3,
+              "carbG": 35,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "~43 קק״ל ל-100 מ״ל; המילוי בכוסות לא נמדד",
+          "kcalLow": 390,
+          "kcalHigh": 450,
+          "kcal": 430,
+          "proteinG": 3,
+          "carbG": 35,
+          "fatG": 0
         }
       ],
       "steps": 6913
