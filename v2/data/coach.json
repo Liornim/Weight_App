@@ -11044,15 +11044,23 @@
               "proteinG": 2,
               "carbG": 2,
               "fatG": 0
+            },
+            {
+              "cat": "veg",
+              "name": "ג׳ינג׳ר כבוש (~25 ג׳) + וואסאבי (~5 ג׳)",
+              "kcal": 20,
+              "proteinG": 0,
+              "carbG": 5,
+              "fatG": 0
             }
           ],
           "basis": "estimate",
           "basisNote": "הערכה לפי התפריט (אין ערכים מפורסמים); גודל המנות לא ידוע",
-          "kcalLow": 615,
-          "kcalHigh": 855,
-          "kcal": 750,
+          "kcalLow": 635,
+          "kcalHigh": 875,
+          "kcal": 770,
           "proteinG": 51.5,
-          "carbG": 82,
+          "carbG": 87,
           "fatG": 20
         }
       ],
