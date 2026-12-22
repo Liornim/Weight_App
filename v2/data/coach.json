@@ -11007,9 +11007,9 @@
           "items": [
             {
               "cat": "meat",
-              "name": "סשימי טונה אדומה, מנה (~110 ג׳)",
+              "name": "סשימי טונה אדומה (~6 פרוסות, ~100 ג׳)",
               "kcal": 150,
-              "proteinG": 28,
+              "proteinG": 25,
               "carbG": 0,
               "fatG": 2
             },
@@ -11035,7 +11035,7 @@
           "kcalLow": 450,
           "kcalHigh": 640,
           "kcal": 535,
-          "proteinG": 51.5,
+          "proteinG": 48.5,
           "carbG": 49,
           "fatG": 13
         }
