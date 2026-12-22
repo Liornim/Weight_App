@@ -11000,6 +11000,44 @@
           "proteinG": 3,
           "carbG": 35,
           "fatG": 0
+        },
+        {
+          "time": "23:00",
+          "name": "נאו סושי: סשימי טונה, I/O דניס, חצי אדממה",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "סשימי טונה אדומה, מנה (~110 ג׳)",
+              "kcal": 150,
+              "proteinG": 28,
+              "carbG": 0,
+              "fatG": 2
+            },
+            {
+              "cat": "meat",
+              "name": "I/O דניס, 8 יח׳ (דניס, מלפפון, בטטה, שומשום קלוי)",
+              "kcal": 320,
+              "proteinG": 18,
+              "carbG": 45,
+              "fatG": 8
+            },
+            {
+              "cat": "veg",
+              "name": "אדממה — חצי מנה (~50 ג׳ פולים)",
+              "kcal": 65,
+              "proteinG": 5.5,
+              "carbG": 4,
+              "fatG": 3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה לפי התפריט (אין ערכים מפורסמים); גודל המנות לא ידוע",
+          "kcalLow": 450,
+          "kcalHigh": 640,
+          "kcal": 535,
+          "proteinG": 51.5,
+          "carbG": 49,
+          "fatG": 13
         }
       ],
       "steps": 7211
