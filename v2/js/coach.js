@@ -2245,9 +2245,9 @@
 
   /** כמה מדויק כל רישום: נמדד, חלקי, או הערכה */
   var BASIS = {
-    exact: { label: 'מדויק', hint: 'שקילה או תווית' },
-    partial: { label: 'חלקי', hint: 'חלק נמדד, חלק הערכה' },
-    estimate: { label: 'הערכה', hint: 'הערכה שלי, בלי מדידה' }
+    exact: { label: 'מדויק', hint: 'טעות אפשרית עד ±5%', range: '±5%' },
+    partial: { label: 'חלקי', hint: 'טעות אפשרית ±5–15%', range: '±5–15%' },
+    estimate: { label: 'הערכה', hint: 'טעות אפשרית מעל ±15%', range: '>±15%' }
   };
 
   function basisOf(rows) {
@@ -2286,7 +2286,7 @@
     var n1 = function (v) { return typeof v !== 'number' ? '—' : (Math.round(v * 10) % 10 === 0 ? root.Fmt.n(v, 0) : root.Fmt.n(v, 1)); };
     var all = basisOf(rows);
     var overall = all.total ? P.card('כמה מזה נמדד', 'כל התקופה, לפי קק״ל', basisBar(all) +
-      P.hint('מדויק = שקילה או תווית. חלקי = חלק נמדד וחלק הערכה. הערכה = בלי מדידה, מעוגל למעלה.')) : '';
+      P.hint('הבסיס נקבע לפי כמה המספר יכול לטעות: מדויק = עד ±5% · חלקי = ±5–15% · הערכה = מעל ±15% (מעוגל למעלה). ליד כל ארוחה: הטווח הסביר שלה והסטייה באחוזים.')) : '';
     return P.section('ארוחות', overall + rows.map(function (row) {
       var list = Array.isArray(row.meals) ? row.meals : [];
       var sum = function (key) {
@@ -2306,7 +2306,7 @@
         return '<li class="meals__item">' +
           '<div class="meals__top"><span class="meals__time">' + P.esc(m.time || '') + '</span>' +
             '<span class="meals__kcal">' + n(m.kcal) + ' קק״ל' +
-              (function () { var r = mealRange(m); return r[0] !== r[1] ? '<small class="meals__range" dir="ltr">' + n(r[0]) + '–' + n(r[1]) + '</small>' : ''; })() +
+              (function () { var r = mealRange(m); if (r[0] === r[1]) return ''; var k = typeof m.kcal === 'number' && m.kcal ? m.kcal : (r[0] + r[1]) / 2; var pct = Math.round(Math.max(k - r[0], r[1] - k) / k * 100); return '<small class="meals__range" dir="ltr">' + n(r[0]) + '–' + n(r[1]) + ' · ±' + pct + '%</small>'; })() +
             '</span></div>' +
           '<div class="meals__name">' + P.esc(m.name || '') + '</div>' +
           '<div class="meals__macro">חלבון ' + n1(m.proteinG) + ' · פחמימות ' + n1(m.carbG) +
