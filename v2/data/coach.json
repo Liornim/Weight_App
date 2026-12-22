@@ -11036,15 +11036,23 @@
               "proteinG": 3,
               "carbG": 14,
               "fatG": 8
+            },
+            {
+              "cat": "snacks",
+              "name": "רוטב סויה Yamasa ~40 מ״ל (נספג בסושי)",
+              "kcal": 15,
+              "proteinG": 2,
+              "carbG": 2,
+              "fatG": 0
             }
           ],
           "basis": "estimate",
           "basisNote": "הערכה לפי התפריט (אין ערכים מפורסמים); גודל המנות לא ידוע",
-          "kcalLow": 600,
-          "kcalHigh": 840,
-          "kcal": 735,
-          "proteinG": 49.5,
-          "carbG": 80,
+          "kcalLow": 615,
+          "kcalHigh": 855,
+          "kcal": 750,
+          "proteinG": 51.5,
+          "carbG": 82,
           "fatG": 20
         }
       ],
