@@ -11192,6 +11192,44 @@
           "proteinG": 2.2,
           "carbG": 21,
           "fatG": 0.3
+        },
+        {
+          "time": "18:39",
+          "name": "נשנוש: סלמון נא ורבע קונוס",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "סלמון נא, 3 קוביות (~55 ג׳, ~208/20 ל-100 ג׳)",
+              "kcal": 115,
+              "proteinG": 11,
+              "carbG": 0,
+              "fatG": 7.5
+            },
+            {
+              "cat": "grains",
+              "name": "רבע קונוס סושי עם סלמון (~15 ג׳ אורז, ~8 ג׳ סלמון, נורי)",
+              "kcal": 50,
+              "proteinG": 2,
+              "carbG": 7,
+              "fatG": 1.5
+            },
+            {
+              "cat": "snacks",
+              "name": "טיפה סויה (~5 מ״ל, ~280 מ״ג נתרן)",
+              "kcal": 3,
+              "proteinG": 0.3,
+              "carbG": 0.3,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גודל הקוביות והקונוס לפי תמונה, לא נשקלו",
+          "kcalLow": 130,
+          "kcalHigh": 210,
+          "kcal": 168,
+          "proteinG": 13.3,
+          "carbG": 7.3,
+          "fatG": 9.0
         }
       ],
       "weighTime": "08:16",
