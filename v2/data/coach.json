@@ -11162,6 +11162,36 @@
           "proteinG": 60.2,
           "carbG": 79,
           "fatG": 18.4
+        },
+        {
+          "time": "18:15",
+          "name": "נשנוש: אצבעות בטטה ומלפפון",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "5 אצבעות בטטה קטנות בנינג׳ה (~75 ג׳ אחרי צלייה, בלי שמן)",
+              "kcal": 80,
+              "proteinG": 1.5,
+              "carbG": 18,
+              "fatG": 0.2
+            },
+            {
+              "cat": "veg",
+              "name": "5 אצבעות מלפפון (~100 ג׳)",
+              "kcal": 15,
+              "proteinG": 0.7,
+              "carbG": 3,
+              "fatG": 0.1
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "גודל האצבעות לא נשקל; הנחה: בלי שמן",
+          "kcalLow": 65,
+          "kcalHigh": 125,
+          "kcal": 95,
+          "proteinG": 2.2,
+          "carbG": 21,
+          "fatG": 0.3
         }
       ],
       "weighTime": "08:16",
