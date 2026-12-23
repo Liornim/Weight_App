@@ -11086,7 +11086,46 @@
       "date": "2026-12-23",
       "weightKg": 88.1,
       "steps": 0,
-      "meals": [],
+      "meals": [
+        {
+          "time": "11:15",
+          "name": "בוקר בעבודה: PRO, פסטרמה ומלפפונים",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "יוגורט PRO טבעי 0%, גביע 200 ג׳ (לפי התווית)",
+              "kcal": 116,
+              "proteinG": 21,
+              "carbG": 6.7,
+              "fatG": 0
+            },
+            {
+              "cat": "meat",
+              "name": "פסטרמה הודו סוגלובק, 4 פרוסות × 22 ג׳ = 88 ג׳ (119/15 ל-100 ג׳)",
+              "kcal": 105,
+              "proteinG": 13.2,
+              "carbG": 7,
+              "fatG": 2.6
+            },
+            {
+              "cat": "veg",
+              "name": "3 מלפפונים (~270 ג׳)",
+              "kcal": 40,
+              "proteinG": 1.8,
+              "carbG": 8,
+              "fatG": 0.3
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "יוגורט ופסטרמה לפי תווית; מלפפונים הערכה קטנה",
+          "kcalLow": 250,
+          "kcalHigh": 275,
+          "kcal": 261,
+          "proteinG": 36.0,
+          "carbG": 21.7,
+          "fatG": 2.9
+        }
+      ],
       "weighTime": "08:16",
       "measurements": {
         "waistNavelCm": 101,
