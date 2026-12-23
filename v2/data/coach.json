@@ -11093,11 +11093,11 @@
           "items": [
             {
               "cat": "dairy",
-              "name": "יוגורט PRO טבעי 0%, גביע 200 ג׳ (לפי התווית)",
-              "kcal": 116,
-              "proteinG": 21,
-              "carbG": 6.7,
-              "fatG": 0
+              "name": "יוגורט PRO טבעי 1.5%, גביע 200 ג׳ (לפי התווית: 140 קק״ל, 20 ג׳ חלבון, 69 מ״ג נתרן)",
+              "kcal": 140,
+              "proteinG": 20,
+              "carbG": 6.8,
+              "fatG": 3
             },
             {
               "cat": "meat",
@@ -11118,12 +11118,12 @@
           ],
           "basis": "exact",
           "basisNote": "יוגורט ופסטרמה לפי תווית; מלפפונים הערכה קטנה",
-          "kcalLow": 250,
-          "kcalHigh": 275,
-          "kcal": 261,
-          "proteinG": 36.0,
-          "carbG": 21.7,
-          "fatG": 2.9
+          "kcalLow": 275,
+          "kcalHigh": 300,
+          "kcal": 285,
+          "proteinG": 35.0,
+          "carbG": 21.8,
+          "fatG": 5.9
         }
       ],
       "weighTime": "08:16",
