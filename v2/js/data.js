@@ -130,10 +130,9 @@
       return '<tr' + (partial ? ' class="within-noise"' : '') + '>' +
         '<td class="date-cell">' + P.esc(Dates.short(e.date)) +
           (pending ? '<span class="sub">פתוח</span>' : '') + '</td>' +
-        cell(e.weightKg, 1) + cell(e.bodyFatKg, 1) + cell(e.muscleKg, 1) +
-        cell(e.waterKg, 1) +
+        cell(e.weightKg, 1) +
         cell(e.kcal, 0) + cell(e.proteinG, 0) + cell(e.carbG, 0) +
-        cell(e.fatG, 0) + cell(e.fiberG, 0) + cell(e.steps, 0) +
+        cell(e.fatG, 0) + cell(e.steps, 0) +
       '</tr>';
     }).join('');
 
@@ -144,8 +143,7 @@
 
     return P.card('כל הימים', 'מהחדש לישן, בלי עיבוד',
       P.table(
-        ['תאריך', 'משקל', 'שומן', 'שריר', 'נוזלים',
-          'קלוריות', 'חלבון', 'פחמ׳', 'שומן', 'סיבים', 'צעדים'],
+        ['תאריך', 'משקל', 'קלוריות', 'חלבון', 'פחמ׳', 'שומן', 'צעדים'],
         [rows],
         { hint: '"פתוח" הוא היום שנשקלת בו הבוקר ושהאוכל שלו ייכנס מחר — ' +
           'זה המצב הרגיל ולא חוסר. שורה בהירה היא יום ישן שבאמת חסר בו ' +
