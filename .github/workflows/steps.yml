@@ -1,0 +1,33 @@
+# Every hour: copy steps from the hc-steps Worker into v2/data/coach.json (tools/pull_steps.py).
+name: steps
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: steps
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull steps
+        run: python3 tools/pull_steps.py
+      - name: Commit
+        run: |
+          git diff --quiet v2/data/coach.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "צעדים אוטומטיים (Health Connect)"
+          ok=0; for i in 1 2 3 4 5; do
+            git pull --rebase -q || { git rebase --abort; git checkout -q -- .; git pull -q; python3 tools/pull_steps.py; git commit -qam "צעדים אוטומטיים (Health Connect)" || true; }
+            git push -q && ok=1 && break; sleep 7; done
+          [ $ok = 1 ]
