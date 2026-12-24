@@ -11383,6 +11383,52 @@
           "proteinG": 27.5,
           "carbG": 7,
           "fatG": 2
+        },
+        {
+          "time": "20:43",
+          "name": "קיסו: חצי ביבימבאפ (קערת אבן, בוטנים)",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "אורז מהביבימבאפ (~150 ג׳) עם שמן שומשום ורוטב",
+              "kcal": 330,
+              "proteinG": 4,
+              "carbG": 48,
+              "fatG": 12
+            },
+            {
+              "cat": "fat",
+              "name": "בוטנים (~18 ג׳)",
+              "kcal": 100,
+              "proteinG": 4.5,
+              "carbG": 3,
+              "fatG": 8.5
+            },
+            {
+              "cat": "protein",
+              "name": "חצי ביצת עין",
+              "kcal": 45,
+              "proteinG": 3,
+              "carbG": 0,
+              "fatG": 3.5
+            },
+            {
+              "cat": "veg",
+              "name": "פטריות שיטאקי, נבטים, מלפפון, קוביות דלעת",
+              "kcal": 75,
+              "proteinG": 3,
+              "carbG": 12,
+              "fatG": 2
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "חצי מנה בצלחת לפי תמונה; קערה מלאה מוערכת ~1,050",
+          "kcalLow": 450,
+          "kcalHigh": 650,
+          "kcal": 550,
+          "proteinG": 14.5,
+          "carbG": 63,
+          "fatG": 26.0
         }
       ],
       "weightKg": 87.0,
