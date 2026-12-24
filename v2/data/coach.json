@@ -11459,6 +11459,28 @@
           "proteinG": 6.5,
           "carbG": 13,
           "fatG": 4.5
+        },
+        {
+          "time": "22:05",
+          "name": "קיסו: יין אדום 450 מ״ל",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין אדום 450 מ״ל",
+              "kcal": 390,
+              "proteinG": 0,
+              "carbG": 12,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "כמות לפי דיווח (מעוגל למעלה); ~85–95 קק״ל ל-100 מ״ל",
+          "kcalLow": 360,
+          "kcalHigh": 430,
+          "kcal": 390,
+          "proteinG": 0,
+          "carbG": 12,
+          "fatG": 0
         }
       ],
       "weightKg": 87.0,
