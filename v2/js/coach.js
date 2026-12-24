@@ -30,7 +30,7 @@
     var timer = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 6000); });
     var req = root.fetch(STEPS_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return j && j.days && typeof j.days === 'object' ? j.days : null; })
+      .then(function (j) { return j && j.days && typeof j.days === 'object' ? j : null; })
       .catch(function () { return null; });
     return Promise.race([req, timer]);
   }
@@ -215,11 +215,17 @@
         return response.json();
       })
       .then(function (data) {
-        return stepsP.then(function (days) { return mergeSteps(data, days); });
+        return stepsP.then(function (j) {
+          mergeSteps(data, j && j.days);
+          if (j && j.updated) data.__stepsAt = j.updated;
+          return data;
+        });
       })
       .then(function (data) {
         var state = read();
-        var applied = apply(data, state);
+        var stepsMoved = false;
+        if (data.__stepsAt && data.__stepsAt !== state.stepsAt) { state.stepsAt = data.__stepsAt; stepsMoved = true; }
+        var applied = apply(data, state) || stepsMoved;
         state.loadedAt = Date.now();
         write(state);
         if (applied) refresh();
@@ -2483,6 +2489,20 @@
         (G.no.length ? ' · לא אפשרי מחר: ' + G.no.join(', ') + ' ימים' : '') + '</div><div class="today__left">');
   }
 
+  /** בדף הראשי: הצעדים של היום ומתי הגיעו לאחרונה מהטלפון (Health Connect -> hc-steps) */
+  function stepsLine(row, state) {
+    var steps = typeof row.steps === 'number' ? row.steps : null;
+    var at = state.stepsAt ? new Date(state.stepsAt) : null;
+    var when = '';
+    if (at && !isNaN(at)) {
+      var mins = Math.round((Date.now() - at.getTime()) / 60000);
+      when = 'עודכן מהטלפון ב-' + clock(at) + (mins >= 0 && mins < 600 ? ' (לפני ' + (mins < 1 ? 'פחות מדקה' : mins + ' דק׳') + ')' : '');
+    }
+    return '<div class="today__steps" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:4px 0 10px">' +
+      '<span><b style="font-size:1.25em">' + (steps === null ? '—' : root.Fmt.n(steps, 0)) + '</b> צעדים</span>' +
+      '<span style="opacity:.7;font-size:.85em">' + P.esc(when || 'עוד לא הגיעו צעדים מהטלפון') + '</span></div>';
+  }
+
   function today() {
     var state = read();
     var rows = state.rows || [];
@@ -2497,6 +2517,7 @@
       '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
         ' <small style="font-weight:400;opacity:.7">· ' + closedDays + ' ימים סגורים' + halvesText(rows) + '</small></h2>' +
         '<span class="today__stamp" data-coach-stamp>' + P.esc(stampText(state)) + '</span></div>' +
+      stepsLine(row, state) +
       gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false) +
       greenBlock(state, row) +
       breakEvenBlock(row, rows, state.balance) +
