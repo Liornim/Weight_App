@@ -11429,6 +11429,36 @@
           "proteinG": 9.5,
           "carbG": 38.5,
           "fatG": 14.5
+        },
+        {
+          "time": "20:52",
+          "name": "קיסו: ביבימבאפ — מנה שנייה",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "ביבימבאפ מנה שנייה (~1.5 כפות גדולות, ~60 ג׳): אורז, שמן שומשום, רוטב",
+              "kcal": 85,
+              "proteinG": 1.5,
+              "carbG": 13,
+              "fatG": 3
+            },
+            {
+              "cat": "meat",
+              "name": "חתיכות עוף (כנראה, ~20 ג׳)",
+              "kcal": 35,
+              "proteinG": 5,
+              "carbG": 0,
+              "fatG": 1.5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי תמונה, ~1.5 כפות גדולות; עוף לא מאושר",
+          "kcalLow": 90,
+          "kcalHigh": 160,
+          "kcal": 120,
+          "proteinG": 6.5,
+          "carbG": 13,
+          "fatG": 4.5
         }
       ],
       "weightKg": 87.0,
