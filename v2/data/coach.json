@@ -11390,23 +11390,23 @@
           "items": [
             {
               "cat": "grains",
-              "name": "אורז מהביבימבאפ (~150 ג׳) עם שמן שומשום ורוטב",
-              "kcal": 330,
-              "proteinG": 4,
-              "carbG": 48,
-              "fatG": 12
+              "name": "אורז מהביבימבאפ עם שמן שומשום ורוטב (~4 כפות גדולות, ~150 ג׳ תערובת)",
+              "kcal": 190,
+              "proteinG": 3,
+              "carbG": 30,
+              "fatG": 6
             },
             {
               "cat": "fat",
-              "name": "בוטנים (~18 ג׳)",
-              "kcal": 100,
-              "proteinG": 4.5,
-              "carbG": 3,
-              "fatG": 8.5
+              "name": "בוטנים (~8 ג׳)",
+              "kcal": 45,
+              "proteinG": 2,
+              "carbG": 1.5,
+              "fatG": 4
             },
             {
               "cat": "protein",
-              "name": "חצי ביצת עין",
+              "name": "חתיכת ביצת עין (~חצי)",
               "kcal": 45,
               "proteinG": 3,
               "carbG": 0,
@@ -11415,20 +11415,20 @@
             {
               "cat": "veg",
               "name": "פטריות שיטאקי, נבטים, מלפפון, קוביות דלעת",
-              "kcal": 75,
-              "proteinG": 3,
-              "carbG": 12,
-              "fatG": 2
+              "kcal": 40,
+              "proteinG": 1.5,
+              "carbG": 7,
+              "fatG": 1
             }
           ],
           "basis": "estimate",
-          "basisNote": "לפי תמונת הצלחת (לא חצי קערה); הערכה",
-          "kcalLow": 450,
-          "kcalHigh": 650,
-          "kcal": 550,
-          "proteinG": 14.5,
-          "carbG": 63,
-          "fatG": 26.0
+          "basisNote": "4 כפות גדולות מהקערה, לפי תמונה; קערה מלאה מוערכת ~1,050 (~800–900 ג׳, ~125 קק״ל ל-100 ג׳)",
+          "kcalLow": 250,
+          "kcalHigh": 400,
+          "kcal": 320,
+          "proteinG": 9.5,
+          "carbG": 38.5,
+          "fatG": 14.5
         }
       ],
       "weightKg": 87.0,
