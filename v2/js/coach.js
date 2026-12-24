@@ -21,6 +21,32 @@
 
   var KEY = 'metricsLab.coach';
   var URL_PATH = 'data/coach.json';
+  // צעדים אוטומטיים: Samsung Health -> Health Connect -> אפליקציית Webhook -> ה-Worker hc-steps.
+  // הדף לוקח מכאן את הצעדים של כל יום כשהם גבוהים ממה שרשום בקובץ. נפילה כאן לא עוצרת כלום.
+  var STEPS_URL = 'https://hc-steps.noamharelnim.workers.dev/steps';
+
+  function fetchSteps() {
+    if (!root.fetch) return Promise.resolve(null);
+    var timer = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 6000); });
+    var req = root.fetch(STEPS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.days && typeof j.days === 'object' ? j.days : null; })
+      .catch(function () { return null; });
+    return Promise.race([req, timer]);
+  }
+
+  /** צעדים מה-Worker נכנסים רק לימים שכבר יש להם שורה, ורק כשהם גבוהים ממה שרשום */
+  function mergeSteps(data, days) {
+    if (!days || !data || !Array.isArray(data.entries)) return data;
+    data.entries.forEach(function (e) {
+      var v = e && days[e.date];
+      if (typeof v === 'number' && isFinite(v) && v > (typeof e.steps === 'number' ? e.steps : -1)) {
+        e.steps = Math.round(v);
+        e.stepsAuto = true;
+      }
+    });
+    return data;
+  }
   var POLL_MS = 120000;
 
   var GROUPS = {
@@ -182,10 +208,14 @@
     if (busy || !root.fetch) return Promise.resolve(false);
     busy = true;
 
+    var stepsP = fetchSteps();
     return root.fetch(URL_PATH + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('coach ' + response.status);
         return response.json();
+      })
+      .then(function (data) {
+        return stepsP.then(function (days) { return mergeSteps(data, days); });
       })
       .then(function (data) {
         var state = read();
