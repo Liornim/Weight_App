@@ -11353,6 +11353,36 @@
           "proteinG": 88.6,
           "carbG": 12.3,
           "fatG": 4.1
+        },
+        {
+          "time": "20:31",
+          "name": "קיסו: סשימי טונה",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "סשימי טונה, 5 פרוסות רחבות (~120 ג׳)",
+              "kcal": 150,
+              "proteinG": 27,
+              "carbG": 0,
+              "fatG": 2
+            },
+            {
+              "cat": "veg",
+              "name": "קישוט: סלק, גזר וצנון בחוטים (~40 ג׳) + ג׳ינג׳ר כבוש ווואסאבי",
+              "kcal": 30,
+              "proteinG": 0.5,
+              "carbG": 7,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל הדג לפי תמונה, לא נשקל",
+          "kcalLow": 140,
+          "kcalHigh": 215,
+          "kcal": 180,
+          "proteinG": 27.5,
+          "carbG": 7,
+          "fatG": 2
         }
       ],
       "weightKg": 87.0,
