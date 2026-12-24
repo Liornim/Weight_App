@@ -11334,25 +11334,25 @@
         },
         {
           "time": "19:30",
-          "name": "שייק חלבון עוגיות 80 ג׳",
+          "name": "שייק חלבון עוגיות 115 ג׳",
           "items": [
             {
               "cat": "protein",
-              "name": "אבקת חלבון עוגיות, 80 ג׳ במים (383/77 ל-100 ג׳)",
-              "kcal": 306,
-              "proteinG": 61.6,
-              "carbG": 8.6,
-              "fatG": 2.9
+              "name": "אבקת חלבון עוגיות, 115 ג׳ במים (נשקל; 383/77 ל-100 ג׳)",
+              "kcal": 440,
+              "proteinG": 88.6,
+              "carbG": 12.3,
+              "fatG": 4.1
             }
           ],
           "basis": "exact",
-          "basisNote": "לפי התווית",
-          "kcalLow": 300,
-          "kcalHigh": 312,
-          "kcal": 306,
-          "proteinG": 61.6,
-          "carbG": 8.6,
-          "fatG": 2.9
+          "basisNote": "נשקל, לפי התווית",
+          "kcalLow": 432,
+          "kcalHigh": 448,
+          "kcal": 440,
+          "proteinG": 88.6,
+          "carbG": 12.3,
+          "fatG": 4.1
         }
       ],
       "weightKg": 87.0,
