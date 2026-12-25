@@ -11622,6 +11622,28 @@
           "proteinG": 53.9,
           "carbG": 6.3,
           "fatG": 4.1
+        },
+        {
+          "time": "20:06",
+          "name": "סשימי סלמון 143 ג׳",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "סשימי סלמון 143 ג׳",
+              "kcal": 297,
+              "proteinG": 28.6,
+              "carbG": 0,
+              "fatG": 19.3
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; ~208 קק״ל / 20 ג׳ חלבון ל-100 ג׳ סלמון מגודל נא",
+          "kcalLow": 260,
+          "kcalHigh": 310,
+          "kcal": 297,
+          "proteinG": 28.6,
+          "carbG": 0,
+          "fatG": 19.3
         }
       ],
       "weighTime": "08:21",
