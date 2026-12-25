@@ -582,6 +582,7 @@
    */
   var TABS = [
     { value: 'home', label: 'ראשי' },
+    { value: 'progress', label: 'התקדמות' },
     { value: 'kpi', label: 'מדדים' },
     { value: 'comp', label: 'פיצויים' },
     { value: 'weight', label: 'משקל' },
@@ -632,6 +633,7 @@
       : state.tab === 'groups' ? root.Coach.groups()
       : state.tab === 'macros' ? root.Coach.macros()
       : state.tab === 'split' ? root.Coach.split()
+      : state.tab === 'progress' ? root.Coach.progressTab()
       : state.tab === 'kpi' ? root.Coach.kpi()
       : state.tab === 'trend' ? root.Coach.trend()
       : state.tab === 'score' ? root.Coach.scorecard()
