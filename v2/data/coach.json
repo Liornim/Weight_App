@@ -11659,37 +11659,37 @@
             },
             {
               "cat": "veg",
-              "name": "סויה ~15 מ״ל",
-              "kcal": 8,
-              "proteinG": 1,
-              "carbG": 1,
+              "name": "סויה ~30 מ״ל",
+              "kcal": 16,
+              "proteinG": 2,
+              "carbG": 2,
               "fatG": 0
             },
             {
               "cat": "veg",
-              "name": "וואסבי ~5 ג׳",
-              "kcal": 10,
-              "proteinG": 0,
-              "carbG": 2,
-              "fatG": 0.3
+              "name": "וואסבי ~10 ג׳",
+              "kcal": 20,
+              "proteinG": 0.3,
+              "carbG": 4,
+              "fatG": 0.6
             },
             {
               "cat": "veg",
-              "name": "ג׳ינג׳ר כבוש ~15 ג׳",
-              "kcal": 10,
+              "name": "ג׳ינג׳ר כבוש ~30 ג׳",
+              "kcal": 20,
               "proteinG": 0,
-              "carbG": 2.5,
+              "carbG": 5,
               "fatG": 0
             }
           ],
           "basis": "partial",
-          "basisNote": "משקל מדויק (כולל מעט סויה בצלחת); ~150 קק״ל ל-100 ג׳ I/O",
+          "basisNote": "סושי: משקל מדויק; רטבים לפי הערכתו (יותר מכף מכל אחד)",
           "kcalLow": 115,
-          "kcalHigh": 170,
-          "kcal": 153,
-          "proteinG": 5.5,
-          "carbG": 26.5,
-          "fatG": 2.8
+          "kcalHigh": 200,
+          "kcal": 181,
+          "proteinG": 6.8,
+          "carbG": 32,
+          "fatG": 3.1
         }
       ],
       "weighTime": "08:21",
