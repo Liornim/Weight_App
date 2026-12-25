@@ -11521,25 +11521,33 @@
         },
         {
           "time": "14:38",
-          "name": "מרק ירקות 54 ג׳",
+          "name": "מרק ירקות: 54 ג׳ ציר + 75 ג׳ ירקות",
           "items": [
             {
               "cat": "veg",
-              "name": "מרק ירקות (ירקות וציר) 54 ג׳",
-              "kcal": 28,
-              "proteinG": 1,
-              "carbG": 5,
+              "name": "ציר מרק ירקות 54 ג׳",
+              "kcal": 10,
+              "proteinG": 0.3,
+              "carbG": 1.5,
               "fatG": 0.3
+            },
+            {
+              "cat": "veg",
+              "name": "ירקות מהמרק 75 ג׳ (גזר, תפו״א, חומוס, תירס)",
+              "kcal": 48,
+              "proteinG": 2,
+              "carbG": 10,
+              "fatG": 0.4
             }
           ],
-          "basis": "estimate",
-          "basisNote": "משקל מדויק; צפיפות משוערת בין ציר לירקות",
-          "kcalLow": 18,
-          "kcalHigh": 38,
-          "kcal": 28,
-          "proteinG": 1,
-          "carbG": 5,
-          "fatG": 0.3
+          "basis": "partial",
+          "basisNote": "משקלים מדויקים; ערך לגרם משוער כמו בצהריים",
+          "kcalLow": 45,
+          "kcalHigh": 75,
+          "kcal": 58,
+          "proteinG": 2.3,
+          "carbG": 11.5,
+          "fatG": 0.7
         }
       ],
       "weighTime": "08:21",
