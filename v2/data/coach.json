@@ -11750,6 +11750,30 @@
           "proteinG": 10.8,
           "carbG": 5.8,
           "fatG": 2.2
+        },
+        {
+          "time": "21:35",
+          "name": "מאפה שטוח (עלה) 40 ג׳",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "מאפה שטוח שיבולת שועל, חיטה ועדשים, עלה 40 ג׳",
+              "kcal": 115,
+              "proteinG": 6.1,
+              "carbG": 16,
+              "fatG": 2.4,
+              "fiberG": 2.1
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "תווית ליחידה של 40 ג׳: 115 קק״ל, 6.1 ג׳ חלבון, 208 מ״ג נתרן",
+          "kcalLow": 112,
+          "kcalHigh": 118,
+          "kcal": 115,
+          "proteinG": 6.1,
+          "carbG": 16,
+          "fatG": 2.4,
+          "fiberG": 2.1
         }
       ],
       "weighTime": "08:21",
