@@ -11485,6 +11485,12 @@
       ],
       "weightKg": 87.0,
       "weighTime": "07:49"
+    },
+    {
+      "date": "2026-12-25",
+      "meals": [],
+      "weight": 87.0,
+      "weighTime": "08:21"
     }
   ],
   "targets": {
