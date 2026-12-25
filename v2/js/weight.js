@@ -323,14 +323,17 @@
         '<td class="n num">' + P.delta(ch === null ? null : ch / n * 7, 2, 'down') + '</td></tr>');
       var fc = withChange(fwd);
       var open = fc.length && fc[0].partial ? fc[0] : null;
-      var lastClosed = fc.filter(function (x) { return !x.partial && x.change !== null; })[0] || null;
       var left = open ? Dates.diffDays ? Dates.diffDays(date, open.planEnd) : Math.round((Date.parse(open.planEnd) - Date.parse(date)) / 864e5) : 0;
       var sgn = function (v) { return v === null || v === undefined ? '—' : (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Fmt.n(Math.abs(v), 2); };
       var leftTxt = open ? (left === 1 ? 'נשאר יום אחד' : 'נשארו ' + left + ' ימים') + ' לסגירה' : 'החלון סגור';
       var pct = open ? Math.round((n - left) / n * 100) : 100;
       var pctCls = pct >= 90 ? 'hi' : pct >= 50 ? 'mid' : 'lo';
-      var stats = (open ? 'שינוי נוכחי <span class="ltrn">' + sgn(open.change) + '</span> · ' : '') +
-        'שינוי אחרון <span class="ltrn">' + sgn(lastClosed ? lastClosed.change : null) + '</span>';
+      // 3 שינויים: הנוכחי (החלון הפתוח, או זה שנסגר אחרון) ושניים לפניו
+      var chs = fc.filter(function (x) { return x.change !== null; }).slice(0, 3);
+      var names = ['נוכחי', 'קודם', 'לפניו'];
+      var stats = chs.length ? chs.map(function (x, i) {
+        return names[i] + ' <span class="ltrn">' + sgn(x.change) + '</span>';
+      }).join(' · ') : 'שינוי —';
       folds.push('<details class="fold avg-fold ' + (open ? 'avg-fold--open' : 'avg-fold--closed') + '"><summary><span class="avg-fold__t">' +
         '<span class="avg-fold__h"><b>' + n + ' ימים</b> <span class="avg-fold__left">· ' + leftTxt + '</span> <span class="avg-pct avg-pct--' + pctCls + '">' + pct + '%</span></span>' +
         '<span class="avg-bar"><span class="avg-bar__f avg-pct--' + pctCls + '" style="width:' + pct + '%"></span></span><span class="avg-fold__s">' + stats + '</span></span></summary><div class="body">' +
