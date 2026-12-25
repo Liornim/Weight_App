@@ -11518,6 +11518,28 @@
           "proteinG": 4.1,
           "carbG": 8,
           "fatG": 2.3
+        },
+        {
+          "time": "14:38",
+          "name": "מרק ירקות 54 ג׳",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "מרק ירקות (ירקות וציר) 54 ג׳",
+              "kcal": 28,
+              "proteinG": 1,
+              "carbG": 5,
+              "fatG": 0.3
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "משקל מדויק; צפיפות משוערת בין ציר לירקות",
+          "kcalLow": 18,
+          "kcalHigh": 38,
+          "kcal": 28,
+          "proteinG": 1,
+          "carbG": 5,
+          "fatG": 0.3
         }
       ],
       "weighTime": "08:21",
