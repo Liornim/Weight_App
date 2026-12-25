@@ -1397,7 +1397,8 @@
     var dtxt = function (v) { return v < 0 ? 'עודף ' + root.Fmt.n(-v, 0) : n0(v); };
     var sg = function (v) { return (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + root.Fmt.n(Math.abs(v), 2); };
     var lines = [], H0 = null, good = 0, cnt = 0;
-    for (var i = 0; i < 14; i++) {
+    var nRoll = Math.min(W, closed.length ? t - dn(closed[0].date) : 0);
+    for (var i = 0; i < nRoll; i++) {
       var day = new Date((Math.round(Date.parse(todayIso) / 864e5) - i) * 864e5).toISOString().slice(0, 10);
       var H = halvesOf(rows, day);
       if (!H) continue;
@@ -2967,7 +2968,7 @@
    * קצב ירידה ותאריך הגעה ליעד (מגמה של 14 ו-28 ימים וממוצע 7 מול 7), אחוז ימים ביעד ב-14 הימים האחרונים,
    * סוף שבוע (שישי-שבת) מול ימי חול, מאזן ממוצע מתגלגל של 7 ימים, ואמינות הנתונים.
    */
-  function progressOf(rows, cfg, todayIso, goalKg) {
+  function progressOf(rows, cfg, todayIso, goalKg, win) {
     var dn = function (iso) { return Math.round(Date.parse(iso) / 864e5); };
     var iso = function (d) { return new Date(d * 864e5).toISOString().slice(0, 10); };
     var t = dn(todayIso);
@@ -2988,8 +2989,8 @@
       return p.length ? p.reduce(function (s, x) { return s + x.w; }, 0) / p.length : null;
     };
     var a7 = avg(0, 7), p7 = avg(7, 14);
-    var s14 = slope(14), s28 = slope(28);
-    var rates = [s14 && s14.perWeek, s28 && s28.perWeek, a7 !== null && p7 !== null ? a7 - p7 : null].filter(function (v) { return typeof v === 'number'; });
+    var s14 = slope(14), s28 = slope(28), sAll = slope(100000);
+    var rates = [s14 && s14.perWeek, s28 && s28.perWeek, sAll && sAll.perWeek, a7 !== null && p7 !== null ? a7 - p7 : null].filter(function (v) { return typeof v === 'number'; });
     var nowKg = a7 !== null ? a7 : (s14 ? s14.now : null);
     var eta = null;
     if (nowKg !== null && typeof goalKg === 'number') {
@@ -3003,7 +3004,8 @@
     }
     var closed = rows.filter(function (r) { return r.date < todayIso && typeof r.kcal === 'number' && typeof r.steps === 'number'; });
     var bal = function (r) { return cfg.baseBurn + r.steps * cfg.kcalPerStep - r.kcal; };
-    var last14 = closed.filter(function (r) { return dn(r.date) >= t - 14; });
+    var W = win === 'all' ? 100000 : (Number(win) || 28);
+    var last14 = closed.filter(function (r) { return dn(r.date) >= t - W; });
     var pt = (cfgTargets().proteinG) || 150, st = (cfgTargets().stepsGoal) || 10000;
     var hit = { def: 0, prot: 0, steps: 0, all: 0, n: last14.length };
     last14.forEach(function (r) {
@@ -3015,7 +3017,7 @@
       if (!list.length) return null;
       return { n: list.length, bal: list.reduce(function (a, r) { return a + bal(r); }, 0) / list.length, kcal: list.reduce(function (a, r) { return a + r.kcal; }, 0) / list.length };
     };
-    var last28 = closed.filter(function (r) { return dn(r.date) >= t - 28; });
+    var last28 = last14;
     var wkend = group(last28.filter(function (r) { var d = dow(r); return d === 5 || d === 6; }));
     var wkday = group(last28.filter(function (r) { var d = dow(r); return d !== 5 && d !== 6; }));
     var byDow = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return group(last28.filter(function (r) { return dow(r) === d; })); });
@@ -3024,7 +3026,7 @@
       var end = t - 1 - i, win = closed.filter(function (r) { var x = dn(r.date); return x <= end && x > end - 7; });
       if (win.length) roll.push({ date: iso(end), bal: win.reduce(function (a, r) { return a + bal(r); }, 0) / win.length, n: win.length });
     }
-    return { nowKg: nowKg, a7: a7, p7: p7, s14: s14, s28: s28, eta: eta, goalKg: goalKg, hit: hit, pt: pt, st: st, wkend: wkend, wkday: wkday, byDow: byDow, roll: roll, basis: basisOf(last14), cfg: cfg };
+    return { win: W, from: closed.length ? (W >= 100000 ? closed[0].date : iso(Math.max(t - W, dn(closed[0].date)))) : null, sAll: sAll, nowKg: nowKg, a7: a7, p7: p7, s14: s14, s28: s28, eta: eta, goalKg: goalKg, hit: hit, pt: pt, st: st, wkend: wkend, wkday: wkday, byDow: byDow, roll: roll, basis: basisOf(last14), cfg: cfg };
   }
 
   function cfgTargets() { var s = read(); return s.targets || {}; }
@@ -3033,7 +3035,14 @@
     var state = read();
     var cfg = cfg0(state);
     var today = root.Dates.today();
-    var g = progressOf(state.rows || [], cfg, today, kpiGoalKg());
+    var pw = '28';
+    try { pw = root.localStorage.getItem('coach.progressWin') || '28'; } catch (e) { /* בלי אחסון */ }
+    var g = progressOf(state.rows || [], cfg, today, kpiGoalKg(), pw);
+    var per = pw === 'all' ? 'כל התקופה' : pw + ' הימים האחרונים';
+    var winCtl = '<div class="kpi__win"><div class="kpi__row"><h3 class="kpi__h">תקופה</h3><div class="kpi__chips" style="margin:0;width:auto">' +
+      [['14', '14 ימים'], ['28', '28 ימים'], ['56', '56 ימים'], ['all', 'כל התקופה']].map(function (o) {
+        return '<button type="button" class="kpi__chip" data-progress-win="' + o[0] + '" aria-pressed="' + (pw === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>' + (g.from ? '<div class="kpi__note">מ-' + P.esc(root.Dates.short(g.from)) + ' עד אתמול. קובע את סעיפים 2–5.</div>' : '') + '</div>';
     var n = function (v, d) { return root.Fmt.n(Math.abs(v), d || 0); };
     var sg = function (v, d) { return '<bdi dir="ltr">' + (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + n(v, d) + '</bdi>'; };
     var sh = function (s) { return P.esc(root.Dates.short(s)); };
@@ -3048,7 +3057,8 @@
     var rateRows = [
       ['ממוצע 7 ימים מול 7 הקודמים', g.a7 !== null && g.p7 !== null ? g.a7 - g.p7 : null],
       ['מגמה של 14 ימים', g.s14 && g.s14.perWeek],
-      ['מגמה של 28 ימים', g.s28 && g.s28.perWeek]
+      ['מגמה של 28 ימים', g.s28 && g.s28.perWeek],
+      ['מגמה של כל התקופה', g.sAll && g.sAll.perWeek]
     ].map(function (x) {
       return '<tr><td>' + x[0] + '</td><td class="n">' + (typeof x[1] === 'number' ? sg(x[1], 2) + ' ק״ג' : '—') + '</td></tr>';
     }).join('');
@@ -3056,7 +3066,7 @@
       '<bdi dir="ltr" style="white-space:nowrap">' + sh(g.eta.from) + ' – ' + sh(g.eta.to) + '</bdi>';
     var etaNote = g.eta && g.eta.left ? 'נשארו ' + n(g.eta.left, 2) + ' ק״ג מממוצע 7 הימים (' + n(g.nowKg, 2) + ') ל-' + g.goalKg + '.' +
       (g.eta.weeksMin ? ' בערך ' + n(g.eta.weeksMin, 1) + '–' + n(g.eta.weeksMax, 1) + ' שבועות.' : '') +
-      ' הטווח: מהקצב המהיר לאיטי מבין שלוש השיטות. הנחה: הקצב נשמר. טיולים ואירועים לא בחשבון.' : '';
+      ' הטווח: מהקצב המהיר לאיטי מבין ארבע השיטות. הנחה: הקצב נשמר. טיולים ואירועים לא בחשבון.' : '';
     var c1 = P.card('1 · קצב ירידה ותאריך הגעה ל-' + g.goalKg, 'כמה יורד בשבוע, ומתי צפוי להגיע ליעד',
       '<div class="kpi">' + tile('תאריך הגעה משוער', etaTxt, '', '', etaNote) + '</div>' +
       P.table([{ label: 'שיטה', n: false }, 'שינוי לשבוע'], [rateRows]));
@@ -3067,7 +3077,7 @@
       return '<tr><td>' + label + '</td><td class="n score__cell--' + cls(p) + '"><b>' + h[k] + '/' + h.n + '</b><small>' + p + '%</small></td>' +
         '<td><div class="score__bar"><i class="score--' + cls(p) + '" style="width:' + p + '%"></i></div></td></tr>';
     };
-    var c2 = P.card('2 · ימים ביעד — 14 הימים האחרונים', 'כל יום נבדק לבד, בלי פיצוי בין ימים',
+    var c2 = P.card('2 · ימים ביעד — ' + per, 'כל יום נבדק לבד, בלי פיצוי בין ימים',
       P.table([{ label: 'יעד', n: false }, 'ימים', ''], [
         hitRow('גירעון ' + n(g.cfg.plannedDeficit) + ' לפחות', 'def'),
         hitRow('חלבון ' + g.pt + ' לפחות', 'prot'),
@@ -3080,25 +3090,25 @@
       return x ? '<td class="n score__cell--' + (x.bal >= g.cfg.plannedDeficit ? 'good' : x.bal >= 0 ? 'warn' : 'bad') + '"><b>' +
         (x.bal >= 0 ? 'גירעון ' : 'עודף ') + n(x.bal) + '</b><small>' + n(x.kcal) + ' קק״ל · ' + x.n + ' ימים</small></td>' : '<td class="n">—</td>';
     };
-    var c3 = P.card('3 · סוף שבוע מול ימי חול — 28 הימים האחרונים', 'מאזן ממוצע ליום. סוף שבוע = שישי ושבת',
+    var c3 = P.card('3 · סוף שבוע מול ימי חול — ' + per, 'מאזן ממוצע ליום. סוף שבוע = שישי ושבת',
       P.table([{ label: '', n: false }, 'מאזן ממוצע'], [
         '<tr><td><b>ימי חול</b></td>' + balCell(g.wkday) + '</tr>',
         '<tr><td><b>סוף שבוע</b></td>' + balCell(g.wkend) + '</tr>'
       ].concat(g.byDow.map(function (x, i) { return '<tr><td>יום ' + names[i] + '</td>' + balCell(x) + '</tr>'; }))) +
       (g.wkend && g.wkday ? P.hint('ההפרש: ' + n(g.wkday.bal - g.wkend.bal) + ' קק״ל ליום ' + (g.wkend.bal < g.wkday.bal ? 'לרעת' : 'לטובת') + ' סוף השבוע.') : ''));
     // 4. מאזן מתגלגל
-    var c4 = P.card('4 · מאזן ממוצע מתגלגל — 7 ימים', 'במקום חוב יומי: הממוצע של השבוע האחרון, נכון לסוף כל יום',
+    var c4 = P.card('4 · מאזן ממוצע מתגלגל — 7 ימים', 'לכל יום ב' + per + ': הממוצע של 7 הימים שהסתיימו בו',
       P.table([{ label: 'עד יום', n: false }, 'מאזן ממוצע', 'ימים'], [g.roll.map(function (r) {
         return '<tr><td><bdi dir="ltr">' + sh(r.date) + '</bdi></td><td class="n score__cell--' + (r.bal >= g.cfg.plannedDeficit ? 'good' : r.bal >= 0 ? 'warn' : 'bad') + '"><b>' +
           (r.bal >= 0 ? 'גירעון ' : 'עודף ') + n(r.bal) + '</b></td><td class="n">' + r.n + '</td></tr>';
       }).join('')]) + P.hint('ירוק = לפחות ' + n(g.cfg.plannedDeficit) + ' בממוצע. צהוב = גירעון קטן יותר. אדום = עודף.'));
     // 5. אמינות
     var b = g.basis, tot = b.total || 1;
-    var c5 = P.card('5 · אמינות הנתונים — 14 הימים האחרונים', 'כמה מהקלוריות נשקלו או נלקחו מתווית, וכמה הן הערכה',
+    var c5 = P.card('5 · אמינות הנתונים — ' + per, 'כמה מהקלוריות נשקלו או נלקחו מתווית, וכמה הן הערכה',
       P.table([{ label: 'רמה', n: false }, 'קק״ל', 'מהסך'], [[
         ['מדויק (תווית או שקילה, ±5%)', b.exact], ['חלקי (±5–15%)', b.partial], ['הערכה (מעל ±15%)', b.estimate], ['לא מסומן', b.none]
       ].map(function (x) { return '<tr><td>' + x[0] + '</td><td class="n">' + root.Fmt.n(x[1], 0) + '</td><td class="n">' + pct(x[1], tot) + '%</td></tr>'; }).join('')]));
-    return P.section('התקדמות', c1 + c2 + c3 + c4 + c5);
+    return P.section('התקדמות', winCtl + c1 + c2 + c3 + c4 + c5);
   }
 
   function kpi() {
@@ -3253,6 +3263,12 @@
   }
 
   function bindKpi(view) {
+    view.querySelectorAll('[data-progress-win]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { root.localStorage.setItem('coach.progressWin', b.dataset.progressWin); } catch (e) { /* בלי אחסון */ }
+        if (root.App && root.App.setState) root.App.setState({});
+      });
+    });
     view.querySelectorAll('[data-kpi-win]').forEach(function (b) {
       b.addEventListener('click', function () {
         try { root.localStorage.setItem(KPI_WIN_KEY, b.dataset.kpiWin); } catch (e) { /* בלי אחסון */ }
