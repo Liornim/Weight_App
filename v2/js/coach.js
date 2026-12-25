@@ -1397,8 +1397,7 @@
     var dtxt = function (v) { return v < 0 ? 'עודף ' + root.Fmt.n(-v, 0) : n0(v); };
     var sg = function (v) { return (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + root.Fmt.n(Math.abs(v), 2); };
     var lines = [], H0 = null, good = 0, cnt = 0;
-    var nRoll = Math.min(W, closed.length ? t - dn(closed[0].date) : 0);
-    for (var i = 0; i < nRoll; i++) {
+    for (var i = 0; i < 14; i++) {
       var day = new Date((Math.round(Date.parse(todayIso) / 864e5) - i) * 864e5).toISOString().slice(0, 10);
       var H = halvesOf(rows, day);
       if (!H) continue;
@@ -3022,7 +3021,8 @@
     var wkday = group(last28.filter(function (r) { var d = dow(r); return d !== 5 && d !== 6; }));
     var byDow = [0, 1, 2, 3, 4, 5, 6].map(function (d) { return group(last28.filter(function (r) { return dow(r) === d; })); });
     var roll = [];
-    for (var i = 0; i < 14; i++) {
+    var nRoll = Math.min(W, closed.length ? t - dn(closed[0].date) : 0);
+    for (var i = 0; i < nRoll; i++) {
       var end = t - 1 - i, win = closed.filter(function (r) { var x = dn(r.date); return x <= end && x > end - 7; });
       if (win.length) roll.push({ date: iso(end), bal: win.reduce(function (a, r) { return a + bal(r); }, 0) / win.length, n: win.length });
     }
