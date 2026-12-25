@@ -11774,6 +11774,28 @@
           "carbG": 16,
           "fatG": 2.4,
           "fiberG": 2.1
+        },
+        {
+          "time": "21:37",
+          "name": "גבינה לבנה 5% 20 ג׳",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "גבינה לבנה 5% 20 ג׳ (101 קק״ל / 7.9 ג׳ חלבון ל-100 ג׳)",
+              "kcal": 20,
+              "proteinG": 1.6,
+              "carbG": 1.1,
+              "fatG": 1
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "משקל + תווית",
+          "kcalLow": 19,
+          "kcalHigh": 21,
+          "kcal": 20,
+          "proteinG": 1.6,
+          "carbG": 1.1,
+          "fatG": 1
         }
       ],
       "weighTime": "08:21",
