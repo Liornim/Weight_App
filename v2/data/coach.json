@@ -11800,7 +11800,11 @@
       ],
       "weighTime": "08:21",
       "weightKg": 87.0,
-      "steps": 10678
+      "steps": 10976,
+      "kcal": 1580,
+      "proteinG": 163.8,
+      "carbG": 85.4,
+      "fatG": 64.0
     }
   ],
   "targets": {
