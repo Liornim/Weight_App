@@ -401,8 +401,21 @@
         'ממוצע 7 ימים אחרונים');
     };
 
+    // שקילה גבוהה ונמוכה בכל התקופה, עם התאריך
+    var ext = [];
+    var allPts = avgPoints(entries, date);
+    if (allPts) {
+      var ds = Object.keys(allPts.map).sort(), hiD = ds[0], loD = ds[0];
+      ds.forEach(function (k) {
+        if (allPts.map[k] > allPts.map[hiD]) hiD = k;
+        if (allPts.map[k] < allPts.map[loD]) loD = k;
+      });
+      ext.push(P.tile('', 'משקל מקסימום', Fmt.n(allPts.map[hiD], 1), Dates.short(hiD)));
+      ext.push(P.tile('', 'משקל מינימום', Fmt.n(allPts.map[loD], 1), Dates.short(loD)));
+    }
+
     var head = P.card(null, null,
-      P.tiles(METRICS.filter(function (m) { return current(m.value) !== null; }).map(tile)) +
+      P.tiles(METRICS.filter(function (m) { return current(m.value) !== null; }).map(tile).concat(ext)) +
       P.hint('ימים במעקב: ' + d.spanDays + ', מ-' + Dates.short(d.firstDate) +
         '. הערך הוא ממוצע 7 הימים האחרונים, לא שקילה בודדת.'));
 
