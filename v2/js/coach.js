@@ -3006,9 +3006,10 @@
     var W = win === 'all' ? 100000 : (Number(win) || 28);
     var last14 = closed.filter(function (r) { return dn(r.date) >= t - W; });
     var pt = (cfgTargets().proteinG) || 150, st = (cfgTargets().stepsGoal) || 10000;
-    var hit = { def: 0, prot: 0, steps: 0, all: 0, n: last14.length };
+    var hit = { any: 0, def: 0, prot: 0, steps: 0, all: 0, n: last14.length };
     last14.forEach(function (r) {
       var a = bal(r) >= cfg.plannedDeficit, b = Math.round(r.proteinG || 0) >= pt, c = r.steps >= st;
+      if (bal(r) > 0) hit.any++;
       if (a) hit.def++; if (b) hit.prot++; if (c) hit.steps++; if (a && b && c) hit.all++;
     });
     var dow = function (r) { return new Date(Date.parse(r.date)).getUTCDay(); };
@@ -3079,6 +3080,7 @@
     };
     var c2 = P.card('2 · ימים ביעד — ' + per, 'כל יום נבדק לבד, בלי פיצוי בין ימים',
       P.table([{ label: 'יעד', n: false }, 'ימים', ''], [
+        hitRow('גירעון כלשהו (מעל 0)', 'any'),
         hitRow('גירעון ' + n(g.cfg.plannedDeficit) + ' לפחות', 'def'),
         hitRow('חלבון ' + g.pt + ' לפחות', 'prot'),
         hitRow('צעדים ' + root.Fmt.n(g.st, 0) + ' לפחות', 'steps'),
