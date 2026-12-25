@@ -11647,7 +11647,7 @@
         },
         {
           "time": "20:19",
-          "name": "סושי סלמון 3 יח׳",
+          "name": "סושי סלמון 3 יח׳ + סויה, וואסבי, ג׳ינג׳ר",
           "items": [
             {
               "cat": "grains",
@@ -11659,21 +11659,37 @@
             },
             {
               "cat": "veg",
-              "name": "סויה ווואסבי",
-              "kcal": 10,
-              "proteinG": 0.5,
+              "name": "סויה ~15 מ״ל",
+              "kcal": 8,
+              "proteinG": 1,
               "carbG": 1,
+              "fatG": 0
+            },
+            {
+              "cat": "veg",
+              "name": "וואסבי ~5 ג׳",
+              "kcal": 10,
+              "proteinG": 0,
+              "carbG": 2,
+              "fatG": 0.3
+            },
+            {
+              "cat": "veg",
+              "name": "ג׳ינג׳ר כבוש ~15 ג׳",
+              "kcal": 10,
+              "proteinG": 0,
+              "carbG": 2.5,
               "fatG": 0
             }
           ],
           "basis": "partial",
           "basisNote": "משקל מדויק (כולל מעט סויה בצלחת); ~150 קק״ל ל-100 ג׳ I/O",
           "kcalLow": 115,
-          "kcalHigh": 155,
-          "kcal": 135,
-          "proteinG": 5,
-          "carbG": 22,
-          "fatG": 2.5
+          "kcalHigh": 170,
+          "kcal": 153,
+          "proteinG": 5.5,
+          "carbG": 26.5,
+          "fatG": 2.8
         }
       ],
       "weighTime": "08:21",
