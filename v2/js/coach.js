@@ -3073,7 +3073,7 @@
         hitRow('חלבון ' + g.pt + ' לפחות', 'prot'),
         hitRow('צעדים ' + root.Fmt.n(g.st, 0) + ' לפחות', 'steps'),
         hitRow('<b>שלושתם ביחד</b>', 'all')
-      ].join('')) + P.hint('ימים סגורים בלבד. הגירעון לפי ' + n(g.cfg.baseBurn) + ' + צעדים × ' + g.cfg.kcalPerStep + '.'));
+      ]) + P.hint('ימים סגורים בלבד. הגירעון לפי ' + n(g.cfg.baseBurn) + ' + צעדים × ' + g.cfg.kcalPerStep + '.'));
     // 3. סוף שבוע מול ימי חול
     var names = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
     var balCell = function (x) {
@@ -3084,7 +3084,7 @@
       P.table([{ label: '', n: false }, 'מאזן ממוצע'], [
         '<tr><td><b>ימי חול</b></td>' + balCell(g.wkday) + '</tr>',
         '<tr><td><b>סוף שבוע</b></td>' + balCell(g.wkend) + '</tr>'
-      ].concat(g.byDow.map(function (x, i) { return '<tr><td>יום ' + names[i] + '</td>' + balCell(x) + '</tr>'; })).join('')) +
+      ].concat(g.byDow.map(function (x, i) { return '<tr><td>יום ' + names[i] + '</td>' + balCell(x) + '</tr>'; }))) +
       (g.wkend && g.wkday ? P.hint('ההפרש: ' + n(g.wkday.bal - g.wkend.bal) + ' קק״ל ליום ' + (g.wkend.bal < g.wkday.bal ? 'לרעת' : 'לטובת') + ' סוף השבוע.') : ''));
     // 4. מאזן מתגלגל
     var c4 = P.card('4 · מאזן ממוצע מתגלגל — 7 ימים', 'במקום חוב יומי: הממוצע של השבוע האחרון, נכון לסוף כל יום',
