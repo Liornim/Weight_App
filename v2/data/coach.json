@@ -11600,6 +11600,28 @@
           "proteinG": 7,
           "carbG": 0.2,
           "fatG": 1.3
+        },
+        {
+          "time": "19:40",
+          "name": "שייק חלבון עוגיות 70 ג׳",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון Allin WHEY עוגיות 70 ג׳ (במים)",
+              "kcal": 268,
+              "proteinG": 53.9,
+              "carbG": 6.3,
+              "fatG": 4.1
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "לפי התווית: 383 קק״ל / 77 ג׳ חלבון ל-100 ג׳",
+          "kcalLow": 260,
+          "kcalHigh": 275,
+          "kcal": 268,
+          "proteinG": 53.9,
+          "carbG": 6.3,
+          "fatG": 4.1
         }
       ],
       "weighTime": "08:21",
