@@ -11919,6 +11919,28 @@
           "proteinG": 13,
           "carbG": 4,
           "fatG": 10
+        },
+        {
+          "time": "17:13",
+          "name": "ציר מרק 101 ג׳",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "ציר מרק ירקות 101 ג׳",
+              "kcal": 18,
+              "proteinG": 0.5,
+              "carbG": 3,
+              "fatG": 0.5
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; ~18 קק״ל ל-100 ג׳ ציר",
+          "kcalLow": 10,
+          "kcalHigh": 30,
+          "kcal": 18,
+          "proteinG": 0.5,
+          "carbG": 3,
+          "fatG": 0.5
         }
       ],
       "weightKg": 86.4,
