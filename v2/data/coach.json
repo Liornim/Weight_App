@@ -11831,6 +11831,28 @@
           "proteinG": 2.2,
           "carbG": 0.6,
           "fatG": 1
+        },
+        {
+          "time": "12:45",
+          "name": "פופקורן, 2 חופנים",
+          "items": [
+            {
+              "cat": "snacks",
+              "name": "פופקורן, 2 חופנים (~25 ג׳)",
+              "kcal": 125,
+              "proteinG": 2.5,
+              "carbG": 14,
+              "fatG": 7
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "חופן ~12 ג׳; לפי פופקורן מיקרוגל ~500 קק״ל ל-100 ג׳ (פופקורן אוויר ~95 קק״ל)",
+          "kcalLow": 90,
+          "kcalHigh": 150,
+          "kcal": 125,
+          "proteinG": 2.5,
+          "carbG": 14,
+          "fatG": 7
         }
       ],
       "weightKg": 86.4,
