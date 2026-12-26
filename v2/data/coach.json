@@ -12015,6 +12015,28 @@
           "proteinG": 3.9,
           "carbG": 1.2,
           "fatG": 0.2
+        },
+        {
+          "time": "18:16",
+          "name": "שרימפס קריספי 49 ג׳",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "שרימפס קריספי בנינג׳ה, 49 ג׳ עם זנבות (~46 ג׳ אכיל)",
+              "kcal": 104,
+              "proteinG": 18,
+              "carbG": 5.5,
+              "fatG": 1
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; ~6% זנבות; ~225 קק״ל / 39 ג׳ חלבון ל-100 ג׳ אכיל",
+          "kcalLow": 90,
+          "kcalHigh": 118,
+          "kcal": 104,
+          "proteinG": 18,
+          "carbG": 5.5,
+          "fatG": 1
         }
       ],
       "weightKg": 86.4,
