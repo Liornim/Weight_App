@@ -11941,6 +11941,28 @@
           "proteinG": 0.5,
           "carbG": 3,
           "fatG": 0.5
+        },
+        {
+          "time": "17:15",
+          "name": "ירקות מהמרק 100 ג׳",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "ירקות מהמרק 100 ג׳ (בעיקר גזר ~85 ג׳, חומוס ~15 ג׳)",
+              "kcal": 55,
+              "proteinG": 2,
+              "carbG": 11,
+              "fatG": 0.6
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; הרכב לפי תיאור (גזר ~35, חומוס ~164 קק״ל ל-100 ג׳)",
+          "kcalLow": 40,
+          "kcalHigh": 70,
+          "kcal": 55,
+          "proteinG": 2,
+          "carbG": 11,
+          "fatG": 0.6
         }
       ],
       "weightKg": 86.4,
