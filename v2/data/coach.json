@@ -11809,7 +11809,30 @@
     {
       "date": "2026-12-26",
       "steps": 199,
-      "meals": [],
+      "meals": [
+        {
+          "time": "11:17",
+          "name": "קוטג׳ 5%, 2 כפות",
+          "items": [
+            {
+              "cat": "dairy",
+              "name": "קוטג׳ 5%, 2 כפות (~60 ג׳)",
+              "kcal": 57,
+              "proteinG": 6.6,
+              "carbG": 1.8,
+              "fatG": 3
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "כמות לפי כפות (~30 ג׳ לכף); 95 קק״ל / 11 ג׳ חלבון ל-100 ג׳",
+          "kcalLow": 40,
+          "kcalHigh": 70,
+          "kcal": 57,
+          "proteinG": 6.6,
+          "carbG": 1.8,
+          "fatG": 3
+        }
+      ],
       "weightKg": 86.4,
       "weighTime": "08:32"
     }
