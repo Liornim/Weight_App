@@ -11713,21 +11713,21 @@
             },
             {
               "cat": "fat",
-              "name": "שפריץ שמן (הנחה)",
-              "kcal": 7,
+              "name": "3 שפריצים שמן",
+              "kcal": 21,
               "proteinG": 0,
               "carbG": 0,
-              "fatG": 0.8
+              "fatG": 2.4
             }
           ],
           "basis": "partial",
-          "basisNote": "כמויות לפי דיווח; ביצה L ~50 ג׳; שמן לא דווח — הונח שפריץ אחד",
-          "kcalLow": 155,
-          "kcalHigh": 200,
-          "kcal": 167,
+          "basisNote": "כמויות לפי דיווח; ביצה L ~50 ג׳; 3 שפריצי שמן (~7 קק״ל לשפריץ)",
+          "kcalLow": 170,
+          "kcalHigh": 215,
+          "kcal": 181,
           "proteinG": 16.2,
-          "carbG": 1,
-          "fatG": 10.3
+          "carbG": 1.0,
+          "fatG": 11.9
         },
         {
           "time": "21:29",
@@ -11801,10 +11801,10 @@
       "weighTime": "08:21",
       "weightKg": 87.0,
       "steps": 10976,
-      "kcal": 1580,
+      "kcal": 1594,
       "proteinG": 163.8,
       "carbG": 85.4,
-      "fatG": 64.0
+      "fatG": 65.6
     },
     {
       "date": "2026-12-26",
