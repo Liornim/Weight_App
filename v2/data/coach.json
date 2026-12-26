@@ -11853,6 +11853,28 @@
           "proteinG": 2.2,
           "carbG": 14,
           "fatG": 8.5
+        },
+        {
+          "time": "14:45",
+          "name": "צ׳יפס מקדונלד׳ס, 20 יח׳",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "צ׳יפס מקדונלד׳ס, 20 יח׳ (~70 ג׳)",
+              "kcal": 225,
+              "proteinG": 2.5,
+              "carbG": 29,
+              "fatG": 11
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "~3.5 ג׳ לצ׳יפס; ~320 קק״ל ל-100 ג׳ (ערכי מקדונלד׳ס)",
+          "kcalLow": 180,
+          "kcalHigh": 260,
+          "kcal": 225,
+          "proteinG": 2.5,
+          "carbG": 29,
+          "fatG": 11
         }
       ],
       "weightKg": 86.4,
