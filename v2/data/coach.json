@@ -11816,21 +11816,21 @@
           "items": [
             {
               "cat": "dairy",
-              "name": "קוטג׳ 5%, 2 כפות (~60 ג׳)",
-              "kcal": 57,
-              "proteinG": 6.6,
-              "carbG": 1.8,
-              "fatG": 3
+              "name": "קוטג׳ 5%, 2 כפות (~40 ג׳)",
+              "kcal": 38,
+              "proteinG": 4.4,
+              "carbG": 1.2,
+              "fatG": 2
             }
           ],
           "basis": "partial",
-          "basisNote": "כמות לפי כפות (~30 ג׳ לכף); 95 קק״ל / 11 ג׳ חלבון ל-100 ג׳",
-          "kcalLow": 40,
-          "kcalHigh": 70,
-          "kcal": 57,
-          "proteinG": 6.6,
-          "carbG": 1.8,
-          "fatG": 3
+          "basisNote": "2 כפות, ~20 ג׳ לכף (קופסה 250 ג׳); 95 קק״ל / 11 ג׳ חלבון ל-100 ג׳",
+          "kcalLow": 30,
+          "kcalHigh": 48,
+          "kcal": 38,
+          "proteinG": 4.4,
+          "carbG": 1.2,
+          "fatG": 2
         }
       ],
       "weightKg": 86.4,
