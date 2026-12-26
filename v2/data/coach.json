@@ -11897,6 +11897,28 @@
           "proteinG": 5.5,
           "carbG": 33,
           "fatG": 0.6
+        },
+        {
+          "time": "17:13",
+          "name": "קציצות מהמרק 79 ג׳",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "קציצות בקר מהמרק 79 ג׳",
+              "kcal": 160,
+              "proteinG": 13,
+              "carbG": 4,
+              "fatG": 10
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; כמו ב-24.12 (~2 קק״ל לגרם)",
+          "kcalLow": 140,
+          "kcalHigh": 185,
+          "kcal": 160,
+          "proteinG": 13,
+          "carbG": 4,
+          "fatG": 10
         }
       ],
       "weightKg": 86.4,
