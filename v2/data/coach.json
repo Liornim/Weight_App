@@ -11966,33 +11966,33 @@
         },
         {
           "time": "17:18",
-          "name": "כבד עוף (~110 ג׳) עם מעט בצל",
+          "name": "כבד עוף, 118 ג׳ נאכלו",
           "items": [
             {
               "cat": "meat",
-              "name": "כבד עוף מבושל (~110 ג׳ מתוך 180)",
-              "kcal": 185,
-              "proteinG": 26.5,
+              "name": "כבד עוף מבושל (~105 ג׳)",
+              "kcal": 176,
+              "proteinG": 25.3,
               "carbG": 1,
-              "fatG": 7
+              "fatG": 6.7
             },
             {
               "cat": "fat",
-              "name": "מעט בצל ורוטב (~20 ג׳; רוב הבצל נשאר)",
-              "kcal": 40,
-              "proteinG": 0.3,
-              "carbG": 3,
-              "fatG": 2.7
+              "name": "שארית בצל ורוטב (~13 ג׳)",
+              "kcal": 25,
+              "proteinG": 0.2,
+              "carbG": 2,
+              "fatG": 1.7
             }
           ],
           "basis": "estimate",
-          "basisNote": "180 ג׳ כולל; רוב הבצל נשאר — נאכל בעיקר הכבד (~110 ג׳)",
-          "kcalLow": 190,
-          "kcalHigh": 270,
-          "kcal": 225,
-          "proteinG": 26.8,
-          "carbG": 4,
-          "fatG": 9.7
+          "basisNote": "180 ג׳ פחות 62 ג׳ בצל שנשארו = 118 ג׳ נאכלו; רובם כבד",
+          "kcalLow": 175,
+          "kcalHigh": 235,
+          "kcal": 201,
+          "proteinG": 25.5,
+          "carbG": 3,
+          "fatG": 8.4
         }
       ],
       "weightKg": 86.4,
