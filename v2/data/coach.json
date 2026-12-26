@@ -11808,7 +11808,7 @@
     },
     {
       "date": "2026-12-26",
-      "steps": 13681,
+      "steps": 14197,
       "meals": [
         {
           "time": "11:17",
@@ -12062,7 +12062,11 @@
         }
       ],
       "weightKg": 86.4,
-      "weighTime": "08:32"
+      "weighTime": "08:32",
+      "kcal": 1530,
+      "proteinG": 156.5,
+      "carbG": 114.3,
+      "fatG": 48.5
     }
   ],
   "targets": {
