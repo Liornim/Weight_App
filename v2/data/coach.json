@@ -11875,6 +11875,28 @@
           "proteinG": 2.5,
           "carbG": 29,
           "fatG": 11
+        },
+        {
+          "time": "17:12",
+          "name": "קוסקוס 144 ג׳",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "קוסקוס מבושל 144 ג׳",
+              "kcal": 161,
+              "proteinG": 5.5,
+              "carbG": 33,
+              "fatG": 0.6
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "משקל מדויק; ~112 קק״ל ל-100 ג׳ מבושל (בלי שמן)",
+          "kcalLow": 150,
+          "kcalHigh": 200,
+          "kcal": 161,
+          "proteinG": 5.5,
+          "carbG": 33,
+          "fatG": 0.6
         }
       ],
       "weightKg": 86.4,
