@@ -11812,25 +11812,25 @@
       "meals": [
         {
           "time": "11:17",
-          "name": "קוטג׳ 5%, 2 כפות",
+          "name": "קוטג׳ 5%, 2 כפיות",
           "items": [
             {
               "cat": "dairy",
-              "name": "קוטג׳ 5%, 2 כפות (~40 ג׳)",
-              "kcal": 38,
-              "proteinG": 4.4,
-              "carbG": 1.2,
-              "fatG": 2
+              "name": "קוטג׳ 5%, 2 כפיות (~20 ג׳)",
+              "kcal": 19,
+              "proteinG": 2.2,
+              "carbG": 0.6,
+              "fatG": 1
             }
           ],
           "basis": "partial",
-          "basisNote": "2 כפות, ~20 ג׳ לכף (קופסה 250 ג׳); 95 קק״ל / 11 ג׳ חלבון ל-100 ג׳",
-          "kcalLow": 30,
-          "kcalHigh": 48,
-          "kcal": 38,
-          "proteinG": 4.4,
-          "carbG": 1.2,
-          "fatG": 2
+          "basisNote": "2 כפיות, ~10 ג׳ לכפית; 95 קק״ל / 11 ג׳ חלבון ל-100 ג׳",
+          "kcalLow": 14,
+          "kcalHigh": 25,
+          "kcal": 19,
+          "proteinG": 2.2,
+          "carbG": 0.6,
+          "fatG": 1
         }
       ],
       "weightKg": 86.4,
