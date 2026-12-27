@@ -12155,6 +12155,28 @@
           "proteinG": 58,
           "carbG": 37.5,
           "fatG": 10.4
+        },
+        {
+          "time": "16:42",
+          "name": "פרוסת לחם מחמצת עם גרעינים",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "פרוסת מחמצת עם גרעינים/אגוזים (~55–65 ג׳ לפי תמונה)",
+              "kcal": 180,
+              "proteinG": 5,
+              "carbG": 30,
+              "fatG": 4
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לא נשקל; הערכה מתמונה, נרשם בצד הגבוה",
+          "kcalLow": 140,
+          "kcalHigh": 180,
+          "kcal": 180,
+          "proteinG": 5,
+          "carbG": 30,
+          "fatG": 4
         }
       ],
       "weightKg": 85.9,
