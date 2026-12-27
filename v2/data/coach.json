@@ -12177,6 +12177,28 @@
           "proteinG": 5,
           "carbG": 30,
           "fatG": 4
+        },
+        {
+          "time": "22:09",
+          "name": "שייק חלבון שוקולד",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון שוקולד 81 ג׳ (377 קק״ל / 73 ג׳ ל-100 ג׳)",
+              "kcal": 305,
+              "proteinG": 59.1,
+              "carbG": 6.6,
+              "fatG": 4.8
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "נשקל; לפי התווית",
+          "kcalLow": 305,
+          "kcalHigh": 305,
+          "kcal": 305,
+          "proteinG": 59.1,
+          "carbG": 6.6,
+          "fatG": 4.8
         }
       ],
       "weightKg": 85.9,
