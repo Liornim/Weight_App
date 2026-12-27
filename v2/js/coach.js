@@ -543,6 +543,33 @@
     '</div>';
   }
 
+  /**
+   * פער שאפשר לסגור: 14 הימים הסגורים האחרונים מול הגירעון המתוכנן.
+   * אם חסר, כמה קק״ל (או צעדים) ב-7 הימים הבאים מחזירים את הממוצע ליעד.
+   */
+  var RECENT_DAYS = 14, FIX_DAYS = 7;
+  function recentGap(daily, cfg) {
+    var last = daily.slice(-RECENT_DAYS);
+    if (last.length < RECENT_DAYS) return null;
+    var total = last.reduce(function (a, d) { return a + d.value; }, 0);
+    var gap = total + RECENT_DAYS * cfg.plannedDeficit;
+    return { from: last[0].date, to: last[last.length - 1].date, avg: total / RECENT_DAYS, gap: gap,
+      perDay: gap / FIX_DAYS, steps: gap > 0 ? Math.round(gap / FIX_DAYS / cfg.kcalPerStep) : 0 };
+  }
+  function recentGapLine(daily, cfg) {
+    var r = recentGap(daily, cfg);
+    if (!r) return '';
+    var n = function (v) { return root.Fmt.n(Math.abs(Math.round(v)), 0); };
+    var dm = function (iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); };
+    var head = '<b>14 הימים האחרונים (' + dm(r.from) + '–' + dm(r.to) + '): ' + n(r.avg) + ' ' +
+      (r.avg <= 0 ? 'גירעון' : 'עודף') + ' ממוצע ליום</b> · ';
+    var tail = r.gap <= 0
+      ? 'מעל היעד של ' + n(cfg.plannedDeficit) + ' ב-' + n(r.gap) + ' קק״ל. אין מה לסגור.'
+      : 'חסרים ' + n(r.gap) + ' קק״ל ליעד של ' + n(cfg.plannedDeficit) + '. ב-' + FIX_DAYS +
+        ' הימים הבאים: ' + n(r.perDay) + ' קק״ל פחות ביום, או ' + n(r.steps) + ' צעדים נוספים ביום.';
+    return '<div class="cumul__gap cumul__gap--' + (r.gap <= 0 ? 'good' : 'bad') + '">' + head + tail + '</div>';
+  }
+
   /** המצטבר: מקטע משלו, בסגנון הכותרת העליונה */
   function cumulBlock(rows, cfg, targets) {
     if (!cfg) return '';
@@ -570,7 +597,6 @@
       });
     }
 
-    var steps = stepsForGap(b.gap, cfg);
     return '<section class="cumul">' +
       '<div class="cumul__row"><h2 class="cumul__title">המצטבר שלי</h2>' +
         '<span class="cumul__stamp">מצטבר, ' + b.days + ' ימים סגורים</span></div>' +
@@ -590,11 +616,7 @@
       '<div class="cumul__pill cumul__pill--' + (onPlan ? 'good' : 'bad') + '">' +
         (onPlan ? 'לפני התוכנית ב-' : 'מאחורי התוכנית ב-') + fmt(b.gap) + ' קק״ל (' + kgText(b.gap) + ')</div>' +
       balanceChart(daily, cfg.plannedDeficit) +
-      (steps
-        ? '<div class="cumul__gap"><b>חסרים ' + root.Fmt.n(steps, 0) + ' צעדים</b> ' +
-            'מעל המינימום, כדי לסגור את הפער. בפריסה ל-10 ימים: ' +
-            root.Fmt.n(Math.round(steps / 10), 0) + ' ביום</div>'
-        : '') +
+      recentGapLine(daily, cfg) +
       (tiles.length ? '<div class="cumul__tiles">' + tiles.join('') + '</div>' : '') +
     '</section>';
   }
@@ -940,7 +962,7 @@
           withArrow(METRICS[5], d.stepsPerDay) + withArrow(METRICS[8], d.weight3) + withArrow(METRICS[9], d.weight7) + '</tr>';
       }));
     return P.section('מגמה', compare + P.card('המצב בסוף כל יום', 'מהחדש לישן', table) +
-      P.hint('✓ ירוק = השתפר מהיום הקודם, ✗ אדום = הורע. ק״ג = קק״ל ÷ 7,700. צעדים נוספים = כמה צעדים מעל 6,700 ביום, לאורך 10 ימים, כדי לסגור את הפער.'));
+      P.hint('✓ ירוק = השתפר מהיום הקודם, ✗ אדום = הורע. ק״ג = קק״ל ÷ 7,700. '));
   }
 
 
