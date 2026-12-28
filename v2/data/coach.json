@@ -12302,6 +12302,28 @@
           "proteinG": 1,
           "carbG": 2,
           "fatG": 1
+        },
+        {
+          "time": "15:42",
+          "name": "כרובית קלויה",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "כרובית קלויה 17 ג׳ (מגש: 446 ג׳ קפוא + 4 שפריצים → 310 ג׳, ~0.48 קק״ל/ג׳)",
+              "kcal": 8,
+              "proteinG": 0.5,
+              "carbG": 0.8,
+              "fatG": 0.2
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "נשקל; כרובית לפי ערך מקובל",
+          "kcalLow": 7,
+          "kcalHigh": 10,
+          "kcal": 8,
+          "proteinG": 0.5,
+          "carbG": 0.8,
+          "fatG": 0.2
         }
       ],
       "weightKg": 85.9,
