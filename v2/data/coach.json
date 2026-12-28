@@ -12324,6 +12324,28 @@
           "proteinG": 0.5,
           "carbG": 0.8,
           "fatG": 0.2
+        },
+        {
+          "time": "15:52",
+          "name": "ברוקולי קלוי",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "ברוקולי קלוי 7 ג׳ (מגש: 261 ג׳ קפוא + 4 שפריצים → 98 ג׳, ~1.28 קק״ל/ג׳)",
+              "kcal": 9,
+              "proteinG": 0.5,
+              "carbG": 0.5,
+              "fatG": 0.4
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "נשקל; ברוקולי לפי ערך מקובל",
+          "kcalLow": 8,
+          "kcalHigh": 10,
+          "kcal": 9,
+          "proteinG": 0.5,
+          "carbG": 0.5,
+          "fatG": 0.4
         }
       ],
       "weightKg": 85.9,
