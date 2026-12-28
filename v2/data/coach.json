@@ -12474,6 +12474,28 @@
           "proteinG": 6.5,
           "carbG": 10,
           "fatG": 24.5
+        },
+        {
+          "time": "21:19",
+          "name": "A.K.A — יין, חצי בקבוק",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "יין יבש ~375 מ״ל (חצי בקבוק)",
+              "kcal": 310,
+              "proteinG": 0,
+              "carbG": 10,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "חצי בקבוק 375 מ״ל; ~83 קק״ל ל-100 מ״ל, יין יבש",
+          "kcalLow": 290,
+          "kcalHigh": 330,
+          "kcal": 310,
+          "proteinG": 0,
+          "carbG": 10,
+          "fatG": 0
         }
       ],
       "weightKg": 85.9,
