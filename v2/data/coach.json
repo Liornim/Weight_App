@@ -12258,6 +12258,28 @@
           "proteinG": 0.6,
           "carbG": 1.2,
           "fatG": 0.6
+        },
+        {
+          "time": "15:23",
+          "name": "חומוס קלוי (טעימה)",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "חומוס קלוי 10 ג׳ (מגש: 90 ג׳ מבושל + 4 שפריצים → 52 ג׳, ~3.5 קק״ל/ג׳)",
+              "kcal": 35,
+              "proteinG": 1.5,
+              "carbG": 4,
+              "fatG": 1.3
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "נשקל; חומוס לפי ערך מקובל, שפריץ ~1 ג׳ שמן",
+          "kcalLow": 30,
+          "kcalHigh": 38,
+          "kcal": 35,
+          "proteinG": 1.5,
+          "carbG": 4,
+          "fatG": 1.3
         }
       ],
       "weightKg": 85.9,
