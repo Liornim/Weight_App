@@ -12368,6 +12368,52 @@
           "proteinG": 50.8,
           "carbG": 4.6,
           "fatG": 3.3
+        },
+        {
+          "time": "20:34",
+          "name": "A.K.A — האש בראונס ארטישוק ירושלמי (מנה שלמה)",
+          "items": [
+            {
+              "cat": "fried",
+              "name": "האש בראונס ארטישוק ירושלמי, 3 חתיכות שכבות מטוגנות (~270–330 ג׳)",
+              "kcal": 760,
+              "proteinG": 9,
+              "carbG": 70,
+              "fatG": 48
+            },
+            {
+              "cat": "dairy",
+              "name": "פרמזן מגורר (~25–30 ג׳)",
+              "kcal": 120,
+              "proteinG": 10,
+              "carbG": 1,
+              "fatG": 8
+            },
+            {
+              "cat": "fat",
+              "name": "איולי פלפל שחור (~30 ג׳)",
+              "kcal": 200,
+              "proteinG": 0,
+              "carbG": 1,
+              "fatG": 22
+            },
+            {
+              "cat": "dairy",
+              "name": "יוגורט (~50 ג׳)",
+              "kcal": 70,
+              "proteinG": 2,
+              "carbG": 2,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות; 3 חתיכות שכבות מטוגנות, פרמזן, איולי ויוגורט — הנחה שהכל נאכל",
+          "kcalLow": 1030,
+          "kcalHigh": 1250,
+          "kcal": 1150,
+          "proteinG": 21,
+          "carbG": 74,
+          "fatG": 83
         }
       ],
       "weightKg": 85.9,
