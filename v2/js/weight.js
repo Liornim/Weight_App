@@ -263,15 +263,26 @@
     });
   }
 
+  // גירעון בחלון: סה״כ, ממוצע ליום, וכמה ק״ג זה אמור להיות (÷7,700). רק ימים סגורים
+  function balCells(w, n) {
+    var B = root.Coach && root.Coach.balanceBetween ? root.Coach.balanceBetween(w.from, w.to) : null;
+    if (!B) return '<td class="n num">—</td><td class="n num">—</td>';
+    var def = -B.total, avg = -B.avg, sg = function (v) { return (v < 0 ? '+' : '') + Fmt.n(Math.abs(Math.round(v)), 0); };
+    var cls = def >= 0 ? 'avg-def--good' : 'avg-def--bad';
+    return '<td class="n num ' + cls + '">' + sg(def) + '<small class="avg-def__s">' + sg(avg) + ' ליום' +
+        (B.days < n ? ' · ' + B.days + ' ימים' : '') + '</small></td>' +
+      '<td class="n num">' + P.delta(B.kg, 2, 'down') + '</td>';
+  }
+
   function avgTable(list, n, openLabel) {
     var rows = withChange(list).map(function (w) {
       var tag = w.partial ? ' <span class="muted">(' + openLabel + ', ' + w.n + ')</span>' : '';
       return '<tr><td><span dir="ltr">' + P.esc(Dates.short(w.from) + '–' + Dates.short(w.to)) + '</span>' + tag + '</td>' +
         '<td class="n num">' + Fmt.n(w.mean, 2) + '</td>' +
         '<td class="n num' + (w.provisional ? ' avg-prov' : '') + '">' + P.delta(w.change, 2, 'down') + '</td>' +
-        '<td class="n num">' + Fmt.n(w.median, 1) + '</td></tr>';
+        '<td class="n num">' + Fmt.n(w.median, 1) + '</td>' + balCells(w, n) + '</tr>';
     });
-    return P.table([{ label: 'תקופה', n: false }, 'ממוצע', 'שינוי', 'חציון'], rows);
+    return P.table([{ label: 'תקופה', n: false }, 'ממוצע', 'שינוי', 'חציון', 'גירעון', 'ק״ג לפי גירעון'], rows);
   }
 
 

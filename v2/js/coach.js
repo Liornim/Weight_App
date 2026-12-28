@@ -2464,6 +2464,18 @@
     return { diff: m2 - m1, m1: m1, m2: m2, days: b - a + 1, h: h, from1: iso(s), to1: iso(s + h - 1), from2: iso(b - h + 1), to2: iso(b) };
   }
   /** טבלה לטאב המשקל: חצי מול חצי כפי שהיה בכל אחד מ-N הימים האחרונים */
+  /** מאזן הימים הסגורים בטווח תאריכים (כולל), לפי המודל. בשביל טאב המשקל */
+  function balanceBetween(from, to) {
+    var st = read(), cfg = cfg0(st), days = 0, total = 0;
+    (st.rows || []).forEach(function (r) {
+      if (r.date < from || r.date > to) return;
+      var b = dayBalance(r, cfg);
+      if (b === null) return;
+      days++; total += b;
+    });
+    return days ? { days: days, total: total, avg: total / days, kg: total / KCAL_PER_KG } : null;
+  }
+
   function halvesCard(N) {
     var rows = read().rows || [];
     var todayIso = root.Dates.today();
@@ -3499,5 +3511,5 @@
   /** הגיליון הפשוט: יום בשורה, החדש למעלה */
   function card() { return ''; }
 
-  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, historyTab: historyTab, historyOf: historyOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, progressTab: progressTab, progressOf: progressOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
+  root.Coach = { start: start, load: load, card: card, today: today, balanceOf: balanceOf, macroTotals: macroTotals, weightAverage: weightAverage, stepsDiff: stepsDiff, stepsForGap: stepsForGap, meals: meals, groups: groups, split: split, splitOf: splitOf, trend: trend, trendOf: trendOf, forecastOf: forecastOf, weightSeries: weightSeries, macros: macros, macroOf: macroOf, scorecard: scorecard, scoresOf: scoresOf, compSheetOf: compSheetOf, compHistoryOf: compHistoryOf, compTab: compTab, syncTab: syncTab, syncOf: syncOf, simTab: simTab, stepsTab: stepsTab, tripTab: tripTab, tripOf: tripOf, historyTab: historyTab, historyOf: historyOf, catchupTab: catchupTab, catchupOf: catchupOf, halvesOf: halvesOf, halvesCard: halvesCard, balanceBetween: balanceBetween, bindComp: bindComp, workbookData: workbookData, exportXlsx: exportXlsx, exportButton: exportButton, basisOf: basisOf, deficitRange: deficitRange, dayRange: dayRange, catTotals: catTotals, breakEvenOf: breakEvenOf, bindBreakEven: bindBreakEven, kpi: kpi, kpiOf: kpiOf, progressTab: progressTab, progressOf: progressOf, etaHistory: etaHistory, bindKpi: bindKpi, KEY: KEY };
 })(typeof window !== 'undefined' ? window : globalThis);

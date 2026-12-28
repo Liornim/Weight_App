@@ -1613,3 +1613,7 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .avg-bar__f.avg-pct--mid { background: var(--warn); }
 .avg-bar__f.avg-pct--hi { background: var(--good); }
 .trip__open { margin: 10px 0 4px; padding: 8px 10px; background: var(--paper); border-radius: 8px; font-size: 13px; line-height: 1.6; }
+
+.avg-def__s { display: block; font-size: 11px; opacity: .7; }
+.avg-def--good { color: #1f8a5b; }
+.avg-def--bad { color: #c2410c; }
