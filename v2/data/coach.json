@@ -12414,6 +12414,58 @@
           "proteinG": 10.5,
           "carbG": 37,
           "fatG": 41.5
+        },
+        {
+          "time": "20:44",
+          "name": "A.K.A — סשימי טונה (חצי מנה, 4 נתחים)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "טונה נאה/צרובה ~100–120 ג׳ ברוטב סויה, מלפפון, אגוזים",
+              "kcal": 185,
+              "proteinG": 26,
+              "carbG": 4,
+              "fatG": 5
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונה: 8 נתחים ~25–30 ג׳; אכל חצי",
+          "kcalLow": 165,
+          "kcalHigh": 200,
+          "kcal": 185,
+          "proteinG": 26,
+          "carbG": 4,
+          "fatG": 5
+        },
+        {
+          "time": "20:59",
+          "name": "A.K.A — פטריות במחבת לוהטת (חצי מנה)",
+          "items": [
+            {
+              "cat": "veg",
+              "name": "מיקס פטריות ~125 ג׳",
+              "kcal": 40,
+              "proteinG": 3.5,
+              "carbG": 4,
+              "fatG": 0.5
+            },
+            {
+              "cat": "fat",
+              "name": "חמאה/שמן, שמן עשבים, קרם ארטישוק ירושלמי, פרמזן, ציר (חצי)",
+              "kcal": 250,
+              "proteinG": 3,
+              "carbG": 6,
+              "fatG": 24
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונה; אכל חצי",
+          "kcalLow": 230,
+          "kcalHigh": 310,
+          "kcal": 290,
+          "proteinG": 6.5,
+          "carbG": 10,
+          "fatG": 24.5
         }
       ],
       "weightKg": 85.9,
