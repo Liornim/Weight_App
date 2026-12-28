@@ -270,7 +270,7 @@
     var def = -B.total, avg = -B.avg, sg = function (v) { return (v < 0 ? '+' : '') + Fmt.n(Math.abs(Math.round(v)), 0); };
     var cls = def >= 0 ? 'avg-def--good' : 'avg-def--bad';
     return '<td class="n num ' + cls + '">' + sg(def) + '<small class="avg-def__s">' + sg(avg) + ' ליום' +
-        (B.days < n ? ' · ' + B.days + ' ימים' : '') + '</small></td>' +
+        (B.days < n ? ' · ' + (B.days === 1 ? 'יום אחד' : B.days + ' ימים') : '') + '</small></td>' +
       '<td class="n num">' + P.delta(B.kg, 2, 'down') + '</td>';
   }
 
