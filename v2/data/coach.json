@@ -12496,6 +12496,28 @@
           "proteinG": 0,
           "carbG": 10,
           "fatG": 0
+        },
+        {
+          "time": "02:43",
+          "name": "צ׳ייסר קמפרי 30 מ״ל",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "קמפרי 30 מ״ל (~250 קק״ל ל-100 מ״ל)",
+              "kcal": 75,
+              "proteinG": 0,
+              "carbG": 7,
+              "fatG": 0
+            }
+          ],
+          "basis": "partial",
+          "basisNote": "כמות לפי דיווח; ערך קמפרי מקובל",
+          "kcalLow": 70,
+          "kcalHigh": 80,
+          "kcal": 75,
+          "proteinG": 0,
+          "carbG": 7,
+          "fatG": 0
         }
       ],
       "weightKg": 85.9,
