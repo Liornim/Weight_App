@@ -1249,8 +1249,8 @@
       var sh = P.esc(root.Dates.short(d.date)), tag = d.trip ? ' <small>✈️ ' + P.esc(d.trip.name.split(' ')[0]) + '</small>' : '';
       if (!d.row) return '<tr style="opacity:.55"><td class="n">' + sh + tag + '</td><td class="n" colspan="5"><small>' + (d.today ? 'היום — פתוח' : 'עוד לא') + '</small></td></tr>';
       var r = d.row, def = burn(r) - r.kcal, ok = function (c) { return c ? ' class="n score__mark--ok"' : ' class="n score__mark--no"'; };
-      return '<tr><td class="n">' + sh + tag + (isDry(r) ? '' : ' 🍷') + '</td><td class="n">' + n0(r.kcal) + '</td><td' + ok(def >= cfg.plannedDeficit) + '>' + (def >= 0 ? '' : '+') + n0(Math.abs(def)) + '</td>' +
-        '<td' + ok(Math.round(r.proteinG || 0) >= protT) + '>' + n0(r.proteinG || 0) + '</td><td' + ok(r.steps >= goal.steps) + '>' + n0(r.steps) + '</td><td class="n">' + n0(r.fatG || 0) + '</td></tr>';
+      return '<tr><td class="n">' + sh + tag + (isDry(r) ? '' : ' 🍷') + '</td><td' + ok(r.kcal <= goal.kcal) + '>' + n0(r.kcal) + '</td><td' + ok(def >= cfg.plannedDeficit) + '>' + (def >= 0 ? '' : '+') + n0(Math.abs(def)) + '</td>' +
+        '<td' + ok(Math.round(r.proteinG || 0) >= protT) + '>' + n0(r.proteinG || 0) + '</td><td' + ok(r.steps >= goal.steps) + '>' + n0(r.steps) + '</td><td' + ok(Math.round(r.fatG || 0) <= (typeof t.fatG === 'number' ? t.fatG : 65)) + '>' + n0(r.fatG || 0) + '</td></tr>';
     }).join('');
     // מה הכי מוריד: לפי הציון של הימים הסגורים בלבד
     var now = closed.length ? scoreWith(function () { return null; }) : null;
