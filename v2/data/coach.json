@@ -12674,7 +12674,11 @@
         }
       ],
       "weightKg": 85.9,
-      "weighTime": "07:30"
+      "weighTime": "07:30",
+      "kcal": 1312,
+      "proteinG": 154.5,
+      "carbG": 88.1,
+      "fatG": 35.7
     }
   ],
   "targets": {
