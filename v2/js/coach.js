@@ -1175,7 +1175,13 @@
    * הבלוק הנוכחי כ"בנק": מה כבר נצבר, מה נשאר לכל יעד, תחזית ציון בשלושה תרחישים,
    * ומה הכי מוריד את הציון. ימי טיול (state.trips) מסומנים.
    */
+  var BLOCK_NS = [3, 4, 5, 6, 7, 10, 14, 21, 28];
   function blockNow(state, N) {
+    if (!N) { N = 14; try { N = parseInt(root.localStorage.getItem('coach.blockNowN'), 10) || 14; } catch (e) { /* בלי אחסון */ } }
+    if (BLOCK_NS.indexOf(N) < 0) N = 14;
+    var chips = '<div class="kpi__chips" style="margin:0 0 10px">' + BLOCK_NS.map(function (k) {
+      return '<button type="button" class="kpi__chip" data-block-now="' + k + '" aria-pressed="' + (k === N) + '">' + k + ' ימים</button>';
+    }).join('') + '</div>';
     var cfg = cfg0(state), t = state.targets || {}, goals = goalsOf(state);
     var rows = (state.rows || []).filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; });
     if (!rows.length) return '';
@@ -1256,7 +1262,7 @@
       nowAgg.lost.slice(0, 2).map(function (l) { return P.esc(l.label) + ' (−' + Math.round(l.pts) + ')'; }).join(' · ') : (closed.length ? 'עד עכשיו: כל היעדים מתקיימים.' : 'עוד אין ימים סגורים בבלוק.');
     var head = '<b>' + N + ' ימים · ' + P.esc(root.Dates.short(iso(a))) + '–' + P.esc(root.Dates.short(iso(b))) + '</b> · ' + closed.length + ' סגורים · ' + open.length + ' פתוחים' + (tripOpen ? ' (מתוכם ' + tripOpen + ' בטיול)' : '');
     return '<details class="fold avg-fold avg-fold--closed" open><summary><span class="avg-fold__t"><span class="avg-fold__h">הבלוק הנוכחי — ' + head + '</span>' +
-      '<span class="avg-fold__s">' + hurt + '</span></span></summary><div class="body">' +
+      '<span class="avg-fold__s">' + hurt + '</span></span></summary><div class="body">' + chips +
       P.card('תחזית לסוף הבלוק', 'הימים הסגורים כמו שהם; הימים הפתוחים לפי התרחיש. טיולים קודמים: ' + (away ? away.n + ' ימים, ממוצע ' + n0(away.kcal) + ' קק״ל' : 'אין'),
         P.table([{ label: 'תרחיש', n: false }, 'ציון', 'גירעון ממוצע', 'קק״ל ממוצע'], [scen])) +
       P.card('הבנק', 'יעד לכל הבלוק · כבר נצבר · נשאר. "ביום" = מה צריך בכל יום פתוח (' + homeOpen + ' בבית' + (tripOpen ? ', ' + tripOpen + ' בטיול' : '') + ').',
@@ -1280,7 +1286,7 @@
         (sc.need ? to100(sc.need) : '') + '</span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
-    return P.section('ציונים', blockNow(state, 14) + closeAll(state) + more +
+    return P.section('ציונים', blockNow(state) + closeAll(state) + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
   }
 
@@ -3396,6 +3402,12 @@
   }
 
   function bindKpi(view) {
+    view.querySelectorAll('[data-block-now]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { root.localStorage.setItem('coach.blockNowN', b.dataset.blockNow); } catch (e) { /* בלי אחסון */ }
+        if (root.App && root.App.setState) root.App.setState({});
+      });
+    });
     view.querySelectorAll('[data-progress-win]').forEach(function (b) {
       b.addEventListener('click', function () {
         try { root.localStorage.setItem('coach.progressWin', b.dataset.progressWin); } catch (e) { /* בלי אחסון */ }
