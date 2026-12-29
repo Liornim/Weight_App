@@ -1263,8 +1263,6 @@
     var head = '<b>' + N + ' ימים · ' + P.esc(root.Dates.short(iso(a))) + '–' + P.esc(root.Dates.short(iso(b))) + '</b> · ' + closed.length + ' סגורים · ' + open.length + ' פתוחים' + (tripOpen ? ' (מתוכם ' + tripOpen + ' בטיול)' : '');
     return '<details class="fold avg-fold avg-fold--closed" open><summary><span class="avg-fold__t"><span class="avg-fold__h">הבלוק הנוכחי — ' + head + '</span>' +
       '<span class="avg-fold__s">' + hurt + '</span></span></summary><div class="body">' + chips +
-      P.card('תחזית לסוף הבלוק', 'הימים הסגורים כמו שהם; הימים הפתוחים לפי התרחיש. טיולים קודמים: ' + (away ? away.n + ' ימים, ממוצע ' + n0(away.kcal) + ' קק״ל' : 'אין'),
-        P.table([{ label: 'תרחיש', n: false }, 'ציון', 'גירעון ממוצע', 'קק״ל ממוצע'], [scen])) +
       P.card('הבנק', 'יעד לכל הבלוק · כבר נצבר · נשאר. "ביום" = מה צריך בכל יום פתוח (' + homeOpen + ' בבית' + (tripOpen ? ', ' + tripOpen + ' בטיול' : '') + ').',
         P.table([{ label: 'יעד', n: false }, 'לבלוק', 'נצבר', 'נשאר', 'ביום'], [bank])) +
       P.card('יום אחרי יום', null, P.table([{ label: 'יום', n: false }, 'קק״ל', 'גירעון', 'חלבון', 'צעדים', 'שומן'], [dayRows])) +
