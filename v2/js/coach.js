@@ -1171,6 +1171,100 @@
       kDefOk: kDef >= MIN, kCapOk: kCap >= MIN, kDef: kDef, kCap: kCap, fat: fatCap, steps: stepsNeed, stepsAt: stepsAt, protein: t.proteinG, protLost: n - protHit, max: Math.round(max) };
   }
 
+  /**
+   * הבלוק הנוכחי כ"בנק": מה כבר נצבר, מה נשאר לכל יעד, תחזית ציון בשלושה תרחישים,
+   * ומה הכי מוריד את הציון. ימי טיול (state.trips) מסומנים.
+   */
+  function blockNow(state, N) {
+    var cfg = cfg0(state), t = state.targets || {}, goals = goalsOf(state);
+    var rows = (state.rows || []).filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; });
+    if (!rows.length) return '';
+    var todayIso = root.Dates.today(), today = dayNum(todayIso), s0 = dayNum(state.startDate || rows[0].date);
+    var a = s0 + Math.floor((today - s0) / N) * N, b = a + N - 1;
+    var iso = function (dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); };
+    var byIso = {}; rows.forEach(function (r) { byIso[r.date] = r; });
+    var trips = state.trips || [];
+    var tripOf = function (d) { return trips.filter(function (x) { return d >= x.from && d <= x.to; })[0] || null; };
+    var burn = function (r) { return cfg.baseBurn + r.steps * cfg.kcalPerStep; };
+    var protT = typeof t.proteinG === 'number' ? t.proteinG : 150;
+    // ימים בבלוק
+    var days = [];
+    for (var x = a; x <= b; x++) { var d = iso(x); days.push({ date: d, row: byIso[d] || null, trip: tripOf(d), today: d === todayIso }); }
+    var closed = days.filter(function (d) { return d.row; }), open = days.filter(function (d) { return !d.row; });
+    // ממוצעים היסטוריים לתרחישים: 28 הימים הסגורים האחרונים (בלי ימי טיול) וימי טיול קודמים
+    var avgOf = function (list) {
+      if (!list.length) return null;
+      var m = function (f) { return list.reduce(function (s, r) { return s + f(r); }, 0) / list.length; };
+      return { kcal: m(function (r) { return r.kcal; }), steps: m(function (r) { return r.steps; }), fatG: m(function (r) { return r.fatG || 0; }),
+        proteinG: m(function (r) { return r.proteinG || 0; }), protHit: m(function (r) { return Math.round(r.proteinG || 0) >= protT ? 1 : 0; }),
+        dry: m(function (r) { return isDry(r) ? 1 : 0; }), n: list.length };
+    };
+    var past = rows.filter(function (r) { return r.date < iso(a); });
+    var home = avgOf(past.filter(function (r) { return !tripOf(r.date); }).slice(-28));
+    var away = avgOf(past.filter(function (r) { return tripOf(r.date); }));
+    var all28 = avgOf(past.slice(-28));
+    var goal = { kcal: typeof t.kcal === 'number' ? t.kcal : 1900, steps: t.stepsGoal || 10000, fatG: typeof t.fatG === 'number' ? Math.min(60, t.fatG) : 60, proteinG: protT, protHit: 1, dry: 1 };
+    // ציון לבלוק מלא: הימים הסגורים כמו שהם + הימים הפתוחים לפי תרחיש
+    var scoreWith = function (pick) {
+      var S = { def: 0, kcal: 0, protein: 0, fat: 0, steps: 0, dry: 0, ph: 0 };
+      closed.forEach(function (d) { var r = d.row; S.def += burn(r) - r.kcal; S.kcal += r.kcal; S.protein += r.proteinG || 0; S.fat += r.fatG || 0; S.steps += r.steps;
+        S.dry += isDry(r) ? 1 : 0; S.ph += Math.round(r.proteinG || 0) >= protT ? 1 : 0; });
+      var ok = true;
+      open.forEach(function (d) { var v = pick(d); if (!v) { ok = false; return; }
+        S.def += cfg.baseBurn + v.steps * cfg.kcalPerStep - v.kcal; S.kcal += v.kcal; S.protein += v.proteinG; S.fat += v.fatG; S.steps += v.steps; S.dry += v.dry; S.ph += v.protHit; });
+      if (!ok) return null;
+      var agg = { def: S.def / N, kcal: S.kcal / N, protein: S.protein / N, fat: S.fat / N, steps: S.steps / N, dry: S.dry / N, protDays: typeof t.proteinG === 'number' ? S.ph / N : undefined };
+      var pts = 0, max = 0, lost = [];
+      goals.forEach(function (g) { var c = g.credit(agg); pts += g.weight * c; max += g.weight; if (c < 1) lost.push({ label: g.label, pts: g.weight * (1 - c) }); });
+      return { score: Math.round(pts / max * 100), agg: agg, lost: lost.sort(function (p, q) { return q.pts - p.pts; }) };
+    };
+    var scen = [
+      { name: 'כמו 28 הימים האחרונים', pick: function () { return all28; } },
+      { name: 'בבית כרגיל, בטיול כמו בטיולים קודמים', pick: function (d) { return d.trip ? away : home; } },
+      { name: 'בבית לפי היעדים, בטיול כמו קודמים', pick: function (d) { return d.trip ? away : goal; } }
+    ].map(function (sc) { var r = scoreWith(sc.pick); return r ? '<tr><td class="n">' + P.esc(sc.name) + '</td><td class="n"><b>' + r.score + '</b>/100</td><td class="n">' + root.Fmt.n(Math.round(r.agg.def), 0) + '</td><td class="n">' + root.Fmt.n(Math.round(r.agg.kcal), 0) + '</td></tr>' : ''; }).join('');
+    // הבנק
+    var n0 = function (v) { return root.Fmt.n(Math.round(v), 0); };
+    var defDone = closed.reduce(function (s, d) { return s + burn(d.row) - d.row.kcal; }, 0);
+    var kcDone = closed.reduce(function (s, d) { return s + d.row.kcal; }, 0);
+    var fatDone = closed.reduce(function (s, d) { return s + (d.row.fatG || 0); }, 0);
+    var stDone = closed.reduce(function (s, d) { return s + d.row.steps; }, 0);
+    var phDone = closed.filter(function (d) { return Math.round(d.row.proteinG || 0) >= protT; }).length;
+    var tripOpen = open.filter(function (d) { return d.trip; }).length, homeOpen = open.length - tripOpen;
+    var bank = [
+      ['גירעון', n0(cfg.plannedDeficit * N), n0(defDone), n0(cfg.plannedDeficit * N - defDone), open.length ? n0((cfg.plannedDeficit * N - defDone) / open.length) + ' ביום' : '—'],
+      ['קלוריות', n0(goal.kcal * N), n0(kcDone), n0(goal.kcal * N - kcDone), open.length ? 'עד ' + n0((goal.kcal * N - kcDone) / open.length) + ' ביום' : '—'],
+      ['שומן (ג׳)', n0((t.fatG || 65) * N), n0(fatDone), n0((t.fatG || 65) * N - fatDone), open.length ? 'עד ' + n0(((t.fatG || 65) * N - fatDone) / open.length) + ' ביום' : '—'],
+      ['צעדים', n0(goal.steps * N), n0(stDone), n0(Math.max(0, goal.steps * N - stDone)), open.length ? n0(Math.max(0, goal.steps * N - stDone) / open.length) + ' ביום' : '—'],
+      ['ימי חלבון ' + protT + '+', String(N), String(phDone), String(N - phDone), closed.length - phDone ? (closed.length - phDone) + ' ימים כבר הוחמצו' : 'אף יום לא הוחמץ']
+    ].map(function (r) { return '<tr><td class="n">' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="n"><b>' + r[3] + '</b></td><td class="n"><small>' + r[4] + '</small></td></tr>'; }).join('');
+    // יום אחרי יום
+    var dayRows = days.map(function (d) {
+      var sh = P.esc(root.Dates.short(d.date)), tag = d.trip ? ' <small>✈️ ' + P.esc(d.trip.name.split(' ')[0]) + '</small>' : '';
+      if (!d.row) return '<tr style="opacity:.55"><td class="n">' + sh + tag + '</td><td class="n" colspan="5"><small>' + (d.today ? 'היום — פתוח' : 'עוד לא') + '</small></td></tr>';
+      var r = d.row, def = burn(r) - r.kcal, ok = function (c) { return c ? ' class="n score__mark--ok"' : ' class="n score__mark--no"'; };
+      return '<tr><td class="n">' + sh + tag + (isDry(r) ? '' : ' 🍷') + '</td><td class="n">' + n0(r.kcal) + '</td><td' + ok(def >= cfg.plannedDeficit) + '>' + (def >= 0 ? '' : '+') + n0(Math.abs(def)) + '</td>' +
+        '<td' + ok(Math.round(r.proteinG || 0) >= protT) + '>' + n0(r.proteinG || 0) + '</td><td' + ok(r.steps >= goal.steps) + '>' + n0(r.steps) + '</td><td class="n">' + n0(r.fatG || 0) + '</td></tr>';
+    }).join('');
+    // מה הכי מוריד: לפי הציון של הימים הסגורים בלבד
+    var now = closed.length ? scoreWith(function () { return null; }) : null;
+    var nowAgg = null;
+    if (closed.length) {
+      var save = open; open = []; var tmpN = N; N = closed.length; nowAgg = scoreWith(function () { return null; }); N = tmpN; open = save;
+    }
+    var hurt = nowAgg && nowAgg.lost.length ? 'עד עכשיו (' + closed.length + ' ' + (closed.length === 1 ? 'יום סגור' : 'ימים סגורים') + ', ציון ' + nowAgg.score + '): הכי מוריד — ' +
+      nowAgg.lost.slice(0, 2).map(function (l) { return P.esc(l.label) + ' (−' + Math.round(l.pts) + ')'; }).join(' · ') : (closed.length ? 'עד עכשיו: כל היעדים מתקיימים.' : 'עוד אין ימים סגורים בבלוק.');
+    var head = '<b>' + N + ' ימים · ' + P.esc(root.Dates.short(iso(a))) + '–' + P.esc(root.Dates.short(iso(b))) + '</b> · ' + closed.length + ' סגורים · ' + open.length + ' פתוחים' + (tripOpen ? ' (מתוכם ' + tripOpen + ' בטיול)' : '');
+    return '<details class="fold avg-fold avg-fold--closed" open><summary><span class="avg-fold__t"><span class="avg-fold__h">הבלוק הנוכחי — ' + head + '</span>' +
+      '<span class="avg-fold__s">' + hurt + '</span></span></summary><div class="body">' +
+      P.card('תחזית לסוף הבלוק', 'הימים הסגורים כמו שהם; הימים הפתוחים לפי התרחיש. טיולים קודמים: ' + (away ? away.n + ' ימים, ממוצע ' + n0(away.kcal) + ' קק״ל' : 'אין'),
+        P.table([{ label: 'תרחיש', n: false }, 'ציון', 'גירעון ממוצע', 'קק״ל ממוצע'], [scen])) +
+      P.card('הבנק', 'יעד לכל הבלוק · כבר נצבר · נשאר. "ביום" = מה צריך בכל יום פתוח (' + homeOpen + ' בבית' + (tripOpen ? ', ' + tripOpen + ' בטיול' : '') + ').',
+        P.table([{ label: 'יעד', n: false }, 'לבלוק', 'נצבר', 'נשאר', 'ביום'], [bank])) +
+      P.card('יום אחרי יום', null, P.table([{ label: 'יום', n: false }, 'קק״ל', 'גירעון', 'חלבון', 'צעדים', 'שומן'], [dayRows])) +
+      '</div></details>';
+  }
+
   function scorecard() {
     var state = read();
     var s3 = scoresOf(state, 3);
@@ -1186,7 +1280,7 @@
         (sc.need ? to100(sc.need) : '') + '</span></summary>' +
         '<div class="body">' + scoreBlock(sc, 'דף ציונים — ' + N + ' ימים') + '</div></details>';
     }).join('');
-    return P.section('ציונים', closeAll(state) + more +
+    return P.section('ציונים', blockNow(state, 14) + closeAll(state) + more +
       P.hint('רק ימים סגורים (עם צעדים). הבלוקים קבועים ולא זזים; בלוק נספר רק כשכל הימים בו סגורים. גירעון לפי החשבון הנוכחי: ' + root.Fmt.n(cfg0(state).baseBurn, 0) + ' + צעדים × ' + cfg0(state).kcalPerStep + '.'));
   }
 

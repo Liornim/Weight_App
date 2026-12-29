@@ -12628,6 +12628,13 @@
       "to": "2026-12-08",
       "budgetKcal": 3200,
       "stepsAssumed": 6000
+    },
+    {
+      "name": "ליסבון 30/12–6/1",
+      "from": "2026-12-30",
+      "to": "2027-01-06",
+      "budgetKcal": 3000,
+      "stepsAssumed": 12000
     }
   ],
   "catchup": {
