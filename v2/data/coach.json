@@ -12552,7 +12552,12 @@
       ],
       "weightKg": 85.9,
       "weighTime": "07:39",
-      "steps": 9371
+      "steps": 10043
+    },
+    {
+      "date": "2026-12-29",
+      "steps": 243,
+      "meals": []
     }
   ],
   "targets": {
