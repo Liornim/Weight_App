@@ -1197,8 +1197,11 @@
     var cls = d.rem <= 2 ? 'ok' : d.rem <= 6 ? 'part' : 'no'; // לפי מספר הימים הפתוחים: 1–2 ירוק, 3–6 צהוב, 7+ אדום
     var today = root.Dates.today(), cur = sc.blocks.filter(function (b) { return b.date <= today && b.to >= today; })[0];
     var now = cur ? Math.round(cur.pts) : null; // הציון של הבלוק הנוכחי עד עכשיו (כמו בטבלה למטה)
+    var done = sc.blocks.filter(function (b) { return b.full && b.to < today; });
+    var last = done.length ? done.reduce(function (x, y) { return y.to > x.to ? y : x; }) : null; // הבלוק המלא האחרון שנסגר
     return ' <span class="score__mark--' + cls + '" style="font-weight:600;font-size:inherit">· ' + d.closed + ' סגורים · ' + d.rem + ' ' + (d.rem === 1 ? 'פתוח' : 'פתוחים') + '</span>' +
-      '<span class="avg-fold__left"> · בלוק נוכחי ' + (now === null ? '—' : now) + '</span>';
+      '<span class="avg-fold__left"> · בלוק נוכחי ' + (now === null ? '—' : now) + '</span>' +
+      (last ? '<span class="avg-fold__left"> · אחרון שנסגר <bdi dir="ltr">' + P.esc(root.Dates.short(last.date)) + '–' + P.esc(root.Dates.short(last.to)) + '</bdi>: <b>' + Math.round(last.pts) + '</b></span>' : '');
   }
 
   /** מה צריך כדי שהבלוק הנוכחי ייסגר על 100, או למה זה כבר לא אפשרי */
