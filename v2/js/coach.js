@@ -1243,7 +1243,7 @@
       ['שומן (ג׳)', n0((t.fatG || 65) * N), n0(fatDone), n0((t.fatG || 65) * N - fatDone), open.length ? 'עד ' + n0(((t.fatG || 65) * N - fatDone) / open.length) + ' ביום' : '—'],
       ['צעדים', n0(goal.steps * N), n0(stDone), n0(Math.max(0, goal.steps * N - stDone)), open.length ? n0(Math.max(0, goal.steps * N - stDone) / open.length) + ' ביום' : '—'],
       ['ימי חלבון ' + protT + '+', String(N), String(phDone), String(N - phDone), closed.length - phDone ? (closed.length - phDone) + ' ימים כבר הוחמצו' : 'אף יום לא הוחמץ']
-    ].map(function (r) { return '<tr><td class="n">' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="n"><b>' + r[3] + '</b></td><td class="n"><small>' + r[4] + '</small></td></tr>'; }).join('');
+    ].map(function (r) { return '<tr><td class="n">' + r[0] + '</td><td class="n">' + r[4] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="n"><b>' + r[3] + '</b></td></tr>'; }).join('');
     // יום אחרי יום
     var dayRows = days.map(function (d) {
       var sh = P.esc(root.Dates.short(d.date)), tag = d.trip ? ' <small>✈️ ' + P.esc(d.trip.name.split(' ')[0]) + '</small>' : '';
@@ -1264,7 +1264,7 @@
     return '<details class="fold avg-fold avg-fold--closed" open><summary><span class="avg-fold__t"><span class="avg-fold__h">הבלוק הנוכחי — ' + head + '</span>' +
       '<span class="avg-fold__s">' + hurt + '</span></span></summary><div class="body">' + chips +
       P.card('הבנק', 'יעד לכל הבלוק · כבר נצבר · נשאר. "ביום" = מה צריך בכל יום פתוח (' + homeOpen + ' בבית' + (tripOpen ? ', ' + tripOpen + ' בטיול' : '') + ').',
-        P.table([{ label: 'יעד', n: false }, 'לבלוק', 'נצבר', 'נשאר', 'ביום'], [bank])) +
+        P.table([{ label: 'יעד', n: false }, 'ביום', 'לבלוק', 'נצבר', 'נשאר'], [bank])) +
       P.card('יום אחרי יום', null, P.table([{ label: 'יום', n: false }, 'קק״ל', 'גירעון', 'חלבון', 'צעדים', 'שומן'], [dayRows])) +
       '</div></details>';
   }
@@ -1274,7 +1274,9 @@
     var s3 = scoresOf(state, 3);
     if (!s3.days.length) return P.section('ציונים', P.card(null, null, P.empty('עוד אין ימים סגורים.')));
     // חלונות נוספים, מקופלים: אותו חישוב בבלוקים באורכים אחרים
-    var more = [3, 4, 5, 6, 7, 10, 14, 21, 28].map(function (N) {
+    var selN = 14;
+    try { selN = parseInt(root.localStorage.getItem('coach.blockNowN'), 10) || 14; } catch (e) { /* בלי אחסון */ }
+    var more = [selN].map(function (N) {
       var sc = scoresOf(state, N);
       if (!sc.days.length) return '';
       var E = expOf(sc);
