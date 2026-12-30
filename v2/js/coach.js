@@ -2002,7 +2002,7 @@
     var base = before.length ? before.reduce(function (a, r) { return a + r.weightKg; }, 0) / before.length : null;
     var days = [], d = trip.from;
     while (d <= trip.to) { days.push(d); d = new Date(dayNum(d) * 864e5 + 864e5).toISOString().slice(0, 10); }
-    var sum = 0, lastW = null, lastWDate = null, n = 0;
+    var sum = 0, lastW = null, lastWDate = null, n = 0, bsum = 0, budget = typeof trip.budgetKcal === 'number' ? trip.budgetKcal : null;
     var body = days.map(function (dt, i) {
       var r = byDate[dt];
       var hasFood = r && (r.meals || []).length;
@@ -2012,10 +2012,11 @@
       var label = sd(dt) + ' <small>יום ' + (i + 1) + '</small>';
       if (!hasFood) return '<tr' + (dt > today ? ' style="opacity:.5"' : '') + '><td class="n">' + label + '</td><td class="n">' + wCell + '</td><td class="n" colspan="6"><small>' + (dt === today ? 'היום — עוד לא נרשם אוכל' : dt > today ? 'עוד לא' : 'לא נרשם') + '</small></td></tr>';
       var k = kcalOf(r), st = typeof r.steps === 'number' ? r.steps : 0, burn = cfg.baseBurn + st * cfg.kcalPerStep, bal = k - burn, pr = protOf(r), dr = drinksOf(r);
-      sum += bal; n++;
+      sum += bal; n++; if (budget) bsum += budget - k;
       var cls = function (ok) { return ' class="n score__mark--' + (ok ? 'ok' : 'no') + '"'; };
       return '<tr><td class="n">' + label + (dt === today ? ' <small class="muted">(פתוח)</small>' : '') + '</td><td class="n">' + wCell + '</td><td class="n">' + n0(k) + '</td><td class="n">' + n0(burn) + '</td>' +
-        '<td' + cls(bal <= 0) + '>' + (bal > 0 ? '+' : '−') + n0(bal) + '</td><td' + cls(pr >= TRIP_PROT) + '>' + n0(pr) + '</td><td class="n">' + root.Fmt.n(st, 0) + '</td><td class="n">' + (dr || '—') + '</td></tr>';
+        '<td' + cls(bal <= 0) + '>' + (bal > 0 ? '+' : '−') + n0(bal) + '</td><td' + cls(pr >= TRIP_PROT) + '>' + n0(pr) + '</td><td class="n">' + root.Fmt.n(st, 0) + '</td><td class="n">' + (dr || '—') + '</td>' +
+        (budget ? '<td' + cls(k <= budget) + '>' + (k <= budget ? 'נשארו ' : 'חריגה ') + n0(budget - k) + '</td>' : '') + '</tr>';
     }).join('');
     var pay = sum > 0 ? Math.ceil(sum / TRIP_PAYBACK) : 0;
     // הבנק שלפני הטיול: הגירעון המצטבר ב-14 הימים הסגורים שלפניו, וכמה ממנו הטיול כבר קיזז
@@ -2032,9 +2033,11 @@
       tile('גירעון שבועיים לפני הטיול', pre.length ? (preDef >= 0 ? '' : '+') + n0(preDef) : '—',
         pre.length ? sd(pre[0].date) + '–' + sd(pre[pre.length - 1].date) + ' (' + pre.length + ' ימים) · הטיול קיזז ' + n0(used) + (preDef > 0 ? ' (' + Math.round(used / preDef * 100) + '%)' : '') + ' · נשאר ' + n0(left) : 'אין ימים סגורים',
         pre.length ? 'score__mark--' + (left > 0 ? 'ok' : 'no') : '') + '</div>';
-    var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'], [body]);
+    var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'].concat(budget ? ['מול ' + n0(budget)] : []), [body]);
+    if (budget) tiles = tiles.replace(/<\/div>$/, '') + tile('תקציב יומי ' + n0(budget), n ? (bsum >= 0 ? 'נשארו ' : 'חריגה ') + n0(bsum) : n0(budget * days.length),
+      n ? 'מצטבר מול התקציב ב-' + n + ' ' + (n === 1 ? 'יום' : 'ימים') : 'לכל הטיול (' + days.length + ' ימים)', n ? 'score__mark--' + (bsum >= 0 ? 'ok' : 'no') : '') + '</div>';
     return P.card(P.esc(trip.name) + (/\d/.test(trip.name) ? '' : ' — ' + sd(trip.from) + '–' + sd(trip.to)),
-      'היעד: לא מעל השריפה (לפי הצעדים) · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
+      (budget ? 'תקציב: ' + n0(budget) + ' ביום' + (trip.budgetNote ? ' (' + P.esc(trip.budgetNote) + ')' : '') : 'היעד: לא מעל השריפה (לפי הצעדים)') + ' · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
   }
 
   function tripLiveTab() {
