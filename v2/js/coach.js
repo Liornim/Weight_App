@@ -2055,7 +2055,7 @@
       var days = '<div class="trip__days"><div><h4>בנסיעה (+ עודף / − גירעון)</h4>' + perTrip + '</div>' +
         (perAfter ? '<div><h4>אחרי (סגרת)</h4>' + perAfter + '</div>' : '') + '</div>';
       return P.card(trip.name || 'נסיעה', when + ' · סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי, עד שהעודף נסגר.', big + chart + days + (op ? '<p class="hint" style="margin-top:8px">היום הפתוח נכלל זמנית: מה שנאכל עד עכשיו מול ' + root.Fmt.n(op.steps, 0) + ' צעדים. מתעדכן עם כל רישום.</p>' : ''));
-    }).join('');
+    }).reverse().join(''); // החדשה ראשונה
     return P.section('נסיעה', html + P.hint('יום פתוח בנסיעה נכלל זמנית לפי מה שנרשם עד עכשיו, ומתעדכן עד שהוא נסגר.'));
   }
 
