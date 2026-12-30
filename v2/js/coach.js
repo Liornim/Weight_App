@@ -1979,6 +1979,56 @@
    * טאב נסיעה (פשוט): לכל נסיעה שהסתיימה — כמה עודף היה בה (אכלת מעל השריפה), וכמה ממנו כבר סגרת
    * בימים שאחריה (גירעון מול השריפה). שני פסים: סה״כ עודף מול סגרתי, ופירוט לפי ימים.
    */
+  /**
+   * הטיול הנוכחי (או הקרוב): שלושה מספרים למעלה — עודף מצטבר, ימי פיצוי, משקל מול הבסיס —
+   * וטבלה של יום אחרי יום. היעד: לא לאכול מעל השריפה (לפי הצעדים). חלבון 120.
+   */
+  var TRIP_PROT = 120, TRIP_PAYBACK = 600;
+  function tripLive(state) {
+    var cfg = cfg0(state), today = root.Dates.today();
+    var trips = (state.trips || []).slice().sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+    var trip = trips.filter(function (t) { return t.from <= today && t.to >= today; })[0] ||
+      trips.filter(function (t) { return t.from > today; })[0] ||
+      trips.filter(function (t) { return t.to < today && dayNum(today) - dayNum(t.to) <= 3; }).pop();
+    if (!trip) return '';
+    var n0 = function (v) { return root.Fmt.n(Math.round(Math.abs(v)), 0); };
+    var sd = function (x) { return P.esc(root.Dates.short(x)); };
+    var all = state.rows || [], byDate = {}; all.forEach(function (r) { byDate[r.date] = r; });
+    var kcalOf = function (r) { return typeof r.kcal === 'number' ? r.kcal : (r.meals || []).reduce(function (a, m) { return a + (typeof m.kcal === 'number' ? m.kcal : 0); }, 0); };
+    var protOf = function (r) { return typeof r.proteinG === 'number' ? r.proteinG : (r.meals || []).reduce(function (a, m) { return a + (m.proteinG || 0); }, 0); };
+    var drinksOf = function (r) { return (r.meals || []).reduce(function (a, m) { return a + (m.items || []).filter(function (i) { return i.cat === 'alcohol' && i.kcal > 0; }).length; }, 0); };
+    // בסיס משקל: ממוצע 7 השקילות האחרונות לפני הטיול
+    var before = all.filter(function (r) { return r.date < trip.from && typeof r.weightKg === 'number'; }).slice(-7);
+    var base = before.length ? before.reduce(function (a, r) { return a + r.weightKg; }, 0) / before.length : null;
+    var days = [], d = trip.from;
+    while (d <= trip.to) { days.push(d); d = new Date(dayNum(d) * 864e5 + 864e5).toISOString().slice(0, 10); }
+    var sum = 0, lastW = null, lastWDate = null, n = 0;
+    var body = days.map(function (dt, i) {
+      var r = byDate[dt];
+      var hasFood = r && (r.meals || []).length;
+      var w = r && typeof r.weightKg === 'number' ? r.weightKg : null;
+      if (w !== null) { lastW = w; lastWDate = dt; }
+      var wCell = w === null ? '—' : root.Fmt.n(w, 1) + (base !== null ? '<small> (' + (w - base >= 0 ? '+' : '−') + root.Fmt.n(Math.abs(w - base), 1) + ')</small>' : '');
+      var label = sd(dt) + ' <small>יום ' + (i + 1) + '</small>';
+      if (!hasFood) return '<tr' + (dt > today ? ' style="opacity:.5"' : '') + '><td class="n">' + label + '</td><td class="n">' + wCell + '</td><td class="n" colspan="6"><small>' + (dt === today ? 'היום — עוד לא נרשם אוכל' : dt > today ? 'עוד לא' : 'לא נרשם') + '</small></td></tr>';
+      var k = kcalOf(r), st = typeof r.steps === 'number' ? r.steps : 0, burn = cfg.baseBurn + st * cfg.kcalPerStep, bal = k - burn, pr = protOf(r), dr = drinksOf(r);
+      sum += bal; n++;
+      var cls = function (ok) { return ' class="n score__mark--' + (ok ? 'ok' : 'no') + '"'; };
+      return '<tr><td class="n">' + label + (dt === today ? ' <small class="muted">(פתוח)</small>' : '') + '</td><td class="n">' + wCell + '</td><td class="n">' + n0(k) + '</td><td class="n">' + n0(burn) + '</td>' +
+        '<td' + cls(bal <= 0) + '>' + (bal > 0 ? '+' : '−') + n0(bal) + '</td><td' + cls(pr >= TRIP_PROT) + '>' + n0(pr) + '</td><td class="n">' + root.Fmt.n(st, 0) + '</td><td class="n">' + (dr || '—') + '</td></tr>';
+    }).join('');
+    var pay = sum > 0 ? Math.ceil(sum / TRIP_PAYBACK) : 0;
+    var tile = function (h, v, sub, cls) { return '<div class="kpi__tile" style="flex:1;min-width:140px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08)"><div style="font-size:12px;opacity:.75">' + h + '</div><div style="font-size:26px;font-weight:700" class="' + (cls || '') + '">' + v + '</div><div style="font-size:12px;opacity:.75">' + sub + '</div></div>'; };
+    var tiles = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+      tile('עודף מצטבר בטיול', n ? (sum > 0 ? '+' : '−') + n0(sum) : '—', n ? n + ' ' + (n === 1 ? 'יום' : 'ימים') + ' עם אוכל רשום' : 'עוד אין ימים', n ? 'score__mark--' + (sum > 0 ? 'no' : 'ok') : '') +
+      tile('פיצוי אחרי הטיול', n ? (pay ? pay + ' ' + (pay === 1 ? 'יום' : 'ימים') : 'אין צורך') : '—', 'בגירעון ' + n0(TRIP_PAYBACK) + ' ליום', n ? 'score__mark--' + (pay ? 'no' : 'ok') : '') +
+      tile('משקל מול הבסיס', lastW !== null && base !== null ? (lastW - base >= 0 ? '+' : '−') + root.Fmt.n(Math.abs(lastW - base), 1) : '—',
+        (base !== null ? 'בסיס ' + root.Fmt.n(base, 2) + ' (ממוצע 7 לפני)' : 'אין בסיס') + (lastW !== null ? ' · אחרון ' + root.Fmt.n(lastW, 1) + ' ב-' + sd(lastWDate) : ''), lastW !== null && base !== null ? 'score__mark--' + (lastW - base > 0 ? 'no' : 'ok') : '') + '</div>';
+    var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'], [body]);
+    return P.card(P.esc(trip.name) + ' — ' + sd(trip.from) + '–' + sd(trip.to),
+      'היעד: לא מעל השריפה (לפי הצעדים) · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
+  }
+
   function tripTab() {
     var state = read(), cfg = cfg0(state);
     var trips = (state.trips || []).slice().sort(function (a, b) { return a.from < b.from ? -1 : 1; });
@@ -2056,7 +2106,7 @@
         (perAfter ? '<div><h4>אחרי (סגרת)</h4>' + perAfter + '</div>' : '') + '</div>';
       return P.card(trip.name || 'נסיעה', when + ' · סה״כ מול השריפה (2,150 + צעדים × 0.045), בלי יעד 550. סגירה = גירעון בימים שאחרי, עד שהעודף נסגר.', big + chart + days + (op ? '<p class="hint" style="margin-top:8px">היום הפתוח נכלל זמנית: מה שנאכל עד עכשיו מול ' + root.Fmt.n(op.steps, 0) + ' צעדים. מתעדכן עם כל רישום.</p>' : ''));
     }).reverse().join(''); // החדשה ראשונה
-    return P.section('נסיעה', html + P.hint('יום פתוח בנסיעה נכלל זמנית לפי מה שנרשם עד עכשיו, ומתעדכן עד שהוא נסגר.'));
+    return P.section('נסיעה', tripLive(state) + html + P.hint('יום פתוח בנסיעה נכלל זמנית לפי מה שנרשם עד עכשיו, ומתעדכן עד שהוא נסגר.'));
   }
 
   function tripTabOld() {
