@@ -2018,12 +2018,20 @@
         '<td' + cls(bal <= 0) + '>' + (bal > 0 ? '+' : '−') + n0(bal) + '</td><td' + cls(pr >= TRIP_PROT) + '>' + n0(pr) + '</td><td class="n">' + root.Fmt.n(st, 0) + '</td><td class="n">' + (dr || '—') + '</td></tr>';
     }).join('');
     var pay = sum > 0 ? Math.ceil(sum / TRIP_PAYBACK) : 0;
+    // הבנק שלפני הטיול: הגירעון המצטבר ב-14 הימים הסגורים שלפניו, וכמה ממנו הטיול כבר קיזז
+    var preFrom = new Date(dayNum(trip.from) * 864e5 - 14 * 864e5).toISOString().slice(0, 10);
+    var pre = all.filter(function (r) { return r.date >= preFrom && r.date < trip.from && typeof r.kcal === 'number' && typeof r.steps === 'number'; });
+    var preDef = pre.reduce(function (a, r) { return a + (cfg.baseBurn + r.steps * cfg.kcalPerStep - r.kcal); }, 0);
+    var used = sum > 0 ? Math.min(sum, Math.max(0, preDef)) : 0, left = Math.max(0, preDef) - used;
     var tile = function (h, v, sub, cls) { return '<div class="kpi__tile" style="flex:1;min-width:140px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08)"><div style="font-size:12px;opacity:.75">' + h + '</div><div style="font-size:26px;font-weight:700" class="' + (cls || '') + '">' + v + '</div><div style="font-size:12px;opacity:.75">' + sub + '</div></div>'; };
     var tiles = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
       tile('עודף מצטבר בטיול', n ? (sum > 0 ? '+' : '−') + n0(sum) : '—', n ? n + ' ' + (n === 1 ? 'יום' : 'ימים') + ' עם אוכל רשום' : 'עוד אין ימים', n ? 'score__mark--' + (sum > 0 ? 'no' : 'ok') : '') +
       tile('פיצוי אחרי הטיול', n ? (pay ? pay + ' ' + (pay === 1 ? 'יום' : 'ימים') : 'אין צורך') : '—', 'בגירעון ' + n0(TRIP_PAYBACK) + ' ליום', n ? 'score__mark--' + (pay ? 'no' : 'ok') : '') +
       tile('משקל מול הבסיס', lastW !== null && base !== null ? (lastW - base >= 0 ? '+' : '−') + root.Fmt.n(Math.abs(lastW - base), 1) : '—',
-        (base !== null ? 'בסיס ' + root.Fmt.n(base, 2) + ' (ממוצע 7 לפני)' : 'אין בסיס') + (lastW !== null ? ' · אחרון ' + root.Fmt.n(lastW, 1) + ' ב-' + sd(lastWDate) : ''), lastW !== null && base !== null ? 'score__mark--' + (lastW - base > 0 ? 'no' : 'ok') : '') + '</div>';
+        (base !== null ? 'בסיס ' + root.Fmt.n(base, 2) + ' (ממוצע 7 לפני)' : 'אין בסיס') + (lastW !== null ? ' · אחרון ' + root.Fmt.n(lastW, 1) + ' ב-' + sd(lastWDate) : ''), lastW !== null && base !== null ? 'score__mark--' + (lastW - base > 0 ? 'no' : 'ok') : '') +
+      tile('גירעון שבועיים לפני הטיול', pre.length ? (preDef >= 0 ? '' : '+') + n0(preDef) : '—',
+        pre.length ? sd(pre[0].date) + '–' + sd(pre[pre.length - 1].date) + ' (' + pre.length + ' ימים) · הטיול קיזז ' + n0(used) + (preDef > 0 ? ' (' + Math.round(used / preDef * 100) + '%)' : '') + ' · נשאר ' + n0(left) : 'אין ימים סגורים',
+        pre.length ? 'score__mark--' + (left > 0 ? 'ok' : 'no') : '') + '</div>';
     var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'], [body]);
     return P.card(P.esc(trip.name) + (/\d/.test(trip.name) ? '' : ' — ' + sd(trip.from) + '–' + sd(trip.to)),
       'היעד: לא מעל השריפה (לפי הצעדים) · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
