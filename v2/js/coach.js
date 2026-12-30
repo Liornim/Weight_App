@@ -2070,7 +2070,6 @@
         steps: typeof r.steps === 'number' ? r.steps : (trip.stepsAssumed || 6700) };
     };
     var html = trips.map(function (trip, i) {
-      if (trip.to >= today) return ''; // הטיול הפעיל מוצג למעלה (tripLive)
       var tripDays = rows.filter(function (r) { return r.date >= trip.from && r.date <= trip.to; });
       if (trip.from > today) {
         return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to), '<div class="trip__sum">עוד לא התחילה.</div>');
