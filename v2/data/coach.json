@@ -12683,7 +12683,9 @@
     {
       "date": "2026-12-30",
       "steps": 336,
-      "meals": []
+      "meals": [],
+      "weightKg": 85.4,
+      "weighTime": "07:33"
     }
   ],
   "targets": {
