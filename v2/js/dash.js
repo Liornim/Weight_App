@@ -582,13 +582,13 @@
    */
   var TABS = [
     { value: 'home', label: 'ראשי' },
+    { value: 'tripLive', label: 'טיול' },
     { value: 'progress', label: 'התקדמות' },
     { value: 'kpi', label: 'מדדים' },
     { value: 'comp', label: 'פיצויים' },
     { value: 'weight', label: 'משקל' },
     { value: 'score', label: 'ציונים' },
     { value: 'history', label: 'היסטוריה' },
-    { value: 'tripLive', label: 'טיול' },
     { value: 'trip', label: 'נסיעה' },
     { value: 'meals', label: 'ארוחות' },
     { value: 'groups', label: 'קבוצות' },
