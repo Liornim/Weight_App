@@ -12683,7 +12683,30 @@
     {
       "date": "2026-12-30",
       "steps": 336,
-      "meals": [],
+      "meals": [
+        {
+          "time": "09:14",
+          "name": "שייק חלבון שוקולד",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "אבקת חלבון שוקולד 55 ג׳ (377 קק״ל / 73 ג׳ ל-100 ג׳)",
+              "kcal": 207,
+              "proteinG": 40.2,
+              "carbG": 4.5,
+              "fatG": 3.3
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "נשקל; לפי התווית",
+          "kcalLow": 207,
+          "kcalHigh": 207,
+          "kcal": 207,
+          "proteinG": 40.2,
+          "carbG": 4.5,
+          "fatG": 3.3
+        }
+      ],
       "weightKg": 85.4,
       "weighTime": "07:33"
     }
