@@ -2025,7 +2025,7 @@
       tile('משקל מול הבסיס', lastW !== null && base !== null ? (lastW - base >= 0 ? '+' : '−') + root.Fmt.n(Math.abs(lastW - base), 1) : '—',
         (base !== null ? 'בסיס ' + root.Fmt.n(base, 2) + ' (ממוצע 7 לפני)' : 'אין בסיס') + (lastW !== null ? ' · אחרון ' + root.Fmt.n(lastW, 1) + ' ב-' + sd(lastWDate) : ''), lastW !== null && base !== null ? 'score__mark--' + (lastW - base > 0 ? 'no' : 'ok') : '') + '</div>';
     var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'], [body]);
-    return P.card(P.esc(trip.name) + ' — ' + sd(trip.from) + '–' + sd(trip.to),
+    return P.card(P.esc(trip.name) + (/\d/.test(trip.name) ? '' : ' — ' + sd(trip.from) + '–' + sd(trip.to)),
       'היעד: לא מעל השריפה (לפי הצעדים) · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
   }
 
@@ -2065,6 +2065,7 @@
         steps: typeof r.steps === 'number' ? r.steps : (trip.stepsAssumed || 6700) };
     };
     var html = trips.map(function (trip, i) {
+      if (trip.to >= today) return ''; // הטיול הפעיל מוצג למעלה (tripLive)
       var tripDays = rows.filter(function (r) { return r.date >= trip.from && r.date <= trip.to; });
       if (trip.from > today) {
         return P.card(trip.name || 'נסיעה', sd(trip.from) + '–' + sd(trip.to), '<div class="trip__sum">עוד לא התחילה.</div>');
