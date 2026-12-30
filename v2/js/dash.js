@@ -588,6 +588,7 @@
     { value: 'weight', label: 'משקל' },
     { value: 'score', label: 'ציונים' },
     { value: 'history', label: 'היסטוריה' },
+    { value: 'tripLive', label: 'טיול' },
     { value: 'trip', label: 'נסיעה' },
     { value: 'meals', label: 'ארוחות' },
     { value: 'groups', label: 'קבוצות' },
@@ -639,6 +640,7 @@
       : state.tab === 'score' ? root.Coach.scorecard()
       : state.tab === 'comp' ? root.Coach.compTab()
       : state.tab === 'catchup' ? root.Coach.catchupTab()
+      : state.tab === 'tripLive' ? root.Coach.tripLiveTab()
       : state.tab === 'trip' ? root.Coach.tripTab()
       : state.tab === 'history' ? root.Coach.historyTab()
       : state.tab === 'sync' ? root.Coach.syncTab()
