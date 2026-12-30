@@ -12705,6 +12705,66 @@
           "proteinG": 40.2,
           "carbG": 4.5,
           "fatG": 3.3
+        },
+        {
+          "time": "12:14",
+          "name": "קוקטייל London (טרקלין אל על)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "קוקטייל ג׳ין, מלפפון, ורדים, ארל גריי — כוס אחת",
+              "kcal": 150,
+              "proteinG": 0,
+              "carbG": 8,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונה, לא נשקל",
+          "kcalLow": 130,
+          "kcalHigh": 160,
+          "kcal": 150,
+          "proteinG": 0,
+          "carbG": 8,
+          "fatG": 0
+        },
+        {
+          "time": "12:23",
+          "name": "סלט טונה וירקות (טרקלין אל על)",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "סלט טונה עם מיונז ~180 ג׳ (טווח 150–220; ~190 קק״ל / 17 ג׳ ל-100 ג׳)",
+              "kcal": 340,
+              "proteinG": 31,
+              "carbG": 3,
+              "fatG": 23
+            },
+            {
+              "cat": "veg",
+              "name": "סלט קצוץ מלפפון ועגבנייה ~150 ג׳ עם מעט שמן",
+              "kcal": 55,
+              "proteinG": 1,
+              "carbG": 7,
+              "fatG": 3
+            },
+            {
+              "cat": "veg",
+              "name": "3 מקלות גזר ~90 ג׳",
+              "kcal": 35,
+              "proteinG": 1,
+              "carbG": 7,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות, לא נשקל; עיקר אי הוודאות בכמות המיונז ובמשקל הטונה",
+          "kcalLow": 355,
+          "kcalHigh": 540,
+          "kcal": 430,
+          "proteinG": 33,
+          "carbG": 17,
+          "fatG": 26
         }
       ],
       "weightKg": 85.4,
