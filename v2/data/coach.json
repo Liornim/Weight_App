@@ -13146,6 +13146,44 @@
           "proteinG": 44.5,
           "carbG": 42,
           "fatG": 35.2
+        },
+        {
+          "time": "16:30",
+          "name": "Time Out Market — 2 קוקטיילים ושרימפס (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "Old Fashioned",
+              "kcal": 180,
+              "proteinG": 0,
+              "carbG": 8,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "נגרוני עם מזקל במקום ג׳ין",
+              "kcal": 200,
+              "proteinG": 0,
+              "carbG": 14,
+              "fatG": 0
+            },
+            {
+              "cat": "fried",
+              "name": "שרימפס בפנקו מטוגן — 4 גדולים, בלי הרוטב (Confraria do Sushi)",
+              "kcal": 360,
+              "proteinG": 22,
+              "carbG": 24,
+              "fatG": 19
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונה ומתכונים סטנדרטיים; הנחה: 4 השרימפס נאכלו, בלי רוטב המיונז",
+          "kcalLow": 620,
+          "kcalHigh": 860,
+          "kcal": 740,
+          "proteinG": 22,
+          "carbG": 46,
+          "fatG": 19
         }
       ],
       "weightKg": 86.4,
