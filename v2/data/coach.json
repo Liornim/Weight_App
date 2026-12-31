@@ -13169,21 +13169,29 @@
             },
             {
               "cat": "fried",
-              "name": "שרימפס בפנקו מטוגן — 4 גדולים, בלי הרוטב (Confraria do Sushi)",
+              "name": "שרימפס בפנקו מטוגן — 4 גדולים, עם הרוטב (Confraria do Sushi)",
               "kcal": 360,
               "proteinG": 22,
               "carbG": 24,
               "fatG": 19
+            },
+            {
+              "cat": "fat",
+              "name": "רוטב מיונז חריף (ספייסי מיו) של השרימפס — כל הכמות בצלחת (~45 ג׳)",
+              "kcal": 300,
+              "proteinG": 0.5,
+              "carbG": 3,
+              "fatG": 32
             }
           ],
           "basis": "estimate",
-          "basisNote": "הערכה מתמונה ומתכונים סטנדרטיים; הנחה: 4 השרימפס נאכלו, בלי רוטב המיונז",
-          "kcalLow": 620,
-          "kcalHigh": 860,
-          "kcal": 740,
-          "proteinG": 22,
-          "carbG": 46,
-          "fatG": 19
+          "basisNote": "הערכה מתמונה ומתכונים סטנדרטיים; 4 השרימפס נאכלו עם כל הרוטב",
+          "kcalLow": 840,
+          "kcalHigh": 1220,
+          "kcal": 1040,
+          "proteinG": 22.5,
+          "carbG": 49,
+          "fatG": 51
         }
       ],
       "weightKg": 86.4,
