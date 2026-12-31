@@ -12962,7 +12962,70 @@
     },
     {
       "date": "2026-12-31",
-      "meals": [],
+      "meals": [
+        {
+          "time": "09:45",
+          "name": "ארוחת בוקר במלון (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "protein",
+              "name": "ביצה קשה שלמה + חלבון של ביצה שנייה",
+              "kcal": 92,
+              "proteinG": 10,
+              "carbG": 0.5,
+              "fatG": 5.3
+            },
+            {
+              "cat": "meat",
+              "name": "פרושוטו ~25 ג׳",
+              "kcal": 70,
+              "proteinG": 7,
+              "carbG": 0,
+              "fatG": 4.5
+            },
+            {
+              "cat": "dairy",
+              "name": "גבינה לבנה עם עשבי תיבול ~35 ג׳",
+              "kcal": 75,
+              "proteinG": 4,
+              "carbG": 1,
+              "fatG": 6
+            },
+            {
+              "cat": "dairy",
+              "name": "פרוסת גבינה צהובה ~20 ג׳",
+              "kcal": 70,
+              "proteinG": 5,
+              "carbG": 0,
+              "fatG": 5.5
+            },
+            {
+              "cat": "protein",
+              "name": "2 פרוסות חזה הודו/עוף ~45 ג׳",
+              "kcal": 50,
+              "proteinG": 9,
+              "carbG": 1,
+              "fatG": 1
+            },
+            {
+              "cat": "veg",
+              "name": "עגבנייה ומלפפון",
+              "kcal": 25,
+              "proteinG": 1,
+              "carbG": 5,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונה, לא נשקל; בייקון לא נאכל, ביצה שנייה רק החלבון",
+          "kcalLow": 330,
+          "kcalHigh": 450,
+          "kcal": 382,
+          "proteinG": 36,
+          "carbG": 7.5,
+          "fatG": 22.3
+        }
+      ],
       "weightKg": 86.4,
       "weighTime": "07:55"
     }
