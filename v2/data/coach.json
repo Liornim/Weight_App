@@ -13120,16 +13120,32 @@
               "proteinG": 2,
               "carbG": 17,
               "fatG": 7
+            },
+            {
+              "cat": "grains",
+              "name": "פאד תאי — כמה טעימות קטנות (~45 ג׳)",
+              "kcal": 70,
+              "proteinG": 2,
+              "carbG": 10,
+              "fatG": 2.5
+            },
+            {
+              "cat": "alcohol",
+              "name": "בירה Tulipa 40 ס״ל (Super Bock, 40 קק״ל ל-100 מ״ל)",
+              "kcal": 160,
+              "proteinG": 0,
+              "carbG": 12,
+              "fatG": 0
             }
           ],
           "basis": "estimate",
           "basisNote": "הערכה מתמונות וקבלה; משקל הפילה לפי המוכרת; צ׳יפס לפי מה שנשאר בצלחת",
-          "kcalLow": 460,
-          "kcalHigh": 660,
-          "kcal": 550,
-          "proteinG": 42.5,
-          "carbG": 20,
-          "fatG": 32.7
+          "kcalLow": 660,
+          "kcalHigh": 930,
+          "kcal": 780,
+          "proteinG": 44.5,
+          "carbG": 42,
+          "fatG": 35.2
         }
       ],
       "weightKg": 86.4,
