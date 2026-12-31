@@ -13032,6 +13032,28 @@
           "proteinG": 54.5,
           "carbG": 9.5,
           "fatG": 25.8
+        },
+        {
+          "time": "11:48",
+          "name": "בירה Super Bock 500 מ״ל (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "Super Bock 500 מ״ל, 5.2%",
+              "kcal": 200,
+              "proteinG": 0,
+              "carbG": 15,
+              "fatG": 0
+            }
+          ],
+          "basis": "exact",
+          "basisNote": "תווית: 40 קק״ל ל-100 מ״ל",
+          "kcalLow": 200,
+          "kcalHigh": 200,
+          "kcal": 200,
+          "proteinG": 0,
+          "carbG": 15,
+          "fatG": 0
         }
       ],
       "weightKg": 86.4,
