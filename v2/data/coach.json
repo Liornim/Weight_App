@@ -13017,11 +13017,11 @@
             },
             {
               "cat": "meat",
-              "name": "4 פרוסות האם/נקניק (fiambre) ~100 ג׳ — תוספת",
+              "name": "תוספת: 2 פרוסות הודו + 2 פרוסות האם (~100 ג׳)",
               "kcal": 110,
-              "proteinG": 17,
+              "proteinG": 18.5,
               "carbG": 2,
-              "fatG": 4
+              "fatG": 3.5
             }
           ],
           "basis": "estimate",
@@ -13029,9 +13029,9 @@
           "kcalLow": 420,
           "kcalHigh": 580,
           "kcal": 492,
-          "proteinG": 53,
+          "proteinG": 54.5,
           "carbG": 9.5,
-          "fatG": 26.3
+          "fatG": 25.8
         }
       ],
       "weightKg": 86.4,
