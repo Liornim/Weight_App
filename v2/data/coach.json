@@ -13076,6 +13076,60 @@
           "proteinG": 4,
           "carbG": 30,
           "fatG": 13
+        },
+        {
+          "time": "15:45",
+          "name": "צהריים Time Out Market — פילה + צ׳יפס (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "meat",
+              "name": "פילה בקר 160 ג׳ (נא) — Bife à Portuguesa, Café de São Bento",
+              "kcal": 250,
+              "proteinG": 33,
+              "carbG": 0,
+              "fatG": 12
+            },
+            {
+              "cat": "meat",
+              "name": "פרוסת פרשוטו מעל ~22 ג׳",
+              "kcal": 65,
+              "proteinG": 7,
+              "carbG": 0,
+              "fatG": 4.5
+            },
+            {
+              "cat": "veg",
+              "name": "שום מטוגן",
+              "kcal": 15,
+              "proteinG": 0.5,
+              "carbG": 2,
+              "fatG": 0.7
+            },
+            {
+              "cat": "fat",
+              "name": "רוטב חמאה/יין שנדבק לבשר (רוב הרוטב נשאר)",
+              "kcal": 80,
+              "proteinG": 0,
+              "carbG": 1,
+              "fatG": 8.5
+            },
+            {
+              "cat": "fried",
+              "name": "צ׳יפס ~14 אצבעות (~50 ג׳)",
+              "kcal": 140,
+              "proteinG": 2,
+              "carbG": 17,
+              "fatG": 7
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה מתמונות וקבלה; משקל הפילה לפי המוכרת; צ׳יפס לפי מה שנשאר בצלחת",
+          "kcalLow": 460,
+          "kcalHigh": 660,
+          "kcal": 550,
+          "proteinG": 42.5,
+          "carbG": 20,
+          "fatG": 32.7
         }
       ],
       "weightKg": 86.4,
