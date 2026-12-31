@@ -12925,6 +12925,36 @@
           "proteinG": 4,
           "carbG": 24,
           "fatG": 14
+        },
+        {
+          "time": "23:00",
+          "name": "Monkey Mash — 2 קוקטיילים (שעון ליסבון, שעה משוערת)",
+          "items": [
+            {
+              "cat": "alcohol",
+              "name": "Old Fashioned על מזקל (~60 מ״ל מזקל + סירופ)",
+              "kcal": 180,
+              "proteinG": 0,
+              "carbG": 8,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "לונג איילנד עם קולה זירו (~75 מ״ל אלכוהול + טריפל סק וחמוץ-מתוק)",
+              "kcal": 230,
+              "proteinG": 0,
+              "carbG": 14,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה לפי מתכונים סטנדרטיים; השעה לא נמסרה",
+          "kcalLow": 350,
+          "kcalHigh": 500,
+          "kcal": 410,
+          "proteinG": 0,
+          "carbG": 22,
+          "fatG": 0
         }
       ],
       "weightKg": 85.4,
