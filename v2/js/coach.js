@@ -1981,9 +1981,9 @@
    */
   /**
    * הטיול הנוכחי (או הקרוב): שלושה מספרים למעלה — עודף מצטבר, ימי פיצוי, משקל מול הבסיס —
-   * וטבלה של יום אחרי יום. היעד: לא לאכול מעל השריפה (לפי הצעדים). חלבון 120.
+   * וטבלה של יום אחרי יום. היעד: לא לאכול מעל השריפה (לפי הצעדים). חלבון 150.
    */
-  var TRIP_PROT = 120, TRIP_PAYBACK = 600;
+  var TRIP_PROT = 150, TRIP_PAYBACK = 600;
   function tripLive(state) {
     var cfg = cfg0(state), today = root.Dates.today();
     var trips = (state.trips || []).slice().sort(function (a, b) { return a.from < b.from ? -1 : 1; });
