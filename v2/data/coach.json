@@ -13014,16 +13014,24 @@
               "proteinG": 1,
               "carbG": 5,
               "fatG": 0
+            },
+            {
+              "cat": "meat",
+              "name": "4 פרוסות האם/נקניק (fiambre) ~100 ג׳ — תוספת",
+              "kcal": 110,
+              "proteinG": 17,
+              "carbG": 2,
+              "fatG": 4
             }
           ],
           "basis": "estimate",
           "basisNote": "הערכה מתמונה, לא נשקל; בייקון לא נאכל, ביצה שנייה רק החלבון",
-          "kcalLow": 330,
-          "kcalHigh": 450,
-          "kcal": 382,
-          "proteinG": 36,
-          "carbG": 7.5,
-          "fatG": 22.3
+          "kcalLow": 420,
+          "kcalHigh": 580,
+          "kcal": 492,
+          "proteinG": 53,
+          "carbG": 9.5,
+          "fatG": 26.3
         }
       ],
       "weightKg": 86.4,
