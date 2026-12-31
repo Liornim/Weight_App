@@ -13115,11 +13115,11 @@
             },
             {
               "cat": "fried",
-              "name": "צ׳יפס ~14 אצבעות (~50 ג׳)",
-              "kcal": 140,
-              "proteinG": 2,
-              "carbG": 17,
-              "fatG": 7
+              "name": "צ׳יפס — כל הצלחת (~160 ג׳, ~45 אצבעות)",
+              "kcal": 450,
+              "proteinG": 5,
+              "carbG": 55,
+              "fatG": 22
             },
             {
               "cat": "grains",
@@ -13140,12 +13140,12 @@
           ],
           "basis": "estimate",
           "basisNote": "הערכה מתמונות וקבלה; משקל הפילה לפי המוכרת; צ׳יפס לפי מה שנשאר בצלחת",
-          "kcalLow": 660,
-          "kcalHigh": 930,
-          "kcal": 780,
-          "proteinG": 44.5,
-          "carbG": 42,
-          "fatG": 35.2
+          "kcalLow": 930,
+          "kcalHigh": 1270,
+          "kcal": 1090,
+          "proteinG": 47.5,
+          "carbG": 80,
+          "fatG": 50.2
         },
         {
           "time": "16:30",
@@ -13188,7 +13188,7 @@
       ],
       "weightKg": 86.4,
       "weighTime": "07:55",
-      "steps": 18760
+      "steps": 18911
     }
   ],
   "targets": {
