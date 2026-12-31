@@ -13054,6 +13054,28 @@
           "proteinG": 0,
           "carbG": 15,
           "fatG": 0
+        },
+        {
+          "time": "12:40",
+          "name": "פסטל דה בלם (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "snacks",
+              "name": "פסטל דה בלם — 1 יח׳ (~65 ג׳)",
+              "kcal": 250,
+              "proteinG": 4,
+              "carbG": 30,
+              "fatG": 13
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "הערכה לפי גודל מקובל של פסטל בלם; בלי אבקת סוכר (לא צוין)",
+          "kcalLow": 220,
+          "kcalHigh": 300,
+          "kcal": 250,
+          "proteinG": 4,
+          "carbG": 30,
+          "fatG": 13
         }
       ],
       "weightKg": 86.4,
