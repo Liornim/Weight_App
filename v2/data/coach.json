@@ -13434,6 +13434,28 @@
           "kcalHigh": 560,
           "basis": "estimate",
           "basisNote": "נגרוני פורטוגלי בתפריט ברבוסה, ~260 לכוס (עם פורט)"
+        },
+        {
+          "name": "לונג איילנד עם זירו (שעון ליסבון)",
+          "time": "20:48",
+          "items": [
+            {
+              "name": "לונג איילנד עם קולה זירו",
+              "cat": "alcohol",
+              "kcal": 230,
+              "proteinG": 0,
+              "carbG": 10,
+              "fatG": 0
+            }
+          ],
+          "kcal": 230,
+          "proteinG": 0,
+          "carbG": 10,
+          "fatG": 0,
+          "kcalLow": 180,
+          "kcalHigh": 280,
+          "basis": "estimate",
+          "basisNote": "5 משקאות חריפים ~75 מ״ל + טריפל סק + ליים/סירופ, קולה זירו. כמו ב־30.12"
         }
       ],
       "weightKg": 87.0,
