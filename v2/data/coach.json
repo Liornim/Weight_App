@@ -13404,6 +13404,36 @@
           "kcalHigh": 340,
           "basis": "estimate",
           "basisNote": "מתמונה, חצי לפי המשתמש. שלמה ~550/9 (תפריט ברבוסה)"
+        },
+        {
+          "name": "2 נגרוני (שעון ליסבון)",
+          "time": "19:37",
+          "items": [
+            {
+              "name": "נגרוני",
+              "cat": "alcohol",
+              "kcal": 260,
+              "proteinG": 0,
+              "carbG": 16,
+              "fatG": 0
+            },
+            {
+              "name": "נגרוני",
+              "cat": "alcohol",
+              "kcal": 260,
+              "proteinG": 0,
+              "carbG": 16,
+              "fatG": 0
+            }
+          ],
+          "kcal": 520,
+          "proteinG": 0,
+          "carbG": 32,
+          "fatG": 0,
+          "kcalLow": 400,
+          "kcalHigh": 560,
+          "basis": "estimate",
+          "basisNote": "נגרוני פורטוגלי בתפריט ברבוסה, ~260 לכוס (עם פורט)"
         }
       ],
       "weightKg": 87.0,
