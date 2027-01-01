@@ -2012,7 +2012,7 @@
       var label = sd(dt) + ' <small>יום ' + (i + 1) + '</small>';
       if (!hasFood) return '<tr' + (dt > today ? ' style="opacity:.5"' : '') + '><td class="n">' + label + '</td><td class="n">' + wCell + '</td><td class="n" colspan="6"><small>' + (dt === today ? 'היום — עוד לא נרשם אוכל' : dt > today ? 'עוד לא' : 'לא נרשם') + '</small></td></tr>';
       var k = kcalOf(r), st = typeof r.steps === 'number' ? r.steps : 0, burn = cfg.baseBurn + st * cfg.kcalPerStep, bal = k - burn, pr = protOf(r), dr = drinksOf(r);
-      sum += bal; n++; if (budget) bsum += budget - k;
+      if (dt < today) { sum += bal; n++; if (budget) bsum += budget - k; } // רק ימים שנסגרו
       var cls = function (ok) { return ' class="n score__mark--' + (ok ? 'ok' : 'no') + '"'; };
       return '<tr><td class="n">' + label + (dt === today ? ' <small class="muted">(פתוח)</small>' : '') + '</td><td class="n">' + wCell + '</td><td class="n">' + n0(k) + '</td><td class="n">' + n0(burn) + '</td>' +
         '<td' + cls(bal <= 0) + '>' + (bal > 0 ? '+' : '−') + n0(bal) + '</td><td' + cls(pr >= TRIP_PROT) + '>' + n0(pr) + '</td><td class="n">' + root.Fmt.n(st, 0) + '</td><td class="n">' + (dr || '—') + '</td>' +
@@ -2026,7 +2026,7 @@
     var used = sum > 0 ? Math.min(sum, Math.max(0, preDef)) : 0, left = Math.max(0, preDef) - used;
     var tile = function (h, v, sub, cls) { return '<div class="kpi__tile" style="flex:1;min-width:140px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08)"><div style="font-size:12px;opacity:.75">' + h + '</div><div style="font-size:26px;font-weight:700" class="' + (cls || '') + '">' + v + '</div><div style="font-size:12px;opacity:.75">' + sub + '</div></div>'; };
     var tiles = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
-      tile('עודף מצטבר בטיול', n ? (sum > 0 ? '+' : '−') + n0(sum) : '—', n ? n + ' ' + (n === 1 ? 'יום' : 'ימים') + ' עם אוכל רשום' : 'עוד אין ימים', n ? 'score__mark--' + (sum > 0 ? 'no' : 'ok') : '') +
+      tile('עודף מצטבר בטיול', n ? (sum > 0 ? '+' : '−') + n0(sum) : '—', n ? n + ' ' + (n === 1 ? 'יום סגור' : 'ימים סגורים') + ', בלי היום' : 'עוד אין יום סגור', n ? 'score__mark--' + (sum > 0 ? 'no' : 'ok') : '') +
       tile('פיצוי אחרי הטיול', n ? (pay ? pay + ' ' + (pay === 1 ? 'יום' : 'ימים') : 'אין צורך') : '—', 'בגירעון ' + n0(TRIP_PAYBACK) + ' ליום', n ? 'score__mark--' + (pay ? 'no' : 'ok') : '') +
       tile('משקל מול הבסיס', lastW !== null && base !== null ? (lastW - base >= 0 ? '+' : '−') + root.Fmt.n(Math.abs(lastW - base), 1) : '—',
         (base !== null ? 'בסיס ' + root.Fmt.n(base, 2) + ' (ממוצע 7 לפני)' : 'אין בסיס') + (lastW !== null ? ' · אחרון ' + root.Fmt.n(lastW, 1) + ' ב-' + sd(lastWDate) : ''), lastW !== null && base !== null ? 'score__mark--' + (lastW - base > 0 ? 'no' : 'ok') : '') +
@@ -2035,7 +2035,7 @@
         pre.length ? 'score__mark--' + (left > 0 ? 'ok' : 'no') : '') + '</div>';
     var table = P.table([{ label: 'יום', n: false }, 'משקל', 'אכלת', 'שריפה', 'מאזן', 'חלבון', 'צעדים', 'משקאות'].concat(budget ? ['מול ' + n0(budget)] : []), [body]);
     if (budget) tiles = tiles.replace(/<\/div>$/, '') + tile('תקציב יומי ' + n0(budget), n ? (bsum >= 0 ? 'נשארו ' : 'חריגה ') + n0(bsum) : n0(budget * days.length),
-      n ? 'מצטבר מול התקציב ב-' + n + ' ' + (n === 1 ? 'יום' : 'ימים') : 'לכל הטיול (' + days.length + ' ימים)', n ? 'score__mark--' + (bsum >= 0 ? 'ok' : 'no') : '') + '</div>';
+      n ? 'מצטבר מול התקציב ב-' + n + ' ' + (n === 1 ? 'יום סגור' : 'ימים סגורים') : 'לכל הטיול (' + days.length + ' ימים)', n ? 'score__mark--' + (bsum >= 0 ? 'ok' : 'no') : '') + '</div>';
     return P.card(P.esc(trip.name) + (/\d/.test(trip.name) ? '' : ' — ' + sd(trip.from) + '–' + sd(trip.to)),
       (budget ? 'תקציב: ' + n0(budget) + ' ביום' + (trip.budgetNote ? ' (' + P.esc(trip.budgetNote) + ')' : '') : 'היעד: לא מעל השריפה (לפי הצעדים)') + ' · חלבון ' + TRIP_PROT + ' · משקל: מגמה, לא שקילה בודדת. קפיצה בימים הראשונים היא בעיקר מים ואוכל.', tiles + table);
   }
