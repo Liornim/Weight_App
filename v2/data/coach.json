@@ -13266,13 +13266,14 @@
       ],
       "weightKg": 86.4,
       "weighTime": "07:55",
-      "steps": 20388
+      "steps": 25089
     },
     {
       "date": "2027-01-01",
       "meals": [],
       "weightKg": 87.0,
-      "weighTime": "07:34"
+      "weighTime": "07:34",
+      "steps": 2607
     }
   ],
   "targets": {
