@@ -13192,6 +13192,68 @@
           "proteinG": 22.5,
           "carbG": 49,
           "fatG": 51
+        },
+        {
+          "time": "22:00",
+          "name": "ארוחת סילבסטר — מסעדה גאורגית Karater (שעון ליסבון)",
+          "items": [
+            {
+              "cat": "grains",
+              "name": "לחם גבינה גאורגי (Adjaruli לפי הקבלה, עגול 8 משולשים) — חצי מנה, ~4 משולשים",
+              "kcal": 650,
+              "proteinG": 25,
+              "carbG": 70,
+              "fatG": 29
+            },
+            {
+              "cat": "fried",
+              "name": "קרוקטי גבינה — חצי מנה",
+              "kcal": 200,
+              "proteinG": 8,
+              "carbG": 14,
+              "fatG": 12
+            },
+            {
+              "cat": "meat",
+              "name": "צ׳קפולי, תבשיל כבש — חצי מנה",
+              "kcal": 325,
+              "proteinG": 18,
+              "carbG": 6,
+              "fatG": 25
+            },
+            {
+              "cat": "alcohol",
+              "name": "קוקטייל הבית Karater",
+              "kcal": 200,
+              "proteinG": 0,
+              "carbG": 15,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "2 כוסות יין גאורגי",
+              "kcal": 230,
+              "proteinG": 0,
+              "carbG": 6,
+              "fatG": 0
+            },
+            {
+              "cat": "alcohol",
+              "name": "ג׳ין טוניק",
+              "kcal": 170,
+              "proteinG": 0,
+              "carbG": 14,
+              "fatG": 0
+            }
+          ],
+          "basis": "estimate",
+          "basisNote": "לפי הקבלה לשניים; אוכל מחולק חצי-חצי; 2 מתוך 3 כוסות היין; ג׳ין טוניק לפי המשתמש (לא בקבלה). חינקלי ורולדות חציל שבתמונות לא מופיעים בקבלה ולא נרשמו",
+          "kcalLow": 1450,
+          "kcalHigh": 2150,
+          "kcal": 1775,
+          "proteinG": 51,
+          "carbG": 125,
+          "fatG": 66
         }
       ],
       "weightKg": 86.4,
