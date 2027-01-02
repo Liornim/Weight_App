@@ -13,13 +13,13 @@
       Store = root.Store, P = root.Parts, Chart = root.Chart;
 
   var COLORS = {
-    brand: '#12857C',
-    brandLite: '#1DB5A6',
-    good: '#2E9E6B',
-    warn: '#E07A34',
-    bad: '#C8385A',
-    violet: '#6B4FE0',
-    faint: 'rgba(18,133,124,0.28)'
+    brand: '#5EE0B0',
+    brandLite: '#5EE0B0',
+    good: '#5EE0B0',
+    warn: '#F5B15B',
+    bad: '#FF8C7E',
+    violet: '#A996FF',
+    faint: 'rgba(94,224,176,0.32)'
   };
 
   var BASIS = [{ value: 'adaptive', days: null, label: 'הכל' }].concat(

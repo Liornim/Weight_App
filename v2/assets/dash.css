@@ -1653,3 +1653,81 @@ details.comph[open] > summary { padding-bottom: 6px; }
 
 /* the tab strip: a soft edge shows there are more tabs */
 .tabs { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); scroll-padding-inline: 28px; }
+
+/* ---- V179: direction A, "instrument panel" ----
+ * One dark surface for the whole site (no light paper around dark cards), Rubik for Hebrew and digits
+ * (tabular figures, no monospace costume), one mint signal for "on plan" and a coral for "over".
+ */
+:root {
+  --ink:        #EAF1F5;
+  --ink-soft:   #A9BBC7;
+  --ink-faint:  #8497A5;
+  --paper:      #0B141D;
+  --card:       #13212D;
+  --card-2:     #182A38;
+  --rule:       #223543;
+  --deep:       #0B141D;
+  --brand:      #5EE0B0;
+  --brand-lite: #5EE0B0;
+  --good:       #5EE0B0;
+  --good-bg:    rgba(94,224,176,0.14);
+  --warn:       #F5B15B;
+  --warn-bg:    rgba(245,177,91,0.14);
+  --bad:        #FF8C7E;
+  --bad-bg:     rgba(255,140,126,0.14);
+  --violet:     #A996FF;
+  --violet-bg:  rgba(169,150,255,0.14);
+  --shadow:     none;
+  --shadow-lg:  0 12px 32px rgba(0,0,0,0.45);
+  --mono: 'Rubik', system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { font-family: 'Rubik', system-ui, sans-serif; font-variant-numeric: tabular-nums; background: var(--paper); color: var(--ink); }
+::selection { background: rgba(94,224,176,.35); color: #fff; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* one column, one surface: every block sits on the same gutter with the same edge */
+.card, details.fold { background: var(--card); border: 1px solid var(--rule); box-shadow: none; }
+.today, .cumul { margin: 12px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; }
+.cumul { background: var(--card); }
+.top { margin: 12px 0 0; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); }
+
+/* numbers: Rubik with tabular figures instead of a monospace face */
+.today__hero strong, .cumul__big, .cumul__verdict bdi, .today__of bdi, .num, .cumul__v, .wavg b { font-family: 'Rubik', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.today__gauge--main .today__hero strong { font-size: 64px; font-weight: 600; letter-spacing: -0.03em; }
+.today__bar { height: 6px; background: var(--rule); }
+.today__gauge--main .today__bar { height: 10px; }
+.today__bar i { background: var(--good); }
+.today__gauge--over .today__bar i { background: var(--bad); }
+.today__steps input { min-height: 40px; font-size: 16px; font-family: 'Rubik', sans-serif; background: var(--card-2); border-color: var(--rule); }
+
+/* the tab strip and the buttons */
+.tabs { background: var(--card); border: 1px solid var(--rule); box-shadow: none; }
+.tab { color: var(--ink-soft); }
+.tab[aria-pressed='true'] { background: var(--brand); color: #07241A; }
+.export__btn { background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); }
+.export__btn:active { background: var(--card-2); }
+.chip { background: var(--card-2); border-color: var(--rule); color: var(--ink-soft); }
+.chip[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #07241A; }
+input, select, textarea { background: var(--card-2); color: var(--ink); border-color: var(--rule); }
+.kpi__sel option { color: var(--ink); background: var(--card); }
+.ver { color: var(--ink-faint); font-weight: 400; }
+
+/* Hebrew labels keep their natural spacing */
+.headline .k, .section > h2, th.n { letter-spacing: 0; text-transform: none; font-family: 'Rubik', system-ui, sans-serif; }
+
+/* tables and small text on the dark surface */
+table.t th { color: var(--ink-soft); border-color: var(--rule); }
+table.t td { border-color: var(--rule); }
+td small, .mavg small, .meals__range, td .trend__d { color: var(--ink-faint); }
+.basis__legend, .meals__basis, .forecast__facts, .mlegend { color: var(--ink-soft); }
+.forecast__facts b { color: var(--ink); }
+.basis__bar, .mbar, .score__bar { background: var(--rule); }
+.split__good, td .trend__d--good, .mcell--good, .score__cell--good b, .score__mark--ok, .avg-def--good { color: var(--good); }
+.split__bad, td .trend__d--bad, .mcell--bad, .score__cell--bad b, .score__mark--no, .avg-def--bad { color: var(--bad); }
+.score__cell--warn b, .score__mark--part { color: var(--warn); }
+.comp__chip--ok { background: var(--good-bg); color: var(--good); }
+.comp__chip--no { background: var(--bad-bg); color: var(--bad); }
+.grid-line { stroke: rgba(255,255,255,.08); }
+.axis-label { fill: var(--ink-faint); }
