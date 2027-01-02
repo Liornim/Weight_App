@@ -11,9 +11,9 @@
   var Dates = root.Dates, Store = root.Store, Fmt = root.Fmt;
 
   var App = {
-    BUILD: 'v177',
+    BUILD: 'v178',
     // גרסה גלויה למשתמש, עולה באחד בכל עדכון שמשנה את האתר
-    VERSION: 'V177',
+    VERSION: 'V178',
     state: {
       date: Dates.today(),
       tab: 'home',         // הטאב הראשי נפתח ראשון
@@ -54,6 +54,17 @@
     root.Chart.sweep();
     root.Dash.render(elements.view, App.state);
     wire();
+    showActiveTab();
+  }
+
+  /** הפס של הטאבים נבנה מחדש בכל רינדור: מגלגלים אותו כך שהטאב הנבחר נראה */
+  function showActiveTab() {
+    var nav = elements.view.querySelector('.tabs');
+    var on = nav && nav.querySelector('[aria-pressed="true"]');
+    if (!on) return;
+    var a = on.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (a.left >= b.left && a.right <= b.right) return;
+    nav.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
   }
 
   function wire() {

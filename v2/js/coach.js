@@ -264,21 +264,24 @@
   }
 
   /** שורה גדולה: כמה נאכל, כמה היעד וכמה נשאר */
-  function gauge(label, unit, eaten, target, doneWhenFull) {
+  // size: 'main' (המספר הראשי של היום), 'sub' (שורה משנית) או ריק (בתוך רשת קטנה)
+  function gauge(label, unit, eaten, target, doneWhenFull, size) {
     var value = eaten || 0;
     var left = target - value;
     var pct = Math.max(0, Math.min(100, Math.round(value / target * 100)));
-    var note = left >= 0
-      ? 'נשארו ' + root.Fmt.n(left, 0) + ' ' + unit
-      : (doneWhenFull ? 'עברת את היעד ב-' : 'מעל היעד ב-') + root.Fmt.n(-left, 0) + ' ' + unit;
+    var verb = left >= 0 ? 'נשארו' : (doneWhenFull ? 'עברת את היעד ב-' : 'מעל היעד ב-');
     var over = left < 0 && !doneWhenFull;
-    return '<div class="today__gauge' + (over ? ' today__gauge--over' : '') + '">' +
-      '<div class="today__label">' + P.esc(label) + '</div>' +
-      '<div class="today__num"><strong>' + root.Fmt.n(value, 0) + '</strong>' +
-        '<span> / ' + root.Fmt.n(target, 0) + ' ' + unit + '</span></div>' +
+    return '<div class="today__gauge' + (size ? ' today__gauge--' + size : '') + (over ? ' today__gauge--over' : '') + '">' +
+      '<div class="today__head"><span class="today__label">' + P.esc(label) + '</span>' +
+        '<span class="today__of"><bdi dir="ltr">' + root.Fmt.n(value, 0) + ' / ' + root.Fmt.n(target, 0) + '</bdi> ' + unit + '</span></div>' +
+      heroLine(verb, Math.abs(left), unit) +
       '<div class="today__bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="today__left">' + P.esc(note) + '</div>' +
     '</div>';
+  }
+  /** המספר הגדול: מה שנשאר (או כמה מעל), עם המילה והיחידה צמודות */
+  function heroLine(verb, n, unit) {
+    return '<div class="today__hero"><span class="today__verb">' + P.esc(verb) + '</span>' +
+      '<strong><bdi dir="ltr">' + root.Fmt.n(n, 0) + '</bdi></strong><span class="today__unit">' + unit + '</span></div>';
   }
 
   /**
@@ -510,6 +513,7 @@
         '<text class="cumul__axis" x="' + (L - 6) + '" y="' + (y(g) + 4).toFixed(1) + '">' + signed(g) + '</text>';
     }
     var month = '';
+    var every = Math.max(1, Math.ceil(16 / step)); // תווית יום רק כשיש לה מקום: בערך 16 פיקסלים לתווית
     var bars = daily.map(function (d, i) {
       var y0 = y(0), y1 = y(d.value);
       var parts = String(d.date).split('-');
@@ -518,7 +522,7 @@
         (x(i) - barW / 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' +
         barW.toFixed(1) + '" height="' + Math.max(Math.abs(y1 - y0), 1).toFixed(1) + '" rx="3">' +
         '<title>' + P.esc(root.Dates.short(d.date)) + ': ' + (d.value <= 0 ? 'גירעון ' : 'עודף ') + n0(d.value) + '</title></rect>' +
-        '<text class="cumul__tick" x="' + x(i).toFixed(1) + '" y="' + (H - B + 14) + '">' + Number(parts[2]) + '</text>' +
+        ((daily.length - 1 - i) % every === 0 ? '<text class="cumul__tick" x="' + x(i).toFixed(1) + '" y="' + (H - B + 14) + '">' + Number(parts[2]) + '</text>' : '') +
         (showMonth ? '<text class="cumul__tick cumul__tick--month" x="' + x(i).toFixed(1) + '" y="' + (H - B + 27) + '">' + ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'][Number(parts[1]) - 1] + '</text>' : '');
     }).join('');
     var line = avg.map(function (v, i) {
@@ -601,20 +605,20 @@
       '<div class="cumul__row"><h2 class="cumul__title">המצטבר שלי</h2>' +
         '<span class="cumul__stamp">מצטבר, ' + b.days + ' ימים סגורים</span></div>' +
       '<div class="cumul__head">' +
+        '<div class="cumul__verdict cumul__verdict--' + (onPlan ? 'good' : 'bad') + '">' +
+          (onPlan ? 'לפני התוכנית ב-' : 'מאחורי התוכנית ב-') + '<bdi dir="ltr">' + fmt(b.gap) + '</bdi> קק״ל <span>(' + kgText(b.gap) + ')</span></div>' +
         '<span class="cumul__label">מאזן קלוריות</span>' +
-        '<span class="cumul__big cumul__big--' + (b.total <= 0 ? 'good' : 'bad') + '">' + fmt(b.total) + '</span>' +
+        '<span class="cumul__balance"><span class="cumul__big cumul__big--' + (b.total <= 0 ? 'good' : 'bad') + '"><bdi dir="ltr">' + fmt(b.total) + '</bdi></span>' +
+          '<span class="cumul__bigunit">קק״ל ' + (b.total <= 0 ? 'גירעון' : 'עודף') + '</span></span>' +
         '<span class="cumul__kg cumul__kg--' + (b.total <= 0 ? 'good' : 'bad') + '">' + kgText(b.total) + ' ' +
           (b.total <= 0 ? 'ירידה' : 'עלייה') + ' בשומן, לפי החשבון</span>' +
         (function () {
           var r = deficitRange(rows, cfg);
           return r && r.low !== r.high ? '<span class="cumul__range">טווח לפי דיוק הרישום: ' + rangeText(r) + '</span>' : '';
         })() +
-        '<span class="cumul__unit">קק״ל ' + (b.total <= 0 ? 'גירעון' : 'עודף') +
-          ' · ממוצע ' + fmt(avg) + ' ' + (avg <= 0 ? 'גירעון' : 'עודף') + ' ליום, תוכנית ' +
+        '<span class="cumul__unit">ממוצע ' + fmt(avg) + ' ' + (avg <= 0 ? 'גירעון' : 'עודף') + ' ליום, תוכנית ' +
           fmt(cfg.plannedDeficit) + ' גירעון</span>' +
       '</div>' +
-      '<div class="cumul__pill cumul__pill--' + (onPlan ? 'good' : 'bad') + '">' +
-        (onPlan ? 'לפני התוכנית ב-' : 'מאחורי התוכנית ב-') + fmt(b.gap) + ' קק״ל (' + kgText(b.gap) + ')</div>' +
       balanceChart(daily, cfg.plannedDeficit) +
       recentGapLine(daily, cfg) +
       (tiles.length ? '<div class="cumul__tiles">' + tiles.join('') + '</div>' : '') +
@@ -2579,12 +2583,9 @@
   }
   function breakEvenInner(be) {
     var pct = be.max > 0 ? Math.max(0, Math.min(100, Math.round(be.eaten / be.max * 100))) : 0;
-    var note = be.left >= 0 ? 'נשארו ' + root.Fmt.n(be.left, 0) + ' קק״ל עד נקודת האיזון'
-      : 'מעל נקודת האיזון ב-' + root.Fmt.n(-be.left, 0) + ' קק״ל';
-    return '<div class="today__num"><strong>' + root.Fmt.n(be.eaten, 0) + '</strong>' +
-        '<span> / ' + root.Fmt.n(be.max, 0) + ' קק״ל</span></div>' +
+    return (be.left >= 0 ? heroLine('נשארו', be.left, 'קק״ל עד נקודת האיזון') : heroLine('מעל נקודת האיזון ב-', -be.left, 'קק״ל')) +
       '<div class="today__bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="today__left">' + P.esc(note) + '</div>';
+      '<div class="today__of"><bdi dir="ltr">' + root.Fmt.n(be.eaten, 0) + ' / ' + root.Fmt.n(be.max, 0) + '</bdi> קק״ל</div>';
   }
   function breakEvenBlock(row, rows, cfg) {
     if (!cfg || typeof cfg.baseBurn !== 'number') return '';
@@ -2677,7 +2678,7 @@
     if (!H) return '';
     var sh = function (d) { return root.Dates.short(d); };
     return ' · ' + (H.diff <= 0 ? 'ירידה ' : 'עלייה ') + root.Fmt.n(Math.abs(H.diff), 2) + ' ק״ג' +
-      ' <bdi dir="ltr" style="white-space:nowrap">(' + P.esc(sh(H.from1)) + '–' + P.esc(sh(H.to1)) + ' מול ' + P.esc(sh(H.from2)) + '–' + P.esc(sh(H.to2)) + ')</bdi>';
+      ' <span class="today__halves">(<bdi dir="ltr">' + P.esc(sh(H.from1)) + '–' + P.esc(sh(H.to1)) + '</bdi> מול <bdi dir="ltr">' + P.esc(sh(H.from2)) + '–' + P.esc(sh(H.to2)) + '</bdi>)</span>';
   }
 
   /** בדף הראשי: התקציב של "מחר בבוקר ירוק" מגיליון הפיצויים, רק ביום פתוח של היום */
@@ -2687,9 +2688,9 @@
     var G = greenOf(state, compSheetOf(state, todayIso));
     if (!G) return '';
     var n0 = function (v) { return root.Fmt.n(Math.max(0, v), 0); };
-    return gauge('ירוק מחר בבוקר · חלונות ' + G.wins.join(', ') + ' ימים', 'קק״ל', eatenOf(row, 'kcal'), Math.round(G.kcal), false)
-      .replace('<div class="today__left">', '<div class="today__hint">שומן עד ' + n0(G.fat) + ' ג׳ · לפחות ' + n0(G.steps) + ' צעדים · ממוצעים בלבד, בלי יעד הגירעון' +
-        (G.no.length ? ' · לא אפשרי מחר: ' + G.no.join(', ') + ' ימים' : '') + '</div><div class="today__left">');
+    var g = gauge('ירוק מחר בבוקר · חלונות ' + G.wins.join(', ') + ' ימים', 'קק״ל', eatenOf(row, 'kcal'), Math.round(G.kcal), false, 'sub');
+    return g.slice(0, -'</div>'.length) + '<div class="today__hint">שומן עד ' + n0(G.fat) + ' ג׳ · לפחות ' + n0(G.steps) + ' צעדים · ממוצעים בלבד, בלי יעד הגירעון' +
+        (G.no.length ? ' · לא אפשרי מחר: ' + G.no.join(', ') + ' ימים' : '') + '</div></div>';
   }
 
   /** בדף הראשי: הצעדים של היום ומתי הגיעו לאחרונה מהטלפון (Health Connect -> hc-steps) */
@@ -2717,14 +2718,14 @@
     if (row.date < todayIso && typeof row.kcal === 'number' && typeof row.steps === 'number') row = { date: todayIso, meals: [] };
     var closedDays = rows.filter(function (r) { return typeof r.kcal === 'number' && typeof r.steps === 'number'; }).length;
     return '<section class="today">' +
-      '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) +
-        ' <small style="font-weight:400;opacity:.7">· ' + closedDays + ' ימים סגורים' + halvesText(rows) + '</small></h2>' +
+      '<div class="today__row"><h2 class="today__title">היום · ' + P.esc(root.Dates.short(row.date)) + '</h2>' +
         '<span class="today__stamp" data-coach-stamp>' + P.esc(stampText(state)) + '</span></div>' +
+      '<div class="today__meta">' + closedDays + ' ימים סגורים' + halvesText(rows) + '</div>' +
       stepsLine(row, state) +
-      gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false) +
+      gauge('קלוריות', 'קק״ל', eatenOf(row, 'kcal'), targets.kcal, false, 'main') +
       greenBlock(state, row) +
       breakEvenBlock(row, rows, state.balance) +
-      gauge('חלבון', 'גרם', eatenOf(row, 'proteinG'), targets.proteinG, true) +
+      gauge('חלבון', 'גרם', eatenOf(row, 'proteinG'), targets.proteinG, true, 'sub') +
       (targets.carbG && targets.fatG
         ? '<div class="today__small">' +
             gauge('פחמימות', 'גרם', eatenOf(row, 'carbG'), targets.carbG, false) +

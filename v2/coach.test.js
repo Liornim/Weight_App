@@ -66,8 +66,9 @@ test('פחמימות ושומן מוצגים מול היעד', async () => {
     entries: [{ date: '2026-11-02', meals: [{ name: 'א', kcal: 500, proteinG: 20, carbG: 52, fatG: 80 }] }] });
   await Coach.load();
   const html = Coach.today();
-  assert(html.includes('פחמימות') && html.includes('נשארו 108'), html);
-  assert(html.includes('מעל היעד ב-15'), html);
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); // הטקסט כפי שנקרא, בלי התגים
+  assert(text.includes('פחמימות') && text.includes('נשארו 108'), html);
+  assert(text.includes('מעל היעד ב- 15'), html);
 });
 
 test('מאזן מצטבר סופר רק ימים סגורים', () => {
