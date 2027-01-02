@@ -1617,3 +1617,142 @@ details.comph[open] > summary { padding-bottom: 6px; }
 .avg-def__s { display: block; font-size: 11px; opacity: .7; }
 .avg-def--good { color: #1f8a5b; }
 .avg-def--bad { color: #c2410c; }
+
+/* ---- V178: design pass on the home tab ---- */
+/* the answer first: what is left is the big number, eaten / target is a small line */
+.today__head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.today__of { font-size: 13px; color: rgba(255,255,255,.62); white-space: nowrap; }
+.today__of bdi { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.today__hero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: 2px; }
+.today__hero strong { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 30px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
+.today__verb, .today__unit { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.78); }
+.today__gauge--main .today__hero strong { font-size: 56px; letter-spacing: -0.045em; }
+.today__gauge--main .today__verb, .today__gauge--main .today__unit { font-size: 18px; color: #fff; }
+.today__gauge--main .today__label { font-size: 16px; }
+.today__gauge--sub .today__hero strong { font-size: 32px; }
+.today__be .today__hero strong { font-size: 32px; }
+.today__be > .today__of, .today__be [data-coach-be-body] > .today__of { margin-top: 2px; }
+.today__small .today__hero strong { font-size: 24px; }
+.today__small .today__verb, .today__small .today__unit { font-size: 12px; }
+.today__small .today__of { font-size: 11px; }
+.today__gauge--over .today__hero strong, .today__gauge--over .today__verb { color: #FF9C90; }
+.today__meta { font-size: 12px; color: rgba(255,255,255,.6); margin: -4px 0 2px; line-height: 1.5; }
+.today__halves { white-space: nowrap; }
+.today__halves bdi { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.today__title { opacity: 1; }
+
+/* the cumulative card: the verdict against the plan leads */
+.cumul__verdict { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.cumul__verdict bdi { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.cumul__verdict span { font-size: 15px; font-weight: 600; opacity: .85; }
+.cumul__verdict--good { color: #7BEBB6; }
+.cumul__verdict--bad { color: #FFA79C; }
+.cumul__balance { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+.cumul__balance .cumul__big { font-size: 40px; text-align: start; }
+.cumul__bigunit { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.8); }
+
+/* the tab strip: a soft edge shows there are more tabs */
+.tabs { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); scroll-padding-inline: 28px; }
+
+/* ---- V179: direction A, "instrument panel" ----
+ * One dark surface for the whole site (no light paper around dark cards), Rubik for Hebrew and digits
+ * (tabular figures, no monospace costume), one mint signal for "on plan" and a coral for "over".
+ */
+:root {
+  --ink:        #EAF1F5;
+  --ink-soft:   #A9BBC7;
+  --ink-faint:  #8497A5;
+  --paper:      #0B141D;
+  --card:       #13212D;
+  --card-2:     #182A38;
+  --rule:       #223543;
+  --deep:       #0B141D;
+  --brand:      #5EE0B0;
+  --brand-lite: #5EE0B0;
+  --good:       #5EE0B0;
+  --good-bg:    rgba(94,224,176,0.14);
+  --warn:       #F5B15B;
+  --warn-bg:    rgba(245,177,91,0.14);
+  --bad:        #FF8C7E;
+  --bad-bg:     rgba(255,140,126,0.14);
+  --violet:     #A996FF;
+  --violet-bg:  rgba(169,150,255,0.14);
+  --shadow:     none;
+  --shadow-lg:  0 12px 32px rgba(0,0,0,0.45);
+  --mono: 'Rubik', system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { font-family: 'Rubik', system-ui, sans-serif; font-variant-numeric: tabular-nums; background: var(--paper); color: var(--ink); }
+::selection { background: rgba(94,224,176,.35); color: #fff; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* one column, one surface: every block sits on the same gutter with the same edge */
+.card, details.fold { background: var(--card); border: 1px solid var(--rule); box-shadow: none; }
+.today, .cumul { margin: 12px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; }
+.cumul { background: var(--card); }
+.top { margin: 12px 0 0; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); }
+
+/* numbers: Rubik with tabular figures instead of a monospace face */
+.today__hero strong, .cumul__big, .cumul__verdict bdi, .today__of bdi, .num, .cumul__v, .wavg b { font-family: 'Rubik', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.today__gauge--main .today__hero strong { font-size: 64px; font-weight: 600; letter-spacing: -0.03em; }
+.today__bar { height: 6px; background: var(--rule); }
+.today__gauge--main .today__bar { height: 10px; }
+.today__bar i { background: var(--good); }
+.today__gauge--over .today__bar i { background: var(--bad); }
+.today__steps input { min-height: 40px; font-size: 16px; font-family: 'Rubik', sans-serif; background: var(--card-2); border-color: var(--rule); }
+
+/* the tab strip and the buttons */
+.tabs { background: var(--card); border: 1px solid var(--rule); box-shadow: none; }
+.tab { color: var(--ink-soft); }
+.tab[aria-pressed='true'] { background: var(--brand); color: #07241A; }
+.export__btn { background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); }
+.export__btn:active { background: var(--card-2); }
+.chip { background: var(--card-2); border-color: var(--rule); color: var(--ink-soft); }
+.chip[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #07241A; }
+input, select, textarea { background: var(--card-2); color: var(--ink); border-color: var(--rule); }
+.kpi__sel option { color: var(--ink); background: var(--card); }
+.ver { color: var(--ink-faint); font-weight: 400; }
+
+/* Hebrew labels keep their natural spacing */
+.headline .k, .section > h2, th.n { letter-spacing: 0; text-transform: none; font-family: 'Rubik', system-ui, sans-serif; }
+
+/* tables and small text on the dark surface */
+table.t th { color: var(--ink-soft); border-color: var(--rule); }
+table.t td { border-color: var(--rule); }
+td small, .mavg small, .meals__range, td .trend__d { color: var(--ink-faint); }
+.basis__legend, .meals__basis, .forecast__facts, .mlegend { color: var(--ink-soft); }
+.forecast__facts b { color: var(--ink); }
+.basis__bar, .mbar, .score__bar { background: var(--rule); }
+.split__good, td .trend__d--good, .mcell--good, .score__cell--good b, .score__mark--ok, .avg-def--good { color: var(--good); }
+.split__bad, td .trend__d--bad, .mcell--bad, .score__cell--bad b, .score__mark--no, .avg-def--bad { color: var(--bad); }
+.score__cell--warn b, .score__mark--part { color: var(--warn); }
+.comp__chip--ok { background: var(--good-bg); color: var(--good); }
+.comp__chip--no { background: var(--bad-bg); color: var(--bad); }
+.grid-line { stroke: rgba(255,255,255,.08); }
+.axis-label { fill: var(--ink-faint); }
+
+/* ---- V180: motion, only where it helps (improve-animations · find) ----
+ * Press feedback on what you tap, the toast on its own curve, and the settings fold opening instead of snapping.
+ * Tab switches, numbers and charts do not move: they are read or hit many times a day.
+ */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); interpolate-size: allow-keywords; }
+.tab, .chip, .export__btn, .pick-btn, button { transition: transform 160ms var(--ease-out); }
+.tab:active, .chip:active, .export__btn:active, .pick-btn:active, button:active { transform: scale(0.97); }
+.toast { transition: opacity 250ms ease, transform 250ms ease; }
+details.fold::details-content { block-size: 0; overflow: clip; transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
+details.fold[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .tab:active, .chip:active, .export__btn:active, .pick-btn:active, button:active { transform: none; }
+  .toast { transform: none; }
+}
+/* legend of the weight chart: items wrap as whole units */
+.wchart__legend { flex-wrap: wrap; gap: 6px 14px; }
+.wchart__legend > * { white-space: nowrap; }
+/* polish: flat tiles (no cards in the card, no accent bar on a rounded box); the verdict word carries the state */
+.cumul__tiles { gap: 12px 16px; }
+.cumul__tile { background: none; border-top: 0; border-radius: 0; padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.cumul__gap--good, .cumul__gap--bad { border-inline-start: 0; padding: 10px 12px; border-radius: 12px; }
+.cumul__gap--good { background: var(--good-bg); }
+.cumul__gap--bad { background: var(--bad-bg); }
+.today__steps > span:nth-of-type(2) { font-size: 13px !important; }
