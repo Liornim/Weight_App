@@ -13530,14 +13530,22 @@
               "proteinG": 21,
               "carbG": 95,
               "fatG": 32
+            },
+            {
+              "name": "כוס מיץ תפוזים (~250 מ״ל)",
+              "cat": "snacks",
+              "kcal": 115,
+              "proteinG": 2,
+              "carbG": 26,
+              "fatG": 0
             }
           ],
-          "kcal": 1530,
-          "proteinG": 69,
-          "carbG": 127,
+          "kcal": 1645,
+          "proteinG": 71,
+          "carbG": 153,
           "fatG": 83,
-          "kcalLow": 1250,
-          "kcalHigh": 1800,
+          "kcalLow": 1350,
+          "kcalHigh": 1950,
           "basis": "estimate",
           "basisNote": "מתמונות. אומלט+חזיר שלו; חצי צלחת גבינות בלי הביצה (שלמה בלי ביצה ~700/36); 3/4 ממגש לחמים (שלם ~1,000/28)"
         }
